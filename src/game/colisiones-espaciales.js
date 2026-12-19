@@ -1,0 +1,55 @@
+function inside(x, z, q) {
+  let hit = false;
+  for (let i = 0, j = q.length - 1; i < q.length; j = i++) {
+    const [a, b] = q[i],
+      [c, d] = q[j];
+    if (b > z != d > z && x < ((c - a) * (z - b)) / (d - b) + a) hit = !hit;
+  }
+  return hit;
+}
+function nearEdge(x, z, q) {
+  for (let i = 0; i < q.length; i++) {
+    const [a, b] = q[i],
+      [c, d] = q[(i + 1) % q.length],
+      dx = c - a,
+      dz = d - b;
+    const k = Math.max(0, Math.min(1, ((x - a) * dx + (z - b) * dz) / (dx * dx + dz * dz || 1)));
+    if ((x - a - k * dx) ** 2 + (z - b - k * dz) ** 2 < 0.24) return true;
+  }
+  return false;
+}
+const cell = 58,
+  blockIndex = new Map();
+for (const k of blocks) {
+  for (let x = Math.floor((k.l - 0.5) / cell); x <= Math.floor((k.r + 0.5) / cell); x++)
+    for (let z = Math.floor((k.t - 0.5) / cell); z <= Math.floor((k.b + 0.5) / cell); z++) {
+      const id = x + ':' + z,
+        B = blockIndex.get(id) || [];
+      B.push(k);
+      blockIndex.set(id, B);
+    }
+}
+const waterBoundaries = [D.h2o?.lake, D.eco?.lagoon, D.bella?.water].filter(
+  (q) => Array.isArray(q) && q.length >= 3 && q.every((p) => Array.isArray(p))
+);
+const waterBounds = waterBoundaries.map((q) => [
+  q,
+  Math.min(...q.map((p) => p[0])),
+  Math.max(...q.map((p) => p[0])),
+  Math.min(...q.map((p) => p[1])),
+  Math.max(...q.map((p) => p[1])),
+]);
+function isWater(x, z) {
+  for (const [q, a, b, c, d] of waterBounds)
+    if (x >= a && x <= b && z >= c && z <= d && inside(x, z, q)) return true;
+  return false;
+}
+function clear(x, z) {
+  if (x < left || x > right || z < top || z > bottom || isWater(x, z)) return false;
+  const around = blockIndex.get(Math.floor(x / cell) + ':' + Math.floor(z / cell)) || [];
+  for (const k of around) {
+    if (x < k.l - 0.49 || x > k.r + 0.49 || z < k.t - 0.49 || z > k.b + 0.49) continue;
+    if (inside(x, z, k.q) || nearEdge(x, z, k.q)) return false;
+  }
+  return true;
+}

@@ -1,0 +1,88 @@
+#photoControls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.photoMode #hud > *:not(#photoControls):not(#notice):not(.pad):not(.credits) {
+  display: none !important;
+}
+.cameraCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: min(720px, 94vw);
+  transform: translateX(-50%);
+  background: #14231ef0;
+  border: 1px solid #77847a;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #f8eaca;
+}
+.cameraCard strong {
+  font: 800 13px system-ui;
+  letter-spacing: 0.1em;
+  color: #ffdd9e;
+}
+.cameraCard small {
+  display: block;
+  color: #ced8c9;
+  font: 500 11px system-ui;
+  margin-top: 3px;
+}
+.cameraButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  pointer-events: auto;
+}
+.cameraButtons button {
+  appearance: none;
+  padding: 7px 8px;
+  cursor: pointer;
+  background: #31443b;
+  border: 1px solid #687c70;
+  border-radius: 4px;
+  color: #fff4d8;
+  font: 800 11px system-ui;
+  white-space: nowrap;
+  touch-action: none;
+}
+.cameraButtons #capture {
+  background: #ffcf77;
+  color: #1b2217;
+  border-color: #ffcf77;
+}
+@media (max-width: 710px) {
+  .cameraCard {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cameraButtons {
+    width: 100%;
+  }
+  .cameraButtons button {
+    min-height: 32px;
+  }
+  .cameraCard small {
+    font-size: 10px;
+  }
+}
+
+#interiorTag {
+  position: absolute;
+  left: 50%;
+  top: 19px;
+  transform: translateX(-50%);
+  background: #19251eea;
+  border-bottom: 2px solid #ffcf77;
+  padding: 10px 13px;
+  color: #f7ecda;
+  font: 750 13px system-ui;
+  max-width: 92vw;
+  text-align: center;
+  width: max-content;
+}

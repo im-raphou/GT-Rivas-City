@@ -77,7 +77,7 @@ const RivasTires=(()=>{
   const fxF=clamp(Math.abs(longitudinal)*(longitudinal<0?.36:.28),0,gFront*4.3);
   const fxR=clamp(Math.abs(longitudinal)*(longitudinal<0?.24:.41)+st.handMix*1.7,0,gRear*2.7);
   const Ff=tire(-sF*19.0,fxF,gFront*7.15), Fr=tire(-sR*23.0,fxR,gRear*7.15);
-  const low=1-clamp((mag-.7)/3.7,0,1); 
+  const low=1-clamp((mag-.7)/3.7,0,1);
   let lateral=mix(Ff*Math.cos(delta)+Fr,-v*7.8,low);
   if(u<-.3)lateral=mix(lateral,-v*7.3,.80);
   const kine=-Math.tan(delta)*u/L;

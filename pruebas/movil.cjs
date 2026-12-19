@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const {pathToFileURL} = require('node:url');
 const {chromium, devices} = require('playwright');
 
 ;(async () => {
@@ -11,8 +12,11 @@ const {chromium, devices} = require('playwright');
   const page = await browser.newPage({...devices['iPhone 13'], viewport:{width:844,height:390}, deviceScaleFactor:1});
   const errors=[], external=[];
   page.on('pageerror',err=>{errors.push(String(err));console.error(err);}); page.on('console',m=>{if(m.type()==='error')console.error(m.text());});
-  page.on('request',req=>{if(/^https?:/.test(req.url()))external.push(req.url());});
-  await page.goto(process.env.MOVIL_URL|| ('file://'+path.resolve(__dirname,'../docs/movil.html')),{waitUntil:'domcontentloaded',timeout:85000}); console.log('HTML loaded');
+  const url = process.env.MOVIL_URL || pathToFileURL(path.resolve(__dirname,'../Rivas_Sector01_v36_Movil.html')).href;
+  const origin = new URL(url).origin;
+  page.on('request',req=>{if(/^https?:/.test(req.url())&&new URL(req.url()).origin!==origin)external.push(req.url());});
+  page.on('response',resp=>{if(resp.status()>=400)errors.push(resp.status()+' '+resp.url());});
+  await page.goto(url,{waitUntil:'domcontentloaded',timeout:85000}); console.log('HTML loaded');
   const state=()=>page.evaluate(()=>rivasStatus());
   const shown=async s=>assert(await page.locator(s).isVisible(),s+' no visible');
   const hidden=async s=>assert(!(await page.locator(s).isVisible()),s+' por error visible');
@@ -62,6 +66,6 @@ const {chromium, devices} = require('playwright');
   await page.getByRole('button',{name:/Cerrar ×/}).tap();
   await hidden('#mobileMenu'); await shown('#carToggle');
   assert.deepEqual(errors,[]); assert.deepEqual(external,[]);
-  console.log(JSON.stringify({landscape:'844x390',portrait:'390x844',file:'docs/movil.html',menus:'opened map, expanded map, closed, teleported and drove',straightMeters:Math.hypot(straight.carPos[0]-start.carPos[0],straight.carPos[2]-start.carPos[2]),steerRadians:Math.abs(turning.carYaw-straight.carYaw),speed:turning.speed,errors,external}));
+  console.log(JSON.stringify({landscape:'844x390',portrait:'390x844',url,menus:'opened map, expanded map, closed, teleported and drove',straightMeters:Math.hypot(straight.carPos[0]-start.carPos[0],straight.carPos[2]-start.carPos[2]),steerRadians:Math.abs(turning.carYaw-straight.carYaw),speed:turning.speed,errors,external}));
  } finally {await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

@@ -1,0 +1,35 @@
+#carInfo {
+  display: none;
+  position: absolute;
+  right: 18px;
+  bottom: 38px;
+  border-left: 3px solid #ffc777;
+  background: #14201eee;
+  color: #ffe4a9;
+  padding: 9px 13px;
+  font: 800 15px system-ui;
+}
+.driving #carInfo {
+  display: block;
+}
+.driving .aim {
+  display: none !important;
+}
+.touch #brake {
+  display: block;
+}
+.pad #brake {
+  display: none;
+}
+.driving.touch .pad #brake {
+  display: block;
+}
+@media (max-width: 550px) {
+  .viewbar {
+    max-width: calc(100vw - 151px);
+  }
+  .viewbar button {
+    font-size: 9px;
+    padding: 5px 6px;
+  }
+}

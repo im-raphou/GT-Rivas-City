@@ -1,5 +1,5 @@
-/* Local breaks following the actual retaining-wall path at Fundición and the 
- mapped low fence/upper walkway along the service courtyard, never random cliffs. 
+/* Local breaks following the actual retaining-wall path at Fundición and the
+ mapped low fence/upper walkway along the service courtyard, never random cliffs.
  The IGN grid is the base. Narrow transition widths are interpreted from aerials. */
 const breaks=[];
 function terrainEdge(a,b,high,cut,reach,onset=0){

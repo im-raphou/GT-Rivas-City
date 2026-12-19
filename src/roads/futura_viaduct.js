@@ -146,7 +146,7 @@ const futuraViaduct=(()=>{
   const v=(bikeEdge+vMax)*.5+side*.52,dir=side;
   paintLine(s,v,s+dir*.84,v,.05);
   paintLine(s+dir*.53,v-.137,s+dir*.88,v,.044);paintLine(s+dir*.53,v+.137,s+dir*.88,v,.044);
-  const c=s-dir*1.36; 
+  const c=s-dir*1.36;
   for(const u of [-.26,.26])for(let i=0;i<14;i++){
    const a=i/14*Math.PI*2,b=(i+1)/14*Math.PI*2;paintLine(c+u+.165*Math.cos(a),v+.112*Math.sin(a),c+u+.165*Math.cos(b),v+.112*Math.sin(b),.020);
   }

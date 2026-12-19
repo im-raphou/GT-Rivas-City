@@ -1,0 +1,98 @@
+#garage.ready {
+  background: #edca84;
+  color: #1c3428;
+}
+#garageHint {
+  position: absolute;
+  right: 13px;
+  bottom: 55px;
+  z-index: 11;
+  color: #1b3526;
+  background: #f4d28d;
+  border: 0;
+  border-radius: 4px;
+  padding: 8px 11px;
+  font: 800 12px system-ui;
+  cursor: pointer;
+}
+#garagePanel {
+  box-sizing: border-box;
+  max-width: min(386px, 96vw);
+  width: 386px;
+  max-height: min(90vh, 630px);
+  margin: auto 3vw auto auto;
+  padding: 18px;
+  border: 1px solid #6b8c75;
+  border-radius: 9px;
+  color: #edebdd;
+  background: #172a22;
+  box-shadow: 0 12px 45px #0910109c;
+}
+#garagePanel::backdrop {
+  background: #0b14112b;
+}
+#garagePanel h2 {
+  margin: 0 0 3px;
+  color: #fee0a5;
+  font: 900 23px system-ui;
+}
+#garagePanel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+#garagePanel p {
+  color: #b4d2bf;
+  font: 600 12px system-ui;
+  margin: 6px 0 10px;
+}
+#garageControls fieldset {
+  margin: 0 0 6px;
+  padding: 4px 5px 6px;
+  border: 1px solid #537262;
+}
+#garageControls legend {
+  font: 800 10px system-ui;
+  color: #b1d6c6;
+}
+#garagePanel button {
+  border: 1px solid #527767;
+  background: #243d31;
+  padding: 5px 7px;
+  border-radius: 4px;
+  margin: 2px;
+  color: #f1eee0;
+  font: 700 11px system-ui;
+  cursor: pointer;
+}
+#garagePanel button[aria-pressed='true'] {
+  background: #f2d896;
+  color: #26382d;
+}
+#garagePanel button[data-kind='body']::before,
+#garagePanel button[data-kind='wheel']::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 1px solid #e8dfc89c;
+  margin-right: 5px;
+}
+.tuning .hud,
+.tuning #hud {
+  visibility: hidden;
+}
+@media (max-width: 550px) {
+  #garagePanel {
+    margin: auto auto 1vh;
+    width: 96vw;
+    max-height: 62vh;
+    padding: 9px;
+  }
+  #garagePanel h2 {
+    font-size: 17px;
+  }
+}

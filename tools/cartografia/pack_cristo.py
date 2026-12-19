@@ -3,19 +3,21 @@ Usage: python pack_cristo.py cristo-mdt05.tif (numpy, scipy and pillow).
 Coverage UTM30N: x(455440,456180) y(4469860,4471250).
 """
 import sys,json,base64
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import numpy as np
 from PIL import Image
 from scipy.ndimage import map_coordinates,gaussian_filter1d
 from scipy.spatial import cKDTree
-E=json.load(open('elevation.json'))
+E=json.load(open(ROOT / 'data/elevation.json'))
 east,north,ex,nx,ez,nz=E['georef']
 im=Image.open(sys.argv[1]); A=np.asarray(im,dtype=float); ox,oy=im.tag_v2[33922][3:5]; rx,ry=im.tag_v2[33550][:2]
 def mdt(x,z):
  u=(east+ex*x+ez*z-ox)/rx-.5;v=(oy-north-nx*x-nz*z)/ry-.5
  assert u.min()>=0 and v.min()>=0 and u.max()<A.shape[1]-1 and v.max()<A.shape[0]-1
  return map_coordinates(A,[v,u],order=1)-E['origin']
-expa=json.load(open('expansion.json')); ref={t[0]:r[0] for t,r in zip(expa['rTags'],expa['r'])}
-Q=np.array(json.load(open('pruebas/cristo_path.json'))[0]['q']); S=np.r_[0,np.cumsum(np.linalg.norm(np.diff(Q,axis=0),axis=1))]
+expa=json.load(open(ROOT / 'data/expansion.json')); ref={t[0]:r[0] for t,r in zip(expa['rTags'],expa['r'])}
+Q=np.array(json.load(open(ROOT / 'pruebas/cristo_path.json'))[0]['q']); S=np.r_[0,np.cumsum(np.linalg.norm(np.diff(Q,axis=0),axis=1))]
 assert np.all(np.diff(S)>0)
 def points(s):return np.c_[np.interp(s,S,Q[:,0]),np.interp(s,S,Q[:,1])]
 s=np.arange(0,S[-1],1.); P=points(s); d=mdt(P[:,0],P[:,1])
@@ -54,4 +56,4 @@ if np.isfinite(hr):
 D+=weight*(road-D)
 data=np.rint(D.reshape(X.shape)*100).astype('<i2')
 out=dict(x0=x0,x1=x1,z0=z0,z1=z1,step=step,cols=len(xs),rows=len(zs),h=base64.b64encode(data.tobytes()).decode())
-open('cristo_mdt05.json','w').write(json.dumps(out,separators=(',',':')))
+open(ROOT / 'data/cristo_mdt05.json','w').write(json.dumps(out,separators=(',',':')))

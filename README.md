@@ -19,25 +19,57 @@ Descarga y abre el HTML de la versión con un navegador que permita WebGL. El mu
 - **17 · DESDE MADRID / DESDE VALENCIA** y **SALIDA 19**: comienzos en las dos calzadas de la A-3, antes de tomar el ramal.
 - **ENTRADA CRISTO**: conduce desde la M-823, por la ermita, hacia Paseo de las Provincias.
 
-## Construir
+## Código y archivos
 
-Con Python 3, desde el directorio del proyecto:
+| Carpeta | Qué se cambia ahí |
+| --- | --- |
+| `src/app/` | Plantilla HTML y arranque: web y archivo autónomo |
+| `src/game/` | Arranque 3D, jugador, cámara, mapa, colisiones y bucle de juego |
+| `src/terrain/`, `src/roads/`, `src/places/` | Relieve, calles y edificios |
+| `src/driving/`, `src/ui/`, `src/styles/` | Conducción, menús y estilos |
+| `data/`, `assets/`, `vendor/` | Datos, ortofotos y Three.js |
+| `pruebas/`, `tools/cartografia/`, `historial/` | Pruebas, herramientas de datos y notas anteriores |
+| `docs/` | Sitio generado que publica GitHub Pages; no editar a mano |
+
+En la web, escritorio y móvil comparten JS, CSS base y cartografía. Los dos
+HTML son solo la interfaz y sus enlaces a archivos. Consulta
+[la arquitectura y el orden de arranque](src/README.md) antes de añadir
+componentes.
+
+## Construir y jugar en local
+
+Desde la raíz, con Python 3 (sin paquetes adicionales):
+
+```sh
+python build_html.py --web
+python -m http.server 8765 --directory docs
+```
+
+Abre `http://localhost:8765/` (escritorio) o
+`http://localhost:8765/movil.html` (móvil). Los archivos de `docs/` se deben
+servir por HTTP; si quieres abrir el juego con doble clic y sin conexión,
+genera los HTML autónomos:
 
 ```sh
 python build_html.py
 python build_html.py --movil
 ```
 
-`shell.html`, los módulos JavaScript y los JSON son los archivos de trabajo. Los HTML finales son resultados reproducibles, no los archivos que hay que editar para mantener el juego. Para una publicación web estática se puede usar el HTML normal como index.html; no hace falta levantar un servidor de aplicación. Las fotos externas consultadas se usaron solo como referencia y no forman parte del repo.
+## Pruebas
 
-## Comprobar las entradas
+Con Node.js y Playwright instalados, desde la raíz y con el servidor anterior
+en marcha:
 
-Prueba opcional de Chromium con Playwright desde la raíz del proyecto. Sigue
-los trazados de referencia con el motor de conducción del juego, sin saltar
-entre puntos. Requiere tener Playwright y su Chromium instalados.
+```sh
+node pruebas/web.cjs
+MOVIL_URL=http://127.0.0.1:8765/movil.html node pruebas/movil.cjs
+```
+
+Las pruebas de entradas y pendientes usan el HTML autónomo de escritorio:
 
 ```sh
 node pruebas/entradas.cjs
+node pruebas/pendiente.cjs
 ```
 
 ## Cartografía y dependencias

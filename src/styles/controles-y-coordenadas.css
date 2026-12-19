@@ -1,0 +1,49 @@
+#moreControls {
+  display: none;
+}
+.viewbar #quality[data-perf='true'] {
+  color: #a7e0ca;
+}
+@media (max-width: 650px) and (pointer: coarse) {
+  .viewbar {
+    left: 10px;
+    max-width: calc(100vw - 155px);
+    gap: 5px;
+  }
+  .viewbar button {
+    font-size: 9px;
+    min-height: 29px;
+    padding: 4px 7px;
+  }
+  .viewbar #moreControls {
+    display: block;
+  }
+  .viewbar:not(.expanded) button:not([data-primary]):not(#moreControls) {
+    display: none;
+  }
+}
+#positionHud {
+  display: block;
+  color: #a8e8ce;
+  max-width: 100%;
+  margin-top: 5px;
+  font:
+    700 10px ui-monospace,
+    Consolas,
+    monospace;
+  line-height: 1.28;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.indoors #positionHud {
+  display: none;
+}
+@media (max-width: 550px) {
+  #positionHud {
+    font-size: 8px;
+  }
+  .viewbar {
+    top: 105px;
+  }
+}

@@ -4,7 +4,7 @@ const {pathToFileURL}=require('node:url');
  const n='QA_ENTRANCES_'+process.pid+'.html';
  const pk19=JSON.parse(fs.readFileSync('pruebas/tested_paths.json','utf8')),p17path='pruebas/pk17_paths.json';
  const pk17=fs.existsSync(p17path)?JSON.parse(fs.readFileSync(p17path,'utf8')):[];const cristo=JSON.parse(fs.readFileSync('pruebas/cristo_path.json','utf8'));
- fs.writeFileSync(n,fs.readFileSync('Rivas_Sector01_v36.html','utf8').replaceAll('requestAnimationFrame(frame);','/* manual QA render */').replace('window.rivasStatus=',`
+ fs.writeFileSync(n,fs.readFileSync('Rivas_Sector01_v36.html','utf8').replaceAll('requestAnimationFrame(frame);','/* manual QA render */').replace(/window\.rivasStatus\s*=/,`
  const follows=${JSON.stringify(pk19.concat(pk17,cristo))};
  window.qaInfo35=()=>({starts:entry17.starts,stats:entry17.stats,pueblo:puebloLevels.audit,cristo:outerBridges.stats,cristoStart:outerBridges.cristoStart});
  function pathNear(R,p,s,back=14,forward=35){

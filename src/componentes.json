@@ -1,0 +1,179 @@
+{
+  "A3_TRAFFIC": [
+    "src/roads/traffic_a3.js"
+  ],
+  "AMBIENT": [
+    "src/driving/ambient_traffic.js"
+  ],
+  "AUDIO": [
+    "src/driving/vehicle_audio.js"
+  ],
+  "BELLAVISTA_SITE": [
+    "src/places/bellavista_site.js"
+  ],
+  "CITY_MAP": [
+    "src/ui/citywide_map.js"
+  ],
+  "CITY_ROUNDABOUTS": [
+    "src/roads/roundabouts.js"
+  ],
+  "COMMERCE_UI": [
+    "src/ui/commerce_ui.js"
+  ],
+  "COMMERCIAL_FACES": [
+    "src/places/commercial_faces.js"
+  ],
+  "CORE_STREET": [
+    "src/places/core_street.js"
+  ],
+  "CORE_TERRAIN": [
+    "src/terrain/core_terrain.js"
+  ],
+  "CORE_TREES": [
+    "src/places/core_trees.js"
+  ],
+  "CRISTO_MDT05": [
+    "data/cristo_mdt05.json"
+  ],
+  "CRISTO_RELIEF": [
+    "src/terrain/cristo_relief.js"
+  ],
+  "CURB_PROFILE": [
+    "src/terrain/curb_profile.js"
+  ],
+  "ENTRY17": [
+    "src/roads/entry17.js"
+  ],
+  "EXPANSION_BUILDINGS": [
+    "src/places/expanded_buildings.js"
+  ],
+  "EXPANSION_TERRAIN": [
+    "src/terrain/expanded_terrain.js"
+  ],
+  "FACADES": [
+    "src/places/facades.js"
+  ],
+  "FUTURA_SITE": [
+    "src/places/futura_site.js"
+  ],
+  "FUTURA_VIADUCT": [
+    "src/roads/futura_viaduct.js"
+  ],
+  "GARAGE": [
+    "src/driving/taller.js"
+  ],
+  "INTERCHANGE": [
+    "src/roads/interchange.js"
+  ],
+  "INTERIOR": [
+    "src/places/interiors.js"
+  ],
+  "LEVELS": [
+    "src/roads/levels.js"
+  ],
+  "LOCAL_INTERIORS": [
+    "src/places/local_interiors.js"
+  ],
+  "LORCA_SITE": [
+    "src/places/lorca_site.js"
+  ],
+  "MALL_APPLE": [
+    "src/places/mall_apple.js"
+  ],
+  "MALL_COURTYARD": [
+    "src/places/rc_courtyard.js"
+  ],
+  "MALL_PATIO_MESH": [
+    "src/places/rc_courtyard_mesh.js"
+  ],
+  "MCD_STREET": [
+    "src/places/mcd_street.js"
+  ],
+  "METRO_BRIDGES": [
+    "src/roads/metro_bridges.js"
+  ],
+  "METRO_SITE": [
+    "src/places/metro_site.js"
+  ],
+  "METRO_SURFACE": [
+    "src/places/metro_surface_data.js",
+    "src/places/metro_surface.js"
+  ],
+  "MIGUEL_RIOS": [
+    "src/places/miguel_site.js"
+  ],
+  "MUNICIPAL": [
+    "src/places/ayto_refinement.js",
+    "src/places/town_hall_mall.js",
+    "src/places/ecopolis.js"
+  ],
+  "OESTE_DETALLES": [
+    "src/roads/oeste_detalles.js"
+  ],
+  "OESTE_SURFACE": [
+    "src/roads/oeste_surface.js"
+  ],
+  "OUTER_BRIDGES": [
+    "src/roads/outer_bridges.js"
+  ],
+  "PARKING_MESH": [
+    "src/places/parking_mesh.js"
+  ],
+  "PARKING_PROFILE": [
+    "src/roads/parking_profile.js"
+  ],
+  "PHOTO_MODE": [
+    "src/ui/photo_mode.js"
+  ],
+  "PILAR_BARDEM": [
+    "src/places/pilar_bardem.js"
+  ],
+  "PIRULI_ISLAND": [
+    "src/roads/piruli_island.js"
+  ],
+  "PIRULI_LANDMARK": [
+    "src/roads/piruli_landmark.js"
+  ],
+  "PUEBLO_ACCESS": [
+    "src/roads/pueblo_access.js"
+  ],
+  "RAIL_CLEARANCE": [
+    "src/roads/rail_clearance.js"
+  ],
+  "RELIEF_STEPS": [
+    "src/terrain/relief_steps.js"
+  ],
+  "RIVAS_COMMERCIAL": [
+    "src/places/rivas_commercial_upgrade.js"
+  ],
+  "SANTA_MONICA": [
+    "src/places/santa_monica_site.js"
+  ],
+  "SCHOOL_SITE": [
+    "src/places/school_site.js"
+  ],
+  "SPORTS_SITE": [
+    "src/places/sports_site.js"
+  ],
+  "TERRAIN": [
+    "src/terrain/terrain.js"
+  ],
+  "TIRES": [
+    "src/driving/tire_physics.js"
+  ],
+  "URBAN_COVER": [
+    "src/terrain/paint_urban_cover.js"
+  ],
+  "URBAN_ROADS": [
+    "src/roads/urban_roads.js"
+  ],
+  "VEHICLE": [
+    "src/driving/vehicle.js"
+  ],
+  "WAYPOINTS": [
+    "src/ui/waypoints.js"
+  ],
+  "ZIGURAT_SCALE": [
+    "src/terrain/zigurat_scale.js"
+  ]
+}

@@ -244,7 +244,7 @@ groundMaterial.onBeforeCompile=shader=>{
  `);
 };
 clipTunnelMaterial(groundMaterial);
-// Keep the coarse IGN grid outside the work area. Subdivide only near the retaining walls 
+// Keep the coarse IGN grid outside the work area. Subdivide only near the retaining walls
 // and the flyover approaches, so the rendered mesh and collision use the same height profile.
 let terrainTiles=0,gradeTiles=0;
 for(let row=0;row<H.rows-1;row+=48)for(let col=0;col<H.cols-1;col+=48){

@@ -1,25 +1,143 @@
+"""Build the standalone HTML or the split static site. Only Python's standard library is needed."""
+import argparse
+import base64
+import functools
+import gzip
+import json
 from pathlib import Path
-from base64 import b64encode
-import gzip,sys
-base=Path(__file__).resolve().parent
-def read(n):return (base/n).read_text(encoding='utf-8')
-def zip64(n):return b64encode(gzip.compress((base/n).read_bytes(),compresslevel=9,mtime=0)).decode('ascii')
-mobile='--movil' in sys.argv
-ortho='pnoa-mobile.jpg' if mobile else 'pnoa.jpg'
-p=read('shell.html')
-game=read('game.js')
-if mobile:
- p=p.replace('</style>',read('mobile_hud.css')+'\n</style>',1)
- p=p.replace('<title>Rivas · Sector 01</title>','<title>GT: Rivas City · Móvil</title>',1)
- game=game.replace('window.rivasPk19Audit=',read('mobile_hud.js')+'\nwindow.rivasPk19Audit=',1)
+import re
+import shutil
 
-for token,value in [
- ('/*THREE*/',read('three.min.js')),('/*DATA*/',zip64('sector.json')),('/*EXPANSION_DATA*/',zip64('expansion.json')),('/*ELEVATION_DATA*/',zip64('elevation.json')),('/*RELIEF*/',zip64('relief.json')),('/*CITY_DATA*/',zip64('citywide.json')),('/*URBAN_DATA*/',zip64('urban_cover.json')),
- ('/*COMMERCE_DATA*/',read('mapped_shops.json')),('/*TRAFFIC_DATA*/',read('traffic.json')),('/*ORTHO*/',b64encode((base/ortho).read_bytes()).decode('ascii')),
- ('/*GAME*/',game.replace('/*CITY_MAP*/',read('citywide_map.js')).replace('/*GARAGE*/',read('taller.js')).replace('/*AUDIO*/',read('vehicle_audio.js')).replace('/*WAYPOINTS*/',read('waypoints.js'))
-   .replace('/*TERRAIN*/',read('terrain.js').replace('/*URBAN_COVER*/',read('paint_urban_cover.js')).replace('/*EXPANSION_TERRAIN*/',read('expanded_terrain.js')).replace('/*CRISTO_RELIEF*/',read('cristo_relief.js').replace('/*CRISTO_MDT05*/',read('cristo_mdt05.json'))).replace('/*LEVELS*/',read('levels.js')).replace('/*METRO_BRIDGES*/',read('metro_bridges.js')).replace('/*OUTER_BRIDGES*/',read('outer_bridges.js')).replace('/*FUTURA_VIADUCT*/',read('futura_viaduct.js')).replace('/*PUEBLO_ACCESS*/',read('pueblo_access.js')).replace('/*ENTRY17*/',read('entry17.js')).replace('/*PARKING_PROFILE*/',read('parking_profile.js')).replace('/*RAIL_CLEARANCE*/',read('rail_clearance.js')).replace('/*RELIEF_STEPS*/',read('relief_steps.js')).replace('/*ZIGURAT_SCALE*/',read('zigurat_scale.js')).replace('/*CURB_PROFILE*/',read('curb_profile.js')).replace('/*CORE_TERRAIN*/',read('core_terrain.js')).replace('/*MALL_COURTYARD*/',read('rc_courtyard.js')))
-   .replace('/*FACADES*/',read('facades.js').replace('/*LORCA_SITE*/',read('lorca_site.js')).replace('/*MUNICIPAL*/',read('ayto_refinement.js')+'\n'+read('town_hall_mall.js')+'\n'+read('ecopolis.js')).replace('/*MALL_APPLE*/',read('mall_apple.js') if (base/'mall_apple.js').exists() else 'const mallApple=null;').replace('/*METRO_SITE*/',read('metro_site.js')).replace('/*SANTA_MONICA*/',read('santa_monica_site.js')).replace('/*FUTURA_SITE*/',read('futura_site.js')).replace('/*METRO_SURFACE*/',read('metro_surface_data.js')+'\n'+read('metro_surface.js')).replace('/*SPORTS_SITE*/',read('sports_site.js')).replace('/*PILAR_BARDEM*/',read('pilar_bardem.js')).replace('/*COMMERCIAL_FACES*/',read('commercial_faces.js')).replace('/*RIVAS_COMMERCIAL*/',read('rivas_commercial_upgrade.js')).replace('/*SCHOOL_SITE*/',read('school_site.js') if (base/'school_site.js').exists() else 'const schoolSite=null;').replace('/*MCD_STREET*/',read('mcd_street.js')).replace('/*BELLAVISTA_SITE*/',read('bellavista_site.js') if (base/'bellavista_site.js').exists() else 'const bellavistaSite=null;').replace('/*PARKING_MESH*/',read('parking_mesh.js')).replace('/*MALL_PATIO_MESH*/',read('rc_courtyard_mesh.js')))
-   .replace('/*INTERCHANGE*/',read('interchange.js').replace('/*CITY_ROUNDABOUTS*/',read('roundabouts.js')).replace('/*URBAN_ROADS*/',read('urban_roads.js')).replace('/*OESTE_SURFACE*/',read('oeste_surface.js')).replace('/*OESTE_DETALLES*/',read('oeste_detalles.js')).replace('/*PIRULI_ISLAND*/',read('piruli_island.js')).replace('/*PIRULI_LANDMARK*/',read('piruli_landmark.js') if (base/'piruli_landmark.js').exists() else 'const piruliLandmark=null;')).replace('/*PHOTO_MODE*/',read('photo_mode.js')).replace('/*INTERIOR*/',read('interiors.js').replace('/*LOCAL_INTERIORS*/',read('local_interiors.js'))).replace('/*CORE_STREET*/',read('core_street.js')).replace('/*EXPANSION_BUILDINGS*/',read('expanded_buildings.js')).replace('/*MIGUEL_RIOS*/',read('miguel_site.js')).replace('/*COMMERCE_UI*/',read('commerce_ui.js')).replace('/*CORE_TREES*/',read('core_trees.js')).replace('/*AMBIENT*/',read('ambient_traffic.js').replace('/*A3_TRAFFIC*/',read('traffic_a3.js'))).replace('/*VEHICLE*/',read('vehicle.js').replace('/*TIRES*/',read('tire_physics.js'))))
-]:
- p=p.replace(token,value.replace('</script','<\\/script'))
-(base/('Rivas_Sector01_v36_Movil.html' if mobile else 'Rivas_Sector01_v36.html')).write_text(p,encoding='utf-8')
+ROOT = Path(__file__).resolve().parent
+MARKER = re.compile(r'/\*([A-Z][A-Z0-9_]*)\*/')
+DATASETS = {
+    'DATA': 'sector', 'RELIEF': 'relief', 'CITY_DATA': 'citywide', 'URBAN_DATA': 'urban_cover',
+    'EXPANSION_DATA': 'expansion', 'ELEVATION_DATA': 'elevation',
+}
+VENDOR = 'vendor/three/three.min.js'
+MOBILE_TITLE = 'GT: Rivas City · Móvil'
+DESKTOP_TITLE = 'Rivas · Sector 01'
+
+
+def read(name):
+    return (ROOT / name).read_text(encoding='utf-8')
+
+
+def b64_bytes(payload):
+    return base64.b64encode(payload).decode('ascii')
+
+
+def ordered(directory):
+    order = read(directory + '/orden.txt').splitlines()
+    if not order or len(order) != len(set(order)):
+        raise ValueError(f'Lista de archivos incompleta o repetida: {directory}')
+    return ''.join(read(directory + '/' + name) for name in order if name)
+
+
+def replace_once(text, old, new):
+    if text.count(old) != 1:
+        raise ValueError(f'Se esperaba una sola aparición de {old!r}')
+    return text.replace(old, new, 1)
+
+
+def compile_game():
+    manifest = json.loads(read('src/componentes.json'))
+    used = set()
+
+    @functools.lru_cache(maxsize=None)
+    def fragment(key, parents):
+        if key in parents:
+            raise ValueError('Dependencia circular: ' + ' → '.join((*parents, key)))
+        if key not in manifest:
+            raise ValueError(f'Componente sin resolver: {key}')
+        used.add(key)
+        body = '\n'.join(read(path) for path in manifest[key])
+        return MARKER.sub(lambda match: fragment(match[1], (*parents, key)), body)
+
+    game = MARKER.sub(lambda match: fragment(match[1], ()), ordered('src/game'))
+    unused = sorted(set(manifest) - used)
+    if unused:
+        raise ValueError(f'Componentes sin usar: {unused}')
+    return game
+
+
+def configure_hud(game, edition):
+    if edition == 'desktop':
+        return replace_once(game, '/* mobile-hud */', '')
+    source = read('src/ui/mobile_hud.js')
+    if edition == 'web':
+        source = 'if (mobileEdition) {\n' + source + '\n}'
+    return replace_once(game, '/* mobile-hud */', source)
+
+
+def base_page(mobile=False):
+    page = read('src/app/pagina.html')
+    return replace_once(page, f'<title>{DESKTOP_TITLE}</title>', f'<title>{MOBILE_TITLE}</title>') if mobile else page
+
+
+def build_offline(mobile, out):
+    game = configure_hud(compile_game(), 'mobile' if mobile else 'desktop')
+    css = ordered('src/styles')
+    if mobile:
+        css = css + read('src/styles/movil.css') + '\n'
+    page = base_page(mobile)
+    page = replace_once(page, '/*BASE_STYLES*/', css)
+    bootstrap = read('src/app/carga-local.js')
+    ortho = ROOT / 'assets/ortofoto' / ('pnoa-mobile.jpg' if mobile else 'pnoa.jpg')
+    values = {key: b64_bytes(gzip.compress((ROOT / f'data/{name}.json').read_bytes(), compresslevel=9, mtime=0))
+              for key, name in DATASETS.items()}
+    values.update(ORTHO=b64_bytes(ortho.read_bytes()), TRAFFIC_DATA=read('data/traffic.json'),
+                  COMMERCE_DATA=read('data/mapped_shops.json'), GAME=game)
+    boot = MARKER.sub(lambda m: values[m[1]].replace('</script', '<\\/script'), bootstrap)
+    page = replace_once(page, '<!--SCRIPTS-->',
+                        f'<script>{read(VENDOR)}</script><script>{boot}</script>')
+    out.write_text(page, encoding='utf-8')
+
+
+def web_page(mobile):
+    page = base_page(mobile)
+    page = replace_once(page, '<html lang="es">', '<html lang="es" data-edicion="movil">' if mobile else '<html lang="es" data-edicion="escritorio">')
+    styles = '<link rel="stylesheet" href="assets/juego.css">'
+    if mobile:
+        styles += '\n<link rel="stylesheet" href="assets/movil.css">'
+    page = replace_once(page, '<style>\n/*BASE_STYLES*/</style>', styles)
+    return replace_once(page, '<!--SCRIPTS-->',
+                        '<script src="assets/three.min.js" defer></script>\n'
+                        '<script src="assets/juego.js" defer></script>')
+
+
+def build_site(out):
+    game = configure_hud(compile_game(), 'web')
+    game = replace_once(game, "orthoImg.src='data:image/jpeg;base64,'+ORTHO;", 'orthoImg.src=ORTHO;')
+    boot = replace_once(read('src/app/carga-web.js'), '/*GAME*/', game)
+    for name in ('assets', 'datos', 'media'):
+        (out / name).mkdir(parents=True, exist_ok=True)
+    (out / '.nojekyll').touch()
+    (out / 'index.html').write_text(web_page(False), encoding='utf-8')
+    (out / 'movil.html').write_text(web_page(True), encoding='utf-8')
+    (out / 'assets/juego.css').write_text(ordered('src/styles'), encoding='utf-8')
+    (out / 'assets/juego.js').write_text(boot, encoding='utf-8')
+    shutil.copyfile(ROOT / VENDOR, out / 'assets/three.min.js')
+    shutil.copyfile(ROOT / 'vendor/three/THREE-LICENSE.txt', out / 'assets/THREE-LICENSE.txt')
+    shutil.copyfile(ROOT / 'src/styles/movil.css', out / 'assets/movil.css')
+    for name in (*DATASETS.values(), 'traffic', 'mapped_shops'):
+        shutil.copyfile(ROOT / f'data/{name}.json', out / f'datos/{name}.json')
+    for name in ('pnoa.jpg', 'pnoa-mobile.jpg'):
+        shutil.copyfile(ROOT / f'assets/ortofoto/{name}', out / f'media/{name}')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--movil', action='store_true', help='crear el HTML autónomo para móvil')
+    modes.add_argument('--web', action='store_true', help='generar el sitio servido por GitHub Pages')
+    parser.add_argument('--salida', type=Path, help='archivo HTML o carpeta del sitio')
+    args = parser.parse_args()
+    if args.web:
+        build_site(args.salida or ROOT / 'docs')
+    else:
+        build_offline(args.movil, args.salida or ROOT / ('Rivas_Sector01_v36_Movil.html' if args.movil else 'Rivas_Sector01_v36.html'))
+
+
+if __name__ == '__main__':
+    main()

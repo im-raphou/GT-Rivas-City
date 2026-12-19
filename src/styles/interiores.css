@@ -1,0 +1,33 @@
+#doorAction {
+  position: absolute;
+  left: 50%;
+  bottom: 58px;
+  transform: translateX(-50%);
+  cursor: pointer;
+  pointer-events: auto;
+  background: #ffcf77;
+  color: #1b211a;
+  border: 1px solid #513f28;
+  border-radius: 4px;
+  padding: 10px 13px;
+  font: 850 12px system-ui;
+  letter-spacing: 0.045em;
+}
+.indoors .map,
+.indoors .viewbar,
+.indoors .tag,
+.indoors .info {
+  display: none !important;
+}
+.photoMode #doorAction {
+  display: none !important;
+}
+@media (max-width: 550px) {
+  #doorAction {
+    bottom: 134px;
+  }
+  #interiorTag {
+    top: 12px;
+    max-width: 93vw;
+  }
+}

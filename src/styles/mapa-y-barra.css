@@ -1,0 +1,131 @@
+.map {
+  pointer-events: auto;
+  background: #18231ef7;
+  box-shadow: 0 10px 24px #101a1850;
+  padding: 7px;
+  z-index: 3;
+}
+.mapbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 6px;
+}
+.mapbar button,
+.viewbar button {
+  font: 800 10px system-ui;
+  letter-spacing: 0.07em;
+  color: #dfe9db;
+  background: #30423a;
+  border: 1px solid #53675c;
+  border-radius: 4px;
+  padding: 5px 7px;
+  cursor: pointer;
+}
+.mapbar button[aria-pressed='true'],
+.viewbar button[aria-pressed='true'] {
+  color: #1b2217;
+  background: #f7d38a;
+  border-color: #f7d38a;
+}
+#map {
+  border-radius: 3px;
+  outline-offset: 3px;
+  touch-action: manipulation;
+}
+.map[data-god='true'] #map,
+.map[data-route='true'] #map {
+  cursor: crosshair;
+}
+.mapnote {
+  font-size: 10px;
+  color: #c3d0c0;
+  margin: 6px 1px 0;
+  letter-spacing: 0.025em;
+  min-height: 1em;
+}
+.map.large {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(86vw, 66vh, 620px);
+  border: 1px solid #87988d;
+  box-shadow:
+    0 0 0 100vmax #101a18ab,
+    0 16px 36px #101a1899;
+}
+.map.large .mapbar button {
+  font-size: 12px;
+  padding: 7px 10px;
+}
+.viewbar {
+  position: absolute;
+  left: 18px;
+  top: 111px;
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+.viewbar button {
+  background: #18231ef0;
+  padding: 7px 9px;
+}
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 58px;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  width: max-content;
+  background: #18231ef5;
+  border: 1px solid #f7d38a;
+  color: #ffe8b9;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+#start {
+  z-index: 4;
+}
+.cinema #hud > :not(.credits),
+.aerial .poi,
+.aerial .aim {
+  display: none !important;
+}
+@media (max-width: 550px) {
+  .map {
+    min-width: 136px;
+  }
+  .mapbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .mapbar button {
+    min-width: 0;
+    width: 100%;
+    min-height: 23px;
+  }
+  .viewbar {
+    left: 10px;
+    top: 90px;
+    max-width: 175px;
+    flex-wrap: wrap;
+  }
+  .mapnote {
+    font-size: 9px;
+  }
+  .mapbar button {
+    font-size: 8px;
+    padding: 4px;
+  }
+  .toast {
+    bottom: 141px;
+  }
+}
+
+.viewbar {
+  max-width: min(570px, calc(100vw - 235px));
+  flex-wrap: wrap;
+}
