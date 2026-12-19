@@ -1,0 +1,24 @@
+RIVAS / SECTOR 01 · v0.33 — Centro de Salud Santa Mónica
+
+Se sustituye el volumen residencial genérico por el exterior del centro de
+salud en la calle de las Acacias 120. Huella OSM W9192029, distinta del
+perímetro de la actividad W1171245151. Se mantienen los edificios vecinos.
+Pieza baja de cubierta plana con franjas de luz, frente de hormigón claro,
+rótulo, acceso acristalado retranqueado, lamas y pavimento de la entrada.
+Las cotas del rótulo, la altura y el umbral son aproximaciones visuales.
+No incluye interior ni describe la organización o actividad interna.
+La plaza y los elementos de calle están representados, no levantados.
+
+SANTA MÓNICA te lleva a la acera de entrada con Godmode activo y marca una
+ruta con Godmode apagado. El volumen del edificio conserva la colisión
+de su huella; el acercamiento por la calle se mantiene libre.
+
+Fuentes:
+https://www.comunidad.madrid/centros/centro-salud-santa-monica
+https://www.rivasciudad.es/equipamiento/centro-de-salud-santa-monica/
+https://sede-electronica.rivasciudad.es/wp-content/uploads/sites/6/2018/04/centro-de-salud-santa-monica.jpg
+https://www.openstreetmap.org/way/9192029
+No se incorporó la fotografía al prototipo.
+
+El sector ampliado, el coche Sport, el Miguel Ríos y el puente norte se
+mantienen. Véase NOTAS-v31.txt y NOTAS-v32.txt.

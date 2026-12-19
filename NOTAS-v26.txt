@@ -1,0 +1,4 @@
+RIVAS / Prototipo 0.26
+Taller ficticio en el parking de Rivas Centro. Entra por una de las rampas, sigue el rombo del minimapa y detente en el cajón verde para abrirlo con E, el botón Taller o el aviso táctil. Los ajustes se guardan en el navegador cuando permite guardar datos del archivo.
+Tiene seis pinturas, tres llantas, tres motores, tres compuestos y tres suspensiones. El motor y los neumáticos cambian aceleración y agarre fuera del aparcamiento; su límite interior sigue activo. La suspensión cambia amortiguación y altura visual. Se mantiene el comportamiento de serie al restaurar valores.
+Carrocería, frontal y llantas nuevos. El lugar del taller no corresponde a un negocio real.

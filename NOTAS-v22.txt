@@ -1,0 +1,12 @@
+RIVAS v0.22 · Un parque que se puede recorrer
+
+Más → BELLAVISTA abre el sendero al estanque y al mirador en espiral.
+Más → PASARELA BELLAVISTA te acerca al extremo del puente del parque. Se puede cruzar a pie en ambos sentidos y volver al sendero; los laterales no permiten salirse por la barandilla. No es un paso para coches.
+
+El arbolado y las zonas de tierra, césped y matorral se han estimado a partir de la ortofoto del IGN. Se usan copas y formas 3D, no la foto como textura local. No se afirma la especie ni la altura exacta de cada árbol. El estanque sigue representado en seco por la referencia del usuario.
+La base se mantiene: revisiones de Rivas Oeste, guardarraíles al arcén y líneas de incorporación, Fundición, Rivas Centro, Ayuntamiento, Cerro y comercios.
+
+Fuentes: Parque Bellavista del Ayuntamiento https://www.rivasciudad.es/equipamiento/parque-bellavista/
+Pasarela en OSM https://www.openstreetmap.org/way/194707914 
+Ortofoto de contraste: © IGN (PNOA); © OpenStreetMap contributors (ODbL).
+La cartografía integrada se recompila sin red con build_html.py. Los scripts de levantamiento de muestras no son necesarios para reconstruir el HTML.

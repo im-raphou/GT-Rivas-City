@@ -1,0 +1,5 @@
+RIVAS / Prototipo 0.29
+- Cerro del Telégrafo: se recalibra el óvalo a 400 m en la línea de medición de la primera calle y se dibujan ocho calles. La huella reconstruida mide aproximadamente 91 × 178 m. El campo central, el campo adyacente y las calles conservan la ubicación.
+- Fundición: se elimina el tramo de pretil alto al oeste de la explanada. El pavimento pasa a encontrarse en pendiente con la calle; las escaleras y el tramo de barandilla a su lado permanecen.
+- El mapa usa PNOA/MDT del IGN y datos de OpenStreetMap. Las dimensiones de la pista se contrastaron con el folleto municipal; no son un levantamiento de los bordillos.
+- No se ha añadido una misión de cámara. Se conservan el taller, el tráfico y el metro de versiones anteriores.

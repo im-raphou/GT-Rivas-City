@@ -1,0 +1,27 @@
+RIVAS / SECTOR 01 · v0.32
+
+PUENTE NORTE
+Primer paso a distinto nivel comprobado en la ampliación. El tablero sigue
+la traza de OSM W31512036, unos 103 m de tramo elevado, con empalmes unidos
+a los accesos cartografiados. La rasante del prototipo es una estimación a
+partir de IGN y del gálibo virtual, no un levantamiento del puente real.
+Tablero, aceras, barandillas, pilares separados de las calzadas inferiores
+y navegación independiente. PUENTE NORTE coloca el coche en la aproximación
+si Godmode está activo; apagado, marca ruta. La versión anterior trataba el
+cruce como superficie sobre el terreno.
+
+MIGUEL RÍOS
+Separados los edificios bajos de servicio y la base permanente del escenario,
+sin la fachada de viviendas genérica. Escenario de concierto representativo,
+terrazas y pasos radiales. Exterior aproximado, sin backstage. Las referencias
+municipales no están incorporadas al juego.
+
+CALZADAS
+Corrección adicional del material de fondo de carreteras exteriores para que
+la transición entre la malla de terreno y la del asfalto no deje manchas de
+tierra sobre la zona asfaltada. El resto de los puentes exteriores no se
+presenta como resuelto. Las extensiones de La Luna, Urbanizaciones y Rivas
+Pueblo se conservan.
+
+DATOS: véase NOTAS-v31.txt. El código audit_grade.py genera una lista de
+cruces a revisar a partir de las etiquetas y la geometría OSM.

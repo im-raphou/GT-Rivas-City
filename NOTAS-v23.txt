@@ -1,0 +1,6 @@
+RIVAS v0.23 · Parking de Rivas Centro
+Abre el HTML en Chrome o Edge de escritorio y elige MÁS → PARKING RIVAS CENTRO. Te coloca en el coche en la calle, antes de la rampa oeste. Entra por la rampa, sigue el carril del parking y sube por la salida este. Puedes parar en las plazas sin salir de la partida. La colocación exterior sigue los accesos cartografiados. La distribución, cotas y plazas interiores son una recreación para el juego, no un plano real. No se ha añadido aún un taller o sistema de personalización.
+
+Se bloquea la escalinata de Fundición para el coche y se conserva la subida a pie. El juego no debería colocar un coche dentro de las escaleras al saltar con el mapa. Se añadió una base ajustada al terreno en el cuerpo principal del Centro Cultural Federico García Lorca para que no quede una franja flotando sobre la plaza.
+
+Mapa y relieve: © OpenStreetMap contributors (ODbL), © IGN España · PNOA / MDT05. Entrada oeste aproximada desde la calle según W715737714: https://www.openstreetmap.org/way/715737714. Rampa este W1079840267: https://www.openstreetmap.org/way/1079840267. Ficha municipal https://todoenrivas.rivasciudad.es/es/shops/estacionamiento-del-centro-comercial-rivas-centro .

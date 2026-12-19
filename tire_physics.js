@@ -1,0 +1,105 @@
+/*
+ * Rivas vehicle dynamics. Independent JS implementation, informed by RVP's
+ * separation of surface grip, steering, axle friction and suspension.
+ * Reference: https://github.com/JustInvoke/Randomation-Vehicle-Physics
+ * No upstream code or Unity assets included.
+ */
+const RivasTires=(()=>{
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const mix=(a,b,t)=>a+(b-a)*t;
+ const sig=(n)=>n<0?-1:1;
+ const presets=[
+  {label:'CALLE',front:1.04,rear:1.05,hand:.24,steer:.97,returnGrip:10.1},
+  {label:'DRIFT',front:1.03,rear:.86,hand:.145,steer:1.12,returnGrip:5.7}
+ ];
+ // Longitudinal envelopes of fictional setups, in m/s and m/s².
+ const drive=[
+  {name:'Serie',top:46.5,launch:5.25,power:153,ratios:[.205,.34,.49,.665,.835,1.016]},
+  {name:'Sport',top:61.5,launch:6.65,power:256,ratios:[.19,.315,.465,.63,.808,1.012]},
+  {name:'Rally',top:54.0,launch:7.45,power:229,ratios:[.18,.295,.427,.58,.762,1.014]}
+ ];
+ function init(yaw=0){return {yaw,yawRate:0,vx:0,vz:0,turn:0,grip:1,handMix:0,load:0,fx:0,fy:0,slipF:0,slipR:0,speed:0,steer:0,gear:0,shift:0,rpm:890,drifting:false};}
+ function tire(latRequest,longitudinal,capacity){
+  const maxLat=Math.sqrt(Math.max(0,capacity*capacity-longitudinal*longitudinal));
+  return Math.tanh(latRequest/Math.max(.15,maxLat))*maxLat;
+ }
+ function step(st,input,dt){
+  const cfg=presets[input.mode]||presets[0];
+  const sf=-Math.sin(st.yaw),cf=-Math.cos(st.yaw),sr=Math.cos(st.yaw),cr=-Math.sin(st.yaw);
+  const u=sf*st.vx+cf*st.vz,v=sr*st.vx+cr*st.vz,mag=Math.hypot(u,v);
+  const turn=clamp(input.turn,-1,1),throttle=clamp(input.throttle,-1,1);
+  st.turn=mix(st.turn,turn,1-Math.exp(-dt*(turn===0?13:10.3)));
+  st.grip=mix(st.grip,input.grip,1-Math.exp(-dt*7.5));
+  st.handMix=mix(st.handMix,Number(input.hand),1-Math.exp(-dt*(input.hand?17:cfg.returnGrip)));
+  // More lock for manoeuvres, less input at speed.
+  const limit=mix(.54,.142,clamp((mag-2)/24,0,1))*mix(1,.50,clamp((mag-25)/35,0,1))*cfg.steer;
+  const delta=-st.turn*limit;st.steer=delta;
+  const a=1.14,b=1.26,L=a+b;
+  // Engine, brake, aerodynamic drag, and slope in longitudinal coordinates.
+  const engine=drive[input.motor]||drive[0],parking=!!input.parking,forward=Math.max(0,u);
+  const roadFactor=input.loose?(.63+st.grip*.34):1;
+  const gearSpeed=engine.top*engine.ratios[st.gear];
+  st.shift=Math.max(0,st.shift-dt);
+  if(!parking&&st.shift<=0){
+   if(st.gear<5&&forward>gearSpeed){st.gear++;st.shift=.14;}
+   else if(st.gear>0&&forward<engine.top*engine.ratios[st.gear-1]*.77){st.gear--;st.shift=.10;}
+  }
+  const ratio=clamp(forward/(engine.top*engine.ratios[st.gear]),0,1.04);
+  st.rpm=890+5900*ratio;
+  const traction=clamp(.34+st.grip*.66,.60,1.11);
+  const gearPush=(.91+.105*Math.sin(Math.PI*ratio));
+  const enginePush=Math.min(engine.launch*traction,engine.power/Math.max(1,forward))*gearPush*roadFactor;
+  const governed=engine.top*(input.loose?.69+.20*st.grip:1);
+  const governor=clamp((governed+.90-forward)/3.2,0,1);
+  const gas=parking?5.0:enginePush*governor*(st.shift>0?.30:1);
+  const target=throttle>0?(u<-1.35?8.7:gas):throttle<0?(u>1.7?-10.6*traction:-3.35):0;
+  const coast=throttle===0?.057:.018;
+  let longitudinal=target-.00072*u*Math.abs(u)-coast*u-Math.tanh(u*1.6)*(input.loose?.43:.19);
+  longitudinal+=input.slope||0;
+  if(u>governed+1.5)longitudinal=Math.min(longitudinal,-.6*(u-governed));
+  if(u<-5.0)longitudinal=Math.max(longitudinal,-.8*(u+5.0));
+  if(input.maneuver){
+   // The existing low-speed controller fits the three hand-aligned parking mouths.
+   const pull=u>3.9&&throttle<0?-17.1:throttle>0?12.4:throttle<0?-6.65:0;
+   longitudinal=pull-.018*u*Math.abs(u)-(.19+(throttle===0?.37:0))*u+(input.slope||0);
+   if(u<-8.1)longitudinal=Math.max(longitudinal,-.9*(u+8.1));
+  }
+  // Space loads the rear brake but never commands reverse by itself.
+  longitudinal-=st.handMix*(2.15*Math.tanh(u*1.35)+.12*u);
+  const transfer=clamp(-longitudinal*.024,-.23,.25);
+  st.load=mix(st.load,transfer,1-Math.exp(-dt*8));
+  const inertia=1.34,vDenom=Math.max(Math.abs(u),2.8);
+  const sF=Math.atan2(v-a*st.yawRate,vDenom)-delta*sig(u);
+  const sR=Math.atan2(v+b*st.yawRate,vDenom);
+  st.slipF=sF;st.slipR=sR;
+  const gFront=st.grip*cfg.front*(1+st.load),gRear=st.grip*cfg.rear*(1-st.load)*mix(1,cfg.hand,st.handMix);
+  // Braking can use up part of available tire force, leaving less for cornering.
+  const fxF=clamp(Math.abs(longitudinal)*(longitudinal<0?.36:.28),0,gFront*4.3);
+  const fxR=clamp(Math.abs(longitudinal)*(longitudinal<0?.24:.41)+st.handMix*1.7,0,gRear*2.7);
+  const Ff=tire(-sF*19.0,fxF,gFront*7.15), Fr=tire(-sR*23.0,fxR,gRear*7.15);
+  const low=1-clamp((mag-.7)/3.7,0,1); 
+  let lateral=mix(Ff*Math.cos(delta)+Fr,-v*7.8,low);
+  if(u<-.3)lateral=mix(lateral,-v*7.3,.80);
+  const kine=-Math.tan(delta)*u/L;
+  const yawMoment=(-a*Ff+b*Fr)/inertia-.94*st.yawRate;
+  let desiredRate=st.yawRate+yawMoment*dt;
+  const kWeight=u<-.3?.86:low*.94;
+  desiredRate=mix(desiredRate,kine,kWeight*(1-Math.exp(-dt*16)));
+  if(mag<.26&&throttle===0)desiredRate*=Math.exp(-dt*10);
+  // Retain a modest, predictable handbrake rotation on keyboard controls.
+  desiredRate+=st.turn*st.handMix*clamp((mag-2.6)/8.5,0,1)*2.7*dt;
+  st.yawRate=clamp(desiredRate,-2.36,2.36);
+  st.fx=longitudinal;st.fy=lateral;
+  st.vx+=(sf*longitudinal+sr*lateral)*dt;
+  st.vz+=(cf*longitudinal+cr*lateral)*dt;
+  st.yaw+=st.yawRate*dt;
+  if(Math.abs(st.yaw)>8*Math.PI)st.yaw=Math.atan2(Math.sin(st.yaw),Math.cos(st.yaw));
+  st.speed=Math.hypot(st.vx,st.vz)*sig(u||throttle||1);
+  if(Math.abs(st.speed)<.10&&throttle===0){st.vx=st.vz=0;st.speed=0;}
+  const latNow=st.vx*Math.cos(st.yaw)-st.vz*Math.sin(st.yaw);
+  st.drifting=Math.abs(latNow)>1.65&&Math.abs(st.speed)>4.4&&(st.handMix>.11||Math.abs(sR)>.22);
+  return st;
+ }
+ return {init,step,presets,drive};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=RivasTires;

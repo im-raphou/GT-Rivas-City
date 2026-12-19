@@ -1,0 +1,5 @@
+RIVAS / Prototipo 0.25
+- Colisiones: el coche conserva el ángulo válido al tocar un objeto; desliza si encuentra una trayectoria libre; la marcha atrás permite separarse. Impactos con tráfico por volumen orientado, no por una caja alineada al mapa. Los bordes cartografiados del agua actúan como límites.
+- TODO RIVAS: silueta y relieve del municipio en una vista general del mapa. El rectángulo dorado señala el sector transitable de este prototipo, no todo Rivas. IGN MDT25 resampleado a 50 m y límite cartográfico OpenStreetMap (relación 343293).
+- Coordenadas, cota aproximada y nivel bajo el título. Accesos de La Espiral y las cuatro vías de Rivas Centro de la 0.24.
+- El interior del parking no es un plano real. No se distribuyen las capturas aportadas como referencias.

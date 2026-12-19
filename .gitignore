@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+QA_*.html
+qa_*.html
+qa_*.log
+
+# Salidas locales del compilador
+Rivas_Sector01_v*.html

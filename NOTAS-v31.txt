@@ -1,0 +1,38 @@
+RIVAS / SECTOR 01 · v0.31 — De barrio a barrio
+
+La zona jugable continua incorpora La Luna, Urbanizaciones/Covibar II,
+Casco Antiguo de Rivas Pueblo y el entorno del Miguel Ríos. Incluye márgenes
+periurbanos para enlazar calles. No se afirma que todo el término municipal
+o los interiores estén recreados. TODO RIVAS sigue siendo el mapa municipal.
+BARRIOS alterna los cuatro accesos. Con Godmode desactivado marca una ruta
+aproximada en lugar de teletransportar. RUTA BAMBÚ vuelve a dirigir al centro.
+Los barrios nuevos arrancan con huellas OSM y fachadas simplificadas; no son
+reproducciones uno a uno. El anfiteatro es una recreación exterior con
+terrazas, accesos y una configuración de concierto representativa, no
+un modelo del montaje real de un evento.
+Referencia: https://www.rivasciudad.es/equipamiento/auditorio-miguel-rios/
+Vista exterior municipal: https://www.rivasciudad.es/wp-content/uploads/2024/05/RDRC-mayo-2024.pdf#page=11
+Huella aproximada: https://www.openstreetmap.org/way/221708307
+
+Se sustituyen las vías dibujadas por franjas de calzada tridimensionales,
+con uniones, marcas y secciones de distintos materiales. La pintura de la
+capa general permanece como fondo en las transiciones. Las pistas y sendas
+no se convierten en carreteras de asfalto. Protegidos los accesos del parking,
+las calzadas segregadas y el paso inferior ya construidos. Se comprueba una
+muestra de 748 puntos de calzada, 50 glorietas y las cuatro llegadas de barrio.
+No es un levantamiento de anchos ni señalización. Los puentes nuevos fuera
+del sector anterior requieren aún sus rasantes y colisiones propias.
+
+TERRENO / ATRIBUCIONES
+Los ejes y edificios representados proceden de OpenStreetMap:
+© OpenStreetMap contributors; datos derivados ODbL.
+https://www.openstreetmap.org/copyright/es
+© IGN España · MDT05 en el núcleo, MDT25 en la ampliación; PNOA para foto aérea
+del núcleo: https://pnoa.ign.es/ y https://servicios.idee.es/wcs-inspire/mdt
+© D.G. Catastro · alturas derivadas del núcleo.
+Las fotografías de referencia no se distribuyen en el juego.
+expansion.json y elevation.json son los datos procesados para esta entrega.
+El archivo móvil conserva el mismo mundo y reduce solo la foto aérea del mapa.
+No exige red: descarga el HTML y ábrelo en Chrome o Edge con WebGL.
+En el proyecto, python build_html.py recompone el escritorio,
+y python build_html.py --movil recompone el HTML ligero.

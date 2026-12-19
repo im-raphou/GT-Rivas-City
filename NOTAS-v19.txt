@@ -1,0 +1,22 @@
+RIVAS v0.19 — 19 de diciembre de 2026
+
+NUEVO EN ESTA VERSIÓN
+• Más → Fundición: escalinata en abanico frente a la glorieta de Almendros/Miguel Hernández; permite continuar a pie por la terraza hasta el vestíbulo norte. El acceso desde la plaza sigue separado.
+• H: pasarela sur del Ayuntamiento continua hasta el umbral bajo el voladizo. No da acceso al interior administrativo.
+• Más → Pasarela Pirulí: puedes cruzar a pie la trinchera este. La autovía A‑3, el puente para coches y la glorieta en superficie no son la misma vía; los dos pasos inferiores son independientes pero comparten un corte en el lado este.
+• Más → Polideportivo: Cerro del Telégrafo con pabellón, pista de atletismo, gradas y pistas en terrazas. Cotas aproximadas sobre el MDT IGN.
+• Más → La Escuela: vista exterior del CEIP. Sin interior. El mural del juego es un diseño propio que evoca la paleta, no una copia.
+• El Pilar Bardem tiene torre, balcones de servicio y bloque de ladrillo. Tiendanimal y Nike de H2O incorporan un frente diferenciado; no se puede entrar en todas las tiendas.
+• Comercios: 425 establecimientos y servicios cartografiados en el sector. Puedes filtrar, activar puntos y acercarte o poner una ruta. Datos OSM aproximados; un pin no da puerta ni estado de apertura. Atlas aparte con fuentes.
+• Bambú: sigue como boceto del local histórico. Las imágenes públicas no permiten clavar la distribución. No hay un plano medido.
+ 
+INICIO
+Abre Rivas_Sector01_v19.html en Chrome o Edge de escritorio. No hace falta un servidor ni conexión. Si el visor móvil no ejecuta HTML, descarga el juego y ábrelo en el ordenador. Probado en Chromium sin red y con viewport/tacto de iPhone simulado; no comprobado en Safari/iPhone físico ni en el MSI de Raphou.
+
+FUENTES
+Atlas: Rivas_v19_Atlas_de_referencias.html (enlaces a documentos y fotos originales, más listado OSM).
+Base cartográfica: © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright/es
+Terreno y contraste aéreo: © IGN España · MDT05 / PNOA, https://pnoa.ign.es/
+Alturas de enrutado/edificios derivadas de la Dirección General del Catastro cuando disponibles: https://www.catastro.hacienda.gob.es/webinspire/
+Imágenes usadas para interpretar fachadas y urbanización: no embebidas como texturas. Marcas solo identificativas, no colaboración.
+Ajustes de rasante, cotas y entradas reconstruidos para juego a partir de cartografía e imágenes, no levantamiento técnico.

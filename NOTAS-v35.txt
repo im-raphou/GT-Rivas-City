@@ -1,0 +1,26 @@
+RIVAS / SECTOR 01 · v0.35 — Entradas a Rivas
+
+A-3, salida 17: pasos elevados trazados según OSM W33720273 y W35626034,
+conservando los ramales de superficie en el otro lado. El enlace desde
+Madrid se toma circulando en sentido Valencia; el enlace desde Valencia,
+en sentido Madrid. Ambos llegan al inicio de Aurelio Álvarez. No se debe
+confundir con el viaducto de la estación de Metro de Rivas Futura.
+
+A-3, salida 19: se representa el paso inferior W30111327 entre Areneros y
+avenida de Francia, con pavimento, techo, muros y portales. La autovía y
+ramales que cruzan arriba mantienen su nivel. La llegada desde Madrid usa
+el paso inferior; la llegada desde Valencia accede por el lado del Pueblo
+sin forzar ese rodeo.
+
+M-823, Cristo de Rivas: se sigue el trazado municipal reabierto en 2024, el
+acceso al barrio por el este y los dos pasos a distinto nivel cartografiados.
+La obra futura y los movimientos todavía no verificados no se dibujan como
+carreteras nuevas. Las cotas del juego son estimadas de IGN, no rasantes
+certificadas ni instrucciones de circulación reales.
+
+Referencias:
+https://www.rivasciudad.es/portal/RecursosWeb/DOCUMENTOS/1/0_20212_1.pdf#page=72
+https://www.rivasciudad.es/ayuntamiento-old/wp-content/uploads/sites/9/2018/11/PMUS_Diagn%C3%B3stico.pdf#page=34
+https://www.rivasciudad.es/noticias/transporte-y-movilidad/2024/09/09/manana-se-reabre-al-trafico-la-m823-tras-finalizar-los-trabajos-de-conexion-con-la-m50-que-afectaban-a-esta-via/862600236246/
+https://www.rivasciudad.es/noticias/transporte-y-movilidad/2025/05/08/abierto-al-trafico-el-primer-enlace-de-rivas-con-la-m-50/862600251371/
+OpenStreetMap/IGN: véase README.md. Las referencias externas no forman parte del repo.

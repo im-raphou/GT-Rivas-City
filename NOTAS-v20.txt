@@ -1,0 +1,17 @@
+RIVAS v0.20 — Entrada oeste, revisión a partir de las fotos de Raphou
+
+Dónde empezar
+Abre Rivas_Sector01_v20.html en Chrome o Edge de escritorio. En el HUD, Más → ENTRADA OESTE te deja en el ramal real, en coche, antes de la curva. Continúa por el lazo y el puente; después puedes seguir al paso inferior o tomar el acceso paralelo a la rotonda. B sigue en el puente, U alterna los dos pasos inferiores y PASARELA PIRULÍ permanece separada. Puedes elegir VISTA AÉREA para ver la relación entre niveles.
+
+Qué cambia
+• Se reconstruyen 19 tramos OSM del enlace con anchos según carriles y sentidos de los ramales. No se dibuja un único acceso genérico. El lazo sur es el ramal de incorporación, no una rotonda; al volver, cruza el tablero sobre la A‑3. Los pasos inferiores están más adelante, junto a la glorieta.
+• Se distinguen físicamente las juntas de carretera a nivel, puente y túnel. Se ajustan las salidas y entradas al pasar entre niveles para evitar saltos de altura volviendo al mismo punto. La ruta conserva volante libre.
+• El Pirulí es un cuerpo único de 50 m con arranque de hormigón y dos quiebros. Se ha cambiado su orientación siguiendo la ortofoto. Los materiales y la malla se construyen en el juego, no están sacados de las fotos.
+• Se mantienen las modificaciones de v0.19 a Fundición, Ayuntamiento, Cerro, CEIP, comercios y atlas. Bambú sigue provisional.
+• El relieve base es IGN; algunas dimensiones de cunetas, rampas, pavimentos y pilares siguen aproximadas. No es un levantamiento de ingeniería.
+
+Referencias públicas: © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright/es
+Terreno y contraste aéreo: © IGN España · MDT05 / PNOA, https://pnoa.ign.es/
+Ayuntamiento, enero de 2006, primer paso: https://www.rivasciudad.es/portal/RecursosWeb/DOCUMENTOS/1/0_3857_1.pdf#page=14
+Ayuntamiento, 2005, instalación de La Espiral: https://www.rivasciudad.es/portal/RecursosWeb/DOCUMENTOS/1/0_3862_1.pdf#page=15
+Fotos aportadas por Raphou: usadas solo como referencia; no redistribuidas.

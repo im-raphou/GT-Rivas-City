@@ -1,0 +1,21 @@
+RIVAS / SECTOR 01 · v0.34 — Entorno de Metro Rivas Futura
+
+El vial de la avenida Aurelio Álvarez junto a la estación ahora tiene tablero
+propio, cuatro carriles, mediana, aceras y carril bici verde. Se conserva la
+sección de túnel del metro bajo el cruce y se modela solo el tablero donde
+corresponde, no todo el tramo de intervención municipal. VIAL FUTURA coloca
+el coche en el acceso con Godmode activo; apagado, solo marca una ruta.
+El viaducto de la estación NO es el enlace de entrada desde la A-3.
+
+Se corrige el acceso acristalado hacia la plaza de la estación y su encuentro
+con los itinerarios exteriores. FUTURA lleva a la plaza de la puerta, y
+ASCENSOR FUTURA al entorno exterior de Marie Curie. Los nombres de los
+accesos corresponden al plano zonal; no se ha modelado el interior.
+La altura es aproximada, basada en MDT y contraste visual con las fotografías.
+
+Referencias públicas, no incorporadas como texturas:
+https://www.rivasciudad.es/noticias/sin-categoria/2011/08/31/se-abre-el-nuevo-vial-sobre-metro-rivas-futura/862600122451/
+https://www.rivasciudad.es/wp-content/uploads/2020/02/Otro-viaducto-sobre-la-linea-de-metro.jpg
+https://www.crtm.es/media/eeqh0v5y/plano_zonal_metro_rivasfutura.pdf
+https://landinez-rey.com/portfolio/estacion_metro_landinezrey/
+OSM W173026569, W173026571, W1120408844 para el vial.

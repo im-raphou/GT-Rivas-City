@@ -1,0 +1,17 @@
+RIVAS v0.21 · Guardarraíles, enlaces y Bellavista
+
+PRUEBA CORTA
+Abre Rivas_Sector01_v21.html en Chrome o Edge de escritorio. En Más → Entrada Oeste llegas al lazo como antes. En esta versión los guardarraíles se quedan fuera de la banda de circulación: se reposicionan cuando hay arcén libre, y se suprime el tramo cuando interfería con un ramal de incorporación. Los empalmes ya no dibujan un arcén dentro de la calzada. Se conservan el puente independiente sobre la A‑3, la glorieta y los dos pasos inferiores.
+
+CAMBIOS DE ESCENA
+• Entrada Oeste: nuevas masas de arbolado y cipreses, con posiciones interpretadas; el McDonald’s se reconoce como local bajo con marquesina, terraza y remate verde.
+• Rivas Centro: fachada hacia la plaza escalonada en rojo y gris, lateral oeste azulado y detalles de terraza. Las escaleras de Fundición y los accesos siguen funcionando.
+• Más → Bellavista: mirador en espiral, paseos, muros y estanque ornamental representado en seco como en la captura. La pasarela del parque está modelada; no se ha verificado como cruce jugable elevado.
+• IES Duque de Rivas y recinto ferial/Auditorio Miguel Ríos: anotados para otra ampliación; el primero cruza el límite norte actual y el segundo está fuera por el este. No confundir con CEIP La Escuela o el Pilar Bardem del mapa actual.
+
+REFERENCIAS
+Vistas aportadas por Raphou sacadas de Apple Maps, solo para contraste visual; no se incluyen como imágenes ni texturas.
+Cartografía: © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright/es
+Terreno y contraste aéreo: © IGN España · MDT05 / PNOA, https://pnoa.ign.es/
+Parque Bellavista: https://www.rivasciudad.es/equipamiento/parque-bellavista/
+Estanque y trazado: https://www.openstreetmap.org/way/194707932 y https://www.openstreetmap.org/way/1488822152

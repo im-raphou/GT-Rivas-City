@@ -1,0 +1,7 @@
+RIVAS / Prototipo 0.27
+- Suelo urbano de todo el sector jugable: la foto aérea del IGN se usa para inferir cubiertas a 6 m, sin pegar edificios ni sombras de la foto en el terreno. Se separan asfalto, baldosa, tierra y vegetación. La cobertura no se extiende a calles jugables fuera de la zona detallada.
+- Aceras sobre el nivel de calzada (unos 15 cm de altura aproximada en los tramos tratados) y rebajes donde se cruzan los recorridos. Modelo a partir de OSM y la referencia de terreno; no son cotas de obra.
+- A‑3: coches en los dos sentidos con dos carriles continuos por sentido, velocidades y frenado independientes; el tráfico no colisiona con el jugador si va a otra altura.
+- Metro de superficie: dos vías y dos trenes animados en el tramo de la L9B; ~3,36 km dibujados en los tramos abiertos dentro del modelo; el tramo cubierto junto a Futura permanece cubierto. Cuatro puentes de carretera con tableros independientes.
+- Rivas Centro: patio cuadrado hundido y visitable delante del centro comercial; se han rehecho los empalmes de suelo de las rampas y el paso de cebra. La rampa ficticia de la fachada norte se quita. El acceso marcado junto a Federico García Lorca se conecta por debajo con un trazado interior aproximado. Se modela como salida. Controles y taller de la v0.26 se mantienen.
+- Cartografía: © OpenStreetMap contributors (ODbL), IGN España PNOA/MDT05, D. G. del Catastro. Referencia ferroviaria: L9B y sus tramos abiertos según Comunidad de Madrid y Ayuntamiento de Rivas. Las capturas privadas no se distribuyen.

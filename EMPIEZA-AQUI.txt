@@ -1,0 +1,8 @@
+Abre Rivas_Sector01_v30.html en Chrome o Edge. No necesita instalar nada.
+Entra y usa coche / TÚNEL o PARKING RIVAS CENTRO. WASD / flechas para moverte.
+Las coordenadas se muestran bajo el título. Envía una captura con ellas visibles para señalar un punto.
+Taller: entra al parking, sigue el rombo, detén el coche en el cajón verde y pulsa E.
+Los bordillos son físicos en calles tratadas. La A-3 y la Línea 9 tienen movimiento.
+TODO RIVAS muestra el municipio completo; las calles jugables están dentro del rectángulo dorado.
+El resto del ZIP contiene el proyecto editable. Ejecuta python build_html.py en el directorio extraído para reconstruir el HTML.
+Versión de juego en navegador, aún no representa todo el municipio.

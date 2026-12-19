@@ -1,0 +1,4 @@
+RIVAS / Prototipo 0.28
+- La Espiral ya no tiene techo continuo. El centro de ambos pasos inferiores queda al aire y cada calzada entra en sombra solo bajo los dos cruces de la rotonda. Conserva los niveles de circulación separados. Isleta con pequeñas terrazas, pavimento, bordes y muretes.
+- La salida del parking de la plaza se mueve al pie de la fachada gris y sigue la curva de la referencia marcada en amarillo. Se conserva el trazado interior aproximado. Se suprime la rampa anterior junto al edificio rojo.
+- Circulación probada en los dos pasos inferiores y en el parking desde ambas entradas; el taller, metro, tráfico y vista municipal siguen incluidos.

@@ -1,0 +1,276 @@
+RIVAS / SECTOR 01 · v0.13
+Plaza de la Constitución, Rivas Oeste, Covibar y H2O
+Prototipo jugable para Chrome o Edge (WebGL), sin conexión.
+
+CONTROLES
+A pie: WASD, arrastrar para mirar, Shift para correr.
+C / COCHE: subir o bajar. W acelera, S frena o marcha atrás, A/D gira.
+Espacio: freno de mano. Con velocidad, mantén W, gira con A/D y toca
+Espacio para hacer derrapar el coche. Suelta Espacio para recuperar agarre.
+X / CALLE-DRIFT cambia la puesta a punto. Calle recupera antes el
+agarre; Drift deja deslizar más el eje trasero.
+En móvil se usan las flechas, el botón de freno de mano y CALLE/DRIFT.
+B / PUENTE A-3: empezar en el acceso al puente de vehículos de Rivas Oeste.
+PIRULÍ: ir directamente a la rotonda de La Espiral arriba.
+U / TÚNEL: empezar en una rampa. Repetir alterna los dos sentidos.
+Los accesos funcionan conduciendo, sin pulsar U ni B. No hay guiado:
+A/D manda dentro y fuera de los túneles. Se puede bajar del coche bajo
+tierra sin ser trasladado a la superficie.
+F / FACHADAS: Ayuntamiento, Lorca, Rivas Centro, Bambú y McDonald’s.
+M amplía el mapa; FOTO alterna cartografía/ortofoto PNOA.
+N / RUTA convierte el siguiente toque en destino, sin teletransporte.
+La línea continua sigue calles cartografiadas; la discontinua es un enlace
+a pie de mapa o referencia. No es GPS: no comprueba sentidos únicos, faltas
+de conexión no cartografiadas ni restricciones. Supr borra el destino.
+J / H2O lleva a la orilla del lago. FUTURA lleva a la entrada exterior.
+K / METRO lleva al exterior de Rivas Urbanizaciones con Godmode activo;
+si no, marca una ruta. SONIDO ON/OFF silencia el motor y los neumáticos.
+G alterna Godmode (teletransporte con clic o toque; activo inicialmente).
+T cambia la iluminación. V abre la vista aérea. R vuelve a la plaza.
+L solicita fijar el ratón cuando vas a pie; Esc lo libera.
+
+NUEVO EN LA v0.13
+Se rehízo la Plaza de la Constitución con cuatro parterres diferenciados,
+bancos de hormigón en sus puntos cartografiados, aceras, pasos y barreras.
+El refuerzo del primer sector incluye todo el recorte original, no solo
+la explanada. Los tipos de copa no etiquetados son aproximaciones.
+Los edificios comunes combinan huellas OSM, color de cubierta aproximado
+desde PNOA y número dominante de plantas emparejado con partes públicas
+del Catastro. La altura en metros y la apariencia de fachadas siguen
+siendo estimaciones; no son una ortofoto vertical ni un levantamiento.
+Rivas Centro se rehízo con acceso y torre gris al norte, marquesina de
+tirantes y frente comercial separado hacia la plaza. Bambú queda en el
+frente de la plaza, no en la terraza norte.
+Separados Alcaldía con la torre original y el edificio anexo del SIAC.
+H / PASARELA AYTO lleva a la entrada sur: se puede cruzar a pie sobre
+el terreno rebajado. Se modelaron aparte la plataforma y las escaleras
+del lado de la plaza. El paso elevado no es una carretera y termina en
+la puerta; no se modeló el interior del Ayuntamiento.
+En el primer sector: 76 aceras, 54 trazados de cruce, 45 bancos,
+92 trazados de barreras y 37 árboles cartografiados. Algunas posiciones
+y dimensiones de parterres y accesos proceden de lectura visual.
+Las cotas de detalle de rampas, bancos y pasarelas no son un levantamiento.
+
+Fuentes de la v0.13:
+Cartografía OSM: W1348692735, W1348692736, W1348755679, W266311885,
+W658268332, W266310739. © OpenStreetMap contributors, ODbL 1.0.
+PNOA 5 m para terreno y ortofoto para contrastar plazas y cubiertas.
+© Dirección General del Catastro, INSPIRE Edificios de Rivas
+Vaciamadrid. Datos transformados: se cruzaron partes catastrales con
+huellas de OSM para estimar plantas por volumen y no se distribuyeron
+archivos GML, referencias catastrales, direcciones ni titulares.
+https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf
+https://www.catastro.hacienda.gob.es/INSPIRE/buildings/28/ES.SDGC.bu.atom_28.xml
+Ayuntamiento y nuevo anexo: archivos municipales y descripción del
+proyecto de Guillermo de la Calzada:
+https://www.rivasciudad.es/portal/RecursosWeb/DOCUMENTOS/1/0_4668_1.pdf#page=8
+https://www.rivasciudad.es/portal/RecursosWeb/DOCUMENTOS/1/0_17575_1.pdf#page=25
+https://www.rivasciudad.es/portal/RecursosWeb/DOCUMENTOS/1/0_3761_1.pdf#page=27
+Rivas Centro:
+https://todoenrivas.rivasciudad.es/es/shops/centro-comercial-rivas-centro
+https://commons.wikimedia.org/wiki/File:Rivas-Vaciamadrid_-_Centro_Comercial_Rivas_Centro_1.JPG
+https://commons.wikimedia.org/wiki/File:Rivas-Vaciamadrid_-_Centro_Comercial_Rivas_Centro_3.JPG
+Fotografías consultadas como referencias, no incluidas en el juego.
+
+NUEVO EN LA v0.10
+Tres interiores públicos visitables: el patio cubierto del Lorca, el
+vestíbulo de Metro Rivas-Urbanizaciones y una galería del H2O inspirada
+en su acceso desde el lago. O / ENTRADAS te lleva a la siguiente puerta
+con Godmode, o marca una ruta sin Godmode. E / ENTRAR cruza la puerta;
+E o SALIR te devuelve al mismo acceso exterior. Modo Foto también
+funciona dentro. No hay acceso a salas, tiendas ni andenes cerrados.
+Las transiciones y distancias están simplificadas; no son planos.
+Lorca: https://www.rivasciudad.es/noticias/cultura/2021/04/07/la-nueva-luz-del-lorca/862600157510/
+https://www.edhinor.es/project/reforma-y-ampliacion-centro-cultural-federico-garcia-lorca/
+Metro: https://www.comunidad.madrid/transporte/prolongacion-linea-9-tramo-puerta-arganda-arganda-rey
+H2O: https://h2occ.com/mapa-del-centro/
+https://www.ines.es/es/works/rivas-futura-h2o-leisure-park/
+Sin fotografías redistribuidas dentro del juego.
+
+NUEVO EN LA v0.9
+I / TRÁFICO activa o desactiva la circulación ambiental. Hay 26 coches
+repartidos entre cuatro circuitos en Plaza, Covibar, Futura y entorno H2O.
+Son circuitos sobre calles cartografiadas respetando sentido explícito,
+glorietas y restricciones simples. No simula la red vial completa,
+semáforos ni tráfico real. Reducen la marcha ante el jugador.
+P / CÁMARA congela la conducción y deja volar con WASD, Q/E para altura,
+Shift para ir más rápido y arrastre para encuadrar. Z cambia focal
+(16, 24, 35, 50, 85 mm). Intro / DISPARAR descarga un JPEG sin el HUD.
+HD/QHD alterna el lado largo aproximado; Esc o P vuelve a la partida.
+En modo foto no se cambia la posición del personaje ni del coche.
+El tráfico usa traffic.json, regenerable con
+python traffic_routes.py plaza.osm > traffic.json.
+
+NUEVO EN LA v0.8
+Expansión continua por calles hasta Rivas Futura y H2O. El recorte
+incluye 8.283 huellas OSM, entre edificios y estructuras cubiertas.
+Plaza de la Constitución y Covibar siguen en el mismo mapa.
+Fachada del H2O junto al agua, embarcadero y lago animado. En escritorio,
+reflejo dinámico de la escena (es rasterizado, no ray tracing); en
+móvil, acabado de agua más ligero. Las cotas del lago, edificios
+y accesos son aproximadas. En v0.8 no estaba modelado el interior del centro.
+Metro Rivas Futura: entrada y pabellón exterior con lamas, más ascensor
+exterior separado. Los andenes no son jugables.
+La geometría se dibuja por piezas para no renderizar todo el municipio
+a la vez. Aún no están todos los barrios.
+
+NUEVO EN LA v0.7
+Recorte norte continuo hasta la estación de Metro Rivas-Urbanizaciones,
+con relieve IGN y ortofoto ampliados. 1.174 huellas cartografiadas en el
+recorte, incluidos porches y cubiertas; la mayoría de edificios conservan
+fachadas aproximadas. El acceso a andenes no está modelado.
+El Lorca se rehízo desde el ortomosaico y la foto municipal: pabellón
+bajo mirando al oeste, galería larga al sur, cubierta de teja, lucernario,
+pilares, escalones y paneles solares. Alturas estimadas, sin interior.
+El sonido del coche se sintetiza en el navegador sin archivos externos:
+motor, rodadura, derrape y ambiente del paso inferior. Se pausa al
+cambiar de pestaña. Puede estar bloqueado hasta la primera interacción.
+K y N son nuevos; continúan C/U/B, WASD, cambios Calle/Drift y Godmode.
+
+
+FÍSICA DE LA v0.6
+Implementación JavaScript propia inspirada en la separación de ajustes
+de Randomation Vehicle Physics (Justin Couch / JustInvoke, Unity).
+https://github.com/JustInvoke/Randomation-Vehicle-Physics
+https://github.com/JustInvoke/Randomation-Vehicle-Physics/blob/master/Assets/RVP_Manual.pdf
+No se importó código, prefabs, modelos ni texturas de Unity.
+Simulación de dos ejes a paso fijo de 120 Hz, con fuerza lateral y
+longitudinal limitada por agarre. Dirección sensible a velocidad,
+traspaso de carga simplificado, freno de mano trasero y distinta
+respuesta según suelo. Actitud de carrocería y recorrido visual
+por rueda; no es una simulación completa de suspensión/contacto 3D.
+El HTML sigue siendo autónomo y no descarga nada al jugar.
+
+QUÉ CAMBIÓ
+Lorca: entrada en el entrante correcto, vestíbulo lateral de menor
+altura, marquesina, escalinata, galería larga y patio cubierto acristalado.
+McDonald’s de la calle Industria: una planta, acceso propio y cubierta
+plana. Viejo Bambú, local B-27: fachada aproximada cerca del marcador
+municipal, integrada en Rivas Centro. No se recreó el interior.
+Puente de vehículos de cuatro carriles sobre la A-3, separado de los
+carriles inferiores de la autovía y de la pasarela peatonal de la rotonda.
+Dos pasos inferiores, rampas abiertas recortadas en la malla, muros y
+conexión de ambos extremos a superficie. Alturas de ingeniería aproximadas.
+Vehículo con tracción y velocidad lateral independientes, freno de mano
+y marcas de neumáticos durante derrapes en superficie.
+El relieve IGN de 5 m sigue siendo la base; los cortes visibles alrededor
+del enlace y un muro cartografiado se modelaron por separado. No supone
+un levantamiento exacto del resto del barrio.
+
+FUENTES
+Cartografía © OpenStreetMap contributors · ODbL 1.0.
+https://www.openstreetmap.org/copyright/es
+https://opendatacommons.org/licenses/odbl/1-0/
+sector.json es la base derivada incluida bajo ODbL 1.0.
+Origen de coordenadas (lon,lat) -3.547585, 40.35533355. X este, Z sur.
+Recorte norte y sureste de Rivas, en ocho teselas reproducibles con
+fetch_tiles.sh; se combinan por ID OSM sin incluir editores en sector.json.
+Relieve y ortofoto: © Instituto Geográfico Nacional de España ·
+PNOA-LiDAR MDT05 y Ortofotos PNOA Máxima Actualidad · CC BY 4.0 scne.es.
+https://creativecommons.org/licenses/by/4.0/
+https://servicios.idee.es/wcs-inspire/mdt
+https://www.ign.es/wms-inspire/pnoa-ma
+Cobertura Elevacion25830_5 y capa OI.OrthoimageCoverage. UTM30 ETRS89:
+452700,4464500,456150,4469100. Consulta 19/12/2026, no fecha del vuelo.
+El relieve se reproyectó, interpoló y suavizó. La ortofoto es una
+capa del mapa y no se usa como textura en fachadas.
+
+Referencias: no se incluyen fotografías documentales en el juego.
+Lorca: https://www.comunidad.madrid/docs/assets/2023/11/28/rivas.pdf#page=2
+https://www.rivasciudad.es/noticias/cultura/2021/04/07/la-nueva-luz-del-lorca/862600157510/
+Entrada cartografiada: https://www.openstreetmap.org/node/12476136802
+Bambú: https://todoenrivas.rivasciudad.es/es/shops/bambu-rivas
+Foto municipal Lorca (2025): https://www.rivasciudad.es/wp-content/uploads/2025/10/Centro-garcia-Lorca-fachada-oct-2025-Oscar-Romero.jpg
+Metro: https://www.rivasciudad.es/equipamiento/estacion-de-metro-de-rivas-urbanizaciones/
+Referencias H2O: https://www.ines.es/es/works/rivas-futura-h2o-leisure-park/
+https://h2occ.com/notas-de-prensa-h2o/el-centro-comercial-h2o-da-la-bienvenida-al-verano-con-nuevas-marcas-reaperturas-y-la-vuelta-de-su-emblematico-lago/
+Rivas Futura: https://www.crtm.es/tu-transporte-publico/metro/estaciones/4_300/?lang=es
+https://www.rivasciudad.es/portal/RecursosWeb/DOCUMENTOS/1/0_3349_1.pdf#page=18
+Puente: https://www.openstreetmap.org/way/33720291
+https://www.openstreetmap.org/way/512312886
+McDonald’s: https://www.openstreetmap.org/way/658258907
+
+RECONSTRUIR
+python build_html.py. La demo integra Three.js r160.1, licencia MIT.
+Para regenerar el recorte: ejecutar fetch_tiles.sh y después map_build.py,
+add_facade_metadata.py, add_interchange.py, correct_data.py, add_north.py,
+add_h2o.py y first_sector.py. Las plantas derivadas se regeneran con
+catastro_levels.py <ZIP INSPIRE Edificios 28123> y fit_core_facades.py;
+el ZIP original del Catastro no se incluye. OpenStreetMap es una fuente viva.
+sample_mdt.py recompone relief.json desde mdt05.tif con GDAL y NumPy.
+Esta demo no es un proyecto Unreal y no implementa ray tracing.
+
+ACTUALIZACIÓN 0.12
+La zona pavimentada de la entrada norte, la torre de marca y los
+casetones, lucernarios y equipos de cubierta se reinterpretan a partir
+de la ortofoto del IGN. También se detallan el ladrillo, los huecos
+y cubiertas de los edificios municipales. Las carpinterías, equipos
+y acabados pequeños son modelos aproximados, no un levantamiento.
+Posiciones de ortofoto: px.py y refine_civic.py; no se necesita la
+ortofoto de detalle para reconstruir el HTML desde sector.json.
+
+ACTUALIZACIÓN 0.13
+El primer sector distingue zonas pavimentadas, suelo desnudo, césped
+y masas verdes derivados de una ortofoto PNOA (clasificación aproximada).
+Mantiene los árboles cartografiados y añade copas sugeridas por la
+imagen donde no hay puntos de árbol. Las especies, pies y tamaños
+son estimaciones; no son un inventario. Se excluyen edificios, calzadas,
+piscinas y pistas cartografiadas. Se dibujan algunas pistas del plano.
+sector_surfaces.py toma core_aerial.jpg (WMS, EPSG:25830, ventana
+453052,4466843,453981,4467799, JPEG 1858 por 1912) y el extracto OSM
+como fuentes opcionales. sector.json ya contiene los resultados y
+no hace falta descargar esas fuentes para compilar o jugar.
+
+ACTUALIZACIÓN 0.14
+Perfiles visuales de viviendas, bloques y naves. En 38 edificios se
+representan dos alturas dentro de su huella existente de OpenStreetMap:
+las plantas de cada volumen se han estimado utilizando la cobertura, no
+se ha transferido al juego la geometría del Catastro. Colores de pared,
+ventanas, persianas y portones son interpretaciones; no son fotos reales.
+roof_tiers.py rehace el cálculo con el ZIP público de INSPIRE Edificios.
+En móvil: panel inicial más compacto; «Más» muestra el resto. «Fluidez»
+reduce píxeles y el tamaño de las sombras sin quitar controles.
+
+ACTUALIZACIÓN 0.15
+Pavimentos y pintura de calzada de alta resolución en el sector
+inicial. Trazado de 209 vías cartografiadas y 17 superficies de
+estacionamiento. Se respetan los carriles registrados y se mantienen
+las estructuras elevadas y los pasos inferiores como mallas separadas.
+street_survey.py obtiene las vías, superficies y señales del extracto
+OSM. Las líneas sin información detallada y la orientación de postes
+son aproximaciones visuales, no una guía de circulación.
+
+ACTUALIZACIÓN 0.16
+Se recrea el espacio público de Plaza Ecópolis junto al Ayuntamiento:
+el exterior amarillo acristalado de Rayuela, las pendientes ajardinadas
+y la laguna plantada. Las alturas y elementos pequeños se interpretan
+del plano y fotografías; no se modeló el interior del centro.
+Ecosistema Urbano: https://ecosistemaurbano.com/es/ecopolis-plaza/
+Referencia municipal, fachada desde calle y plaza:
+https://www.rivasciudad.es/portal/RecursosWeb/DOCUMENTOS/1/0_3160_1.pdf#page=21
+No se distribuyen las fotografías documentales.
+
+ACTUALIZACIÓN 0.17
+Se puede entrar en la galería recreada de Rivas Centro, subir por la
+escalera a su balcón y pasar a una recreación del Bambú antiguo. La
+galería interpreta fotos públicas de sus barandillas, acabados y dos
+plantas; el local toma como referencia su ambientación de 2025, no el
+plano real, ni su distribución actual. No se incluyen fotos originales.
+Con «Galería RC» o «Bambú» se va a la puerta, luego «Entrar» / E.
+Dentro, E cerca de la puerta interior cambia de espacio. Fuera de ella
+sale a la calle, y Escape fuerza la salida. Los botones están en «Más»
+en móvil. Los establecimientos en el juego no representan horarios
+ni actividad comercial actuales.
+https://www.diarioderivas.es/chocolatada-rivas-centro/
+https://zarabanda.info/el-bar-bambu-redefine-el-ocio-nocturno-de-rivas-con-un-nuevo-festival-urbano/
+
+ACTUALIZACIÓN 0.18
+La escalera de Fundición se dibuja y se recorre como un tramo propio,
+con pasamanos y rellano que conecta a la explanada; la geometría
+se basa en el camino OSM 1347995815 y fotos municipales:
+https://www.openstreetmap.org/way/1347995815
+https://www.rivasciudad.es/wp-content/uploads/2024/03/2024-03-21-acta-pleno.pdf#page=55
+La rampa occidental del Ayuntamiento sigue el camino OSM 1348755681.
+Alturas, piezas pequeñas y empalmes aproximados.
+
+v0.19: se añaden módulos relief_steps, sports_site, pilar_bardem, school_site, commercial_faces y commerce_ui. El atlas se regenera con atlas.py a partir de mapped_shops.json. No se necesitan descargar fotos ni datos brutos para regenerar el HTML. Los scripts de extracción son trazabilidad para el recorte original, no requisitos de compilación. Se entregan bases transformadas en sector.json / mapped_shops.json.

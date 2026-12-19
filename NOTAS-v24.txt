@@ -1,0 +1,6 @@
+RIVAS / Prototipo 0.24
+- Nuevo HUD permanente: latitud, longitud, cota aproximada y nivel.
+- La Espiral: corte del terreno adaptado a la misma sección que la calzada, faldones y medianera del techo cerrados, transiciones en rampas. El recorrido sigue siendo una reconstrucción aproximada, no un plano de obra.
+- Rivas Centro: entrada oeste, entrada este (lado del centro comercial), salida este (lado del auditorio) y salida norte por Fundición. El trazado por debajo del centro comercial es aproximado y no representa un plano del aparcamiento. Sin personalización del coche todavía.
+- Bellavista: terrazas y muros diferenciados. Aceras modeladas por separado con rebajes. Exterior del SIAC/Ayuntamiento y mejores volúmenes de cinco edificios comerciales.
+- OpenStreetMap ODbL, IGN España PNOA/MDT05, D. G. del Catastro. Las fotos de referencia no se distribuyen en el proyecto.

@@ -1,0 +1,1249 @@
+{
+  "33819195": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 26.05,
+    "endsElevation": [
+      609.44,
+      608.08
+    ],
+    "points": [
+      [
+        -1798.04,
+        -706.99
+      ],
+      [
+        -1823.1,
+        -714.11
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "480076290",
+        "class": "secondary",
+        "name": "Vía de Servicio A-3",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1812.16,
+          -711.0
+        ],
+        "y": 609.95
+      }
+    ]
+  },
+  "93193868": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 87.79,
+    "endsElevation": [
+      599.78,
+      597.04
+    ],
+    "points": [
+      [
+        -1290.86,
+        -656.6
+      ],
+      [
+        -1302.88,
+        -679.81
+      ],
+      [
+        -1309.96,
+        -691.08
+      ],
+      [
+        -1327.07,
+        -711.06
+      ],
+      [
+        -1343.6,
+        -725.64
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "35607274",
+        "class": "unclassified",
+        "name": "La Cañada Real de Merinas",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1303.36,
+          -680.57
+        ],
+        "y": 596.31
+      },
+      {
+        "id": "738206008",
+        "class": "motorway",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1314.73,
+          -696.65
+        ],
+        "y": 596.51
+      },
+      {
+        "id": "93224557",
+        "class": "motorway",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1329.83,
+          -713.5
+        ],
+        "y": 597.04
+      }
+    ]
+  },
+  "217688893": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 21.33,
+    "endsElevation": [
+      601.02,
+      599.72
+    ],
+    "points": [
+      [
+        -1233.52,
+        -612.83
+      ],
+      [
+        -1227.91,
+        -633.41
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "320826409",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1231.08,
+          -621.76
+        ],
+        "y": 599.7
+      }
+    ]
+  },
+  "480076302": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 27.85,
+    "endsElevation": [
+      609.54,
+      608.49
+    ],
+    "points": [
+      [
+        -1894.03,
+        -636.33
+      ],
+      [
+        -1876.77,
+        -614.47
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "1333300105",
+        "class": "secondary",
+        "name": "Vía de Servicio A-3",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1887.35,
+          -627.87
+        ],
+        "y": 608.9
+      }
+    ]
+  },
+  "480076334": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 24.98,
+    "endsElevation": [
+      597.04,
+      601.07
+    ],
+    "points": [
+      [
+        -1343.6,
+        -725.64
+      ],
+      [
+        -1364.76,
+        -738.91
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "35607230",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1350.91,
+          -730.22
+        ],
+        "y": 597.93
+      }
+    ]
+  },
+  "480076338": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 15.58,
+    "endsElevation": [
+      596.61,
+      595.95
+    ],
+    "points": [
+      [
+        -1204.46,
+        -711.63
+      ],
+      [
+        -1203.81,
+        -727.2
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "35607274",
+        "class": "unclassified",
+        "name": "La Cañada Real de Merinas",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1204.13,
+          -719.55
+        ],
+        "y": 596.13
+      }
+    ]
+  },
+  "480076340": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 15.3,
+    "endsElevation": [
+      596.75,
+      596.14
+    ],
+    "points": [
+      [
+        -1213.2,
+        -713.41
+      ],
+      [
+        -1210.37,
+        -728.45
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "35607274",
+        "class": "unclassified",
+        "name": "La Cañada Real de Merinas",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1211.72,
+          -721.25
+        ],
+        "y": 596.08
+      }
+    ]
+  },
+  "25332905": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 112.78,
+    "endsElevation": [
+      602.65,
+      603.27
+    ],
+    "points": [
+      [
+        -1736.76,
+        -354.29
+      ],
+      [
+        -1717.55,
+        -343.67
+      ],
+      [
+        -1697.26,
+        -336.44
+      ],
+      [
+        -1679.48,
+        -332.01
+      ],
+      [
+        -1657.91,
+        -329.38
+      ],
+      [
+        -1628.75,
+        -327.31
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "246343623",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1716.64,
+          -343.35
+        ],
+        "y": 599.92
+      },
+      {
+        "id": "738206009",
+        "class": "motorway",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1701.55,
+          -337.97
+        ],
+        "y": 598.71
+      },
+      {
+        "id": "480076314",
+        "class": "motorway",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1676.32,
+          -331.62
+        ],
+        "y": 598.58
+      },
+      {
+        "id": "33819027",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1655.58,
+          -329.21
+        ],
+        "y": 599.64
+      }
+    ]
+  },
+  "25332906": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 93.39,
+    "endsElevation": [
+      605.67,
+      608.34
+    ],
+    "points": [
+      [
+        -1342.18,
+        -437.22
+      ],
+      [
+        -1319.91,
+        -460.09
+      ],
+      [
+        -1299.95,
+        -484.22
+      ],
+      [
+        -1282.76,
+        -508.99
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "32679131",
+        "class": "secondary",
+        "name": "Vía de Servicio A-3",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1329.07,
+          -450.68
+        ],
+        "y": 603.2
+      },
+      {
+        "id": "23726070",
+        "class": "motorway",
+        "name": "Autovía del Este",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1314.85,
+          -466.21
+        ],
+        "y": 603.9
+      },
+      {
+        "id": "35607212",
+        "class": "motorway",
+        "name": "Autovía del Este",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1303.68,
+          -479.71
+        ],
+        "y": 604.62
+      },
+      {
+        "id": "888462351",
+        "class": "secondary",
+        "name": "Vía de Servicio A-3",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1292.4,
+          -495.09
+        ],
+        "y": 605.96
+      }
+    ]
+  },
+  "33812755": {
+    "class": "unclassified",
+    "name": "Calle Francisco Álvarez",
+    "width": 6,
+    "layer": 1,
+    "length": 106.83,
+    "endsElevation": [
+      602.05,
+      603.07
+    ],
+    "points": [
+      [
+        -2078.05,
+        128.03
+      ],
+      [
+        -2150.19,
+        49.23
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "480076309",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -2131.85,
+          69.27
+        ],
+        "y": 599.03
+      },
+      {
+        "id": "480076314",
+        "class": "motorway",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -2105.67,
+          97.87
+        ],
+        "y": 598.72
+      },
+      {
+        "id": "738206009",
+        "class": "motorway",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -2121.26,
+          80.84
+        ],
+        "y": 598.05
+      },
+      {
+        "id": "480076306",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -2100.94,
+          103.03
+        ],
+        "y": 599.03
+      }
+    ]
+  },
+  "33818696": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 18.53,
+    "endsElevation": [
+      607.36,
+      607.53
+    ],
+    "points": [
+      [
+        -1456.7,
+        -361.8
+      ],
+      [
+        -1439.81,
+        -369.43
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "116231960",
+        "class": "unclassified",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1447.02,
+          -366.17
+        ],
+        "y": 606.46
+      }
+    ]
+  },
+  "33819152": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 17.93,
+    "endsElevation": [
+      604.76,
+      604.93
+    ],
+    "points": [
+      [
+        -1463.56,
+        -394.98
+      ],
+      [
+        -1446.18,
+        -399.38
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "116231960",
+        "class": "unclassified",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1454.92,
+          -397.17
+        ],
+        "y": 604.54
+      }
+    ]
+  },
+  "93193724": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 26.1,
+    "endsElevation": [
+      601.57,
+      603.17
+    ],
+    "points": [
+      [
+        -1424.16,
+        -318.14
+      ],
+      [
+        -1400.1,
+        -328.26
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "116231960",
+        "class": "unclassified",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1408.88,
+          -324.57
+        ],
+        "y": 602.37
+      }
+    ]
+  },
+  "93193780": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 150.84,
+    "endsElevation": [
+      603.37,
+      602.16
+    ],
+    "points": [
+      [
+        -1287.42,
+        -376.79
+      ],
+      [
+        -1262.76,
+        -382.46
+      ],
+      [
+        -1237.37,
+        -386.17
+      ],
+      [
+        -1214.45,
+        -387.42
+      ],
+      [
+        -1189.28,
+        -386.17
+      ],
+      [
+        -1168.11,
+        -383.1
+      ],
+      [
+        -1138.55,
+        -376.3
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "33817996",
+        "class": "unclassified",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1276.36,
+          -379.33
+        ],
+        "y": 601.73
+      },
+      {
+        "id": "33818326",
+        "class": "unclassified",
+        "name": "Cañada Real Galiana",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1186.65,
+          -385.79
+        ],
+        "y": 599.95
+      },
+      {
+        "id": "1333293727",
+        "class": "secondary",
+        "name": "Vía de Servicio A-3",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1181.44,
+          -385.03
+        ],
+        "y": 599.92
+      }
+    ]
+  },
+  "93193854": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 93.66,
+    "endsElevation": [
+      605.82,
+      607.92
+    ],
+    "points": [
+      [
+        -1361.89,
+        -444.11
+      ],
+      [
+        -1333.81,
+        -468.63
+      ],
+      [
+        -1314.1,
+        -492.63
+      ],
+      [
+        -1300.52,
+        -514.01
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "32679131",
+        "class": "secondary",
+        "name": "Vía de Servicio A-3",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1348.2,
+          -456.07
+        ],
+        "y": 604.29
+      },
+      {
+        "id": "23726070",
+        "class": "motorway",
+        "name": "Autovía del Este",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1331.68,
+          -471.23
+        ],
+        "y": 604.83
+      },
+      {
+        "id": "35607212",
+        "class": "motorway",
+        "name": "Autovía del Este",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1320.56,
+          -484.76
+        ],
+        "y": 605.16
+      },
+      {
+        "id": "888462351",
+        "class": "secondary",
+        "name": "Vía de Servicio A-3",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1309.47,
+          -499.91
+        ],
+        "y": 605.7
+      }
+    ]
+  },
+  "480076295": {
+    "class": "secondary",
+    "name": "Vía de Servicio A-3",
+    "width": 8.5,
+    "layer": 1,
+    "length": 31.4,
+    "endsElevation": [
+      603.02,
+      603.6
+    ],
+    "points": [
+      [
+        -1676.29,
+        -556.09
+      ],
+      [
+        -1647.22,
+        -544.22
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "35607194",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1668.37,
+          -552.86
+        ],
+        "y": 602.58
+      },
+      {
+        "id": "35607230",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1654.51,
+          -547.2
+        ],
+        "y": 602.61
+      }
+    ]
+  },
+  "480076296": {
+    "class": "motorway",
+    "name": "Autovía del Este",
+    "width": 10.5,
+    "layer": 1,
+    "length": 30.89,
+    "endsElevation": [
+      603.38,
+      603.37
+    ],
+    "points": [
+      [
+        -1663.68,
+        -567.86
+      ],
+      [
+        -1634.63,
+        -557.37
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "35607194",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1656.09,
+          -565.12
+        ],
+        "y": 602.97
+      },
+      {
+        "id": "35607230",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1641.73,
+          -559.93
+        ],
+        "y": 602.58
+      }
+    ]
+  },
+  "480076297": {
+    "class": "motorway",
+    "name": "Autovía del Este",
+    "width": 10.5,
+    "layer": 1,
+    "length": 31.58,
+    "endsElevation": [
+      603.15,
+      603.51
+    ],
+    "points": [
+      [
+        -1621.15,
+        -571.4
+      ],
+      [
+        -1651.04,
+        -581.59
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "35607194",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1642.5,
+          -578.68
+        ],
+        "y": 602.97
+      },
+      {
+        "id": "35607230",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1627.9,
+          -573.7
+        ],
+        "y": 602.53
+      }
+    ]
+  },
+  "480076298": {
+    "class": "secondary",
+    "name": "Vía de Servicio A-3",
+    "width": 8.5,
+    "layer": 1,
+    "length": 31.16,
+    "endsElevation": [
+      602.81,
+      602.87
+    ],
+    "points": [
+      [
+        -1608.29,
+        -583.65
+      ],
+      [
+        -1637.66,
+        -594.06
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "35607194",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1629.86,
+          -591.3
+        ],
+        "y": 602.36
+      },
+      {
+        "id": "35607230",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1615.38,
+          -586.16
+        ],
+        "y": 602.14
+      }
+    ]
+  },
+  "480076303": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 33.48,
+    "endsElevation": [
+      600.14,
+      602.32
+    ],
+    "points": [
+      [
+        -1803.43,
+        -442.93
+      ],
+      [
+        -1789.88,
+        -412.31
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "480076293",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1794.69,
+          -423.17
+        ],
+        "y": 600.84
+      }
+    ]
+  },
+  "480076304": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 38.92,
+    "endsElevation": [
+      600.14,
+      602.65
+    ],
+    "points": [
+      [
+        -1803.43,
+        -442.93
+      ],
+      [
+        -1796.33,
+        -404.66
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "480076293",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1798.77,
+          -417.82
+        ],
+        "y": 601.11
+      }
+    ]
+  },
+  "480076328": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 36.02,
+    "endsElevation": [
+      595.4,
+      597.05
+    ],
+    "points": [
+      [
+        -1092.2,
+        -461.23
+      ],
+      [
+        -1120.1,
+        -484.01
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "246343689",
+        "class": "secondary",
+        "name": "Vía de Servicio A-3",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1102.48,
+          -469.62
+        ],
+        "y": 594.89
+      }
+    ]
+  },
+  "480076329": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 40.54,
+    "endsElevation": [
+      595.32,
+      597.05
+    ],
+    "points": [
+      [
+        -1085.04,
+        -460.89
+      ],
+      [
+        -1114.73,
+        -488.49
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "246343689",
+        "class": "secondary",
+        "name": "Vía de Servicio A-3",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          -1094.22,
+          -469.42
+        ],
+        "y": 594.67
+      }
+    ]
+  },
+  "31512036": {
+    "class": "secondary",
+    "name": "",
+    "width": 8.5,
+    "layer": 1,
+    "length": 102.75,
+    "endsElevation": [
+      651.85,
+      655.47
+    ],
+    "points": [
+      [
+        660.25,
+        -3496.05
+      ],
+      [
+        570.6,
+        -3546.26
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "28342660",
+        "class": "motorway",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          627.89,
+          -3514.17
+        ],
+        "y": 651.44
+      },
+      {
+        "id": "512520947",
+        "class": "motorway",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          605.3,
+          -3526.83
+        ],
+        "y": 652.26
+      },
+      {
+        "id": "1557943373",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          585.29,
+          -3538.03
+        ],
+        "y": 653.69
+      }
+    ]
+  },
+  "96311995": {
+    "class": "motorway_link",
+    "name": "",
+    "width": 5.0,
+    "layer": 1,
+    "length": 70.33,
+    "endsElevation": [
+      535.09,
+      533.78
+    ],
+    "points": [
+      [
+        3230.96,
+        4230.22
+      ],
+      [
+        3233.3,
+        4242.73
+      ],
+      [
+        3235.16,
+        4255.78
+      ],
+      [
+        3235.84,
+        4270.61
+      ],
+      [
+        3235.15,
+        4284.79
+      ],
+      [
+        3233.6,
+        4297.16
+      ],
+      [
+        3232.96,
+        4300.0
+      ]
+    ],
+    "crosses": [
+      {
+        "id": "1222011043",
+        "class": "motorway",
+        "name": "Autovía del Este",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          3235.31,
+          4258.97
+        ],
+        "y": 533.16
+      },
+      {
+        "id": "233688168",
+        "class": "motorway",
+        "name": "Autovía del Este",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          3235.53,
+          4276.99
+        ],
+        "y": 532.92
+      },
+      {
+        "id": "233688180",
+        "class": "motorway_link",
+        "name": "",
+        "layer": 0,
+        "otherBridge": false,
+        "point": [
+          3234.82,
+          4287.43
+        ],
+        "y": 533.35
+      }
+    ]
+  }
+}
