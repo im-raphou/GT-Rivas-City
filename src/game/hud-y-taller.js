@@ -28,6 +28,7 @@ let lastHudAt = 0;
 function updatePositionHud(now) {
   if (now - lastHudAt < 130) return;
   lastHudAt = now;
+  updateRouteHud();
   const p = currentCoordinates();
   const out = p.x < D.oldBounds[0] || p.z < D.oldBounds[1] || p.x > D.oldBounds[2] || p.z > D.oldBounds[3];
   const closest = out

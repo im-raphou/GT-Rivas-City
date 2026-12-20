@@ -18,12 +18,25 @@ const RivasTires=(()=>{
   {name:'Sport',top:61.5,launch:6.65,power:256,ratios:[.19,.315,.465,.63,.808,1.012]},
   {name:'Rally',top:54.0,launch:7.45,power:229,ratios:[.18,.295,.427,.58,.762,1.014]}
  ];
+ const profiles={
+  hatch:[1,1,1,1,1,1,1,1,1,1,1],
+  coupe:[1.10,1.21,1.10,.93,1.07,1.05,1.04,.93,.95,1.06,1],
+  gt:[1.33,1.71,1.31,.86,.92,1.18,1.12,1.15,.84,1.17,.87],
+  kumo:[1.14,1.28,1.12,1.00,1.04,1.09,1.06,1.03,.96,1.08,1.05,2.72,.47],
+  regente:[1.18,1.50,1.20,1.04,.94,1.20,1.07,1.10,.86,1.12,1.19,2.982,.39],
+  offroad:[.92,1,.86,1.30,1,1.29,.94,1.01,1.22,.93,1.22]
+ };
  function init(yaw=0){return {yaw,yawRate:0,vx:0,vz:0,turn:0,grip:1,handMix:0,load:0,fx:0,fy:0,slipF:0,slipR:0,speed:0,steer:0,gear:0,shift:0,rpm:890,drifting:false};}
  function tire(latRequest,longitudinal,capacity){
   const maxLat=Math.sqrt(Math.max(0,capacity*capacity-longitudinal*longitudinal));
   return Math.tanh(latRequest/Math.max(.15,maxLat))*maxLat;
  }
  function step(st,input,dt){
+  const p=(!input.parking&&!input.maneuver&&Object.hasOwn(profiles,input.model)?profiles[input.model]:profiles.hatch);
+  const [launch,power,top,aero,steer,inert,front,rear,loose,brake,weight,wheelbase=2.4,frontDrive]=p;
+  const up=v=>Math.max(0,Math.min(2,Math.floor(Number(v)||0)));
+  const upgrades=input.parking||input.maneuver?0:up(input.brakes);
+  const suspension=input.parking||input.maneuver?0:up(input.suspension);
   const cfg=presets[input.mode]||presets[0];
   const sf=-Math.sin(st.yaw),cf=-Math.cos(st.yaw),sr=Math.cos(st.yaw),cr=-Math.sin(st.yaw);
   const u=sf*st.vx+cf*st.vz,v=sr*st.vx+cr*st.vz,mag=Math.hypot(u,v);
@@ -32,29 +45,29 @@ const RivasTires=(()=>{
   st.grip=mix(st.grip,input.grip,1-Math.exp(-dt*7.5));
   st.handMix=mix(st.handMix,Number(input.hand),1-Math.exp(-dt*(input.hand?17:cfg.returnGrip)));
   // More lock for manoeuvres, less input at speed.
-  const limit=mix(.54,.142,clamp((mag-2)/24,0,1))*mix(1,.50,clamp((mag-25)/35,0,1))*cfg.steer;
+  const limit=mix(.54,.142,clamp((mag-2)/24,0,1))*mix(1,.50,clamp((mag-25)/35,0,1))*cfg.steer*steer;
   const delta=-st.turn*limit;st.steer=delta;
-  const a=1.14,b=1.26,L=a+b;
+  const L=wheelbase,a=L*.475,b=L-a;
   // Engine, brake, aerodynamic drag, and slope in longitudinal coordinates.
-  const engine=drive[input.motor]||drive[0],parking=!!input.parking,forward=Math.max(0,u);
-  const roadFactor=input.loose?(.63+st.grip*.34):1;
-  const gearSpeed=engine.top*engine.ratios[st.gear];
+  const engine=drive[input.motor]||drive[0],parking=!!input.parking,forward=Math.max(0,u),vTop=engine.top*top;
+  const roadFactor=input.loose?(loose===1?(.63+st.grip*.34):Math.min(1.02,(.63+st.grip*.34)*loose)):1;
+  const gearSpeed=vTop*engine.ratios[st.gear];
   st.shift=Math.max(0,st.shift-dt);
   if(!parking&&st.shift<=0){
    if(st.gear<5&&forward>gearSpeed){st.gear++;st.shift=.14;}
-   else if(st.gear>0&&forward<engine.top*engine.ratios[st.gear-1]*.77){st.gear--;st.shift=.10;}
+   else if(st.gear>0&&forward<vTop*engine.ratios[st.gear-1]*.77){st.gear--;st.shift=.10;}
   }
-  const ratio=clamp(forward/(engine.top*engine.ratios[st.gear]),0,1.04);
+  const ratio=clamp(forward/(vTop*engine.ratios[st.gear]),0,1.04);
   st.rpm=890+5900*ratio;
   const traction=clamp(.34+st.grip*.66,.60,1.11);
   const gearPush=(.91+.105*Math.sin(Math.PI*ratio));
-  const enginePush=Math.min(engine.launch*traction,engine.power/Math.max(1,forward))*gearPush*roadFactor;
-  const governed=engine.top*(input.loose?.69+.20*st.grip:1);
+  const enginePush=Math.min(engine.launch*traction*launch,engine.power*power/Math.max(1,forward))*gearPush*roadFactor;
+  const governed=vTop*(input.loose?(loose===1?.69+.20*st.grip:Math.min(.95,(.69+.20*st.grip)*(.5+loose*.5))):1);
   const governor=clamp((governed+.90-forward)/3.2,0,1);
   const gas=parking?5.0:enginePush*governor*(st.shift>0?.30:1);
-  const target=throttle>0?(u<-1.35?8.7:gas):throttle<0?(u>1.7?-10.6*traction:-3.35):0;
+  const target=throttle>0?(u<-1.35?8.7:gas):throttle<0?(u>1.7?-10.6*traction*brake*(1+upgrades*.095):-3.35):0;
   const coast=throttle===0?.057:.018;
-  let longitudinal=target-.00072*u*Math.abs(u)-coast*u-Math.tanh(u*1.6)*(input.loose?.43:.19);
+  let longitudinal=target*Math.abs(throttle)-.00072*aero*u*Math.abs(u)-coast*u-Math.tanh(u*1.6)*(input.loose?.43:.19);
   longitudinal+=input.slope||0;
   if(u>governed+1.5)longitudinal=Math.min(longitudinal,-.6*(u-governed));
   if(u<-5.0)longitudinal=Math.max(longitudinal,-.8*(u+5.0));
@@ -66,16 +79,16 @@ const RivasTires=(()=>{
   }
   // Space loads the rear brake but never commands reverse by itself.
   longitudinal-=st.handMix*(2.15*Math.tanh(u*1.35)+.12*u);
-  const transfer=clamp(-longitudinal*.024,-.23,.25);
+  const transfer=clamp(-longitudinal*.024*weight*(1-suspension*.085),-.23,.25);
   st.load=mix(st.load,transfer,1-Math.exp(-dt*8));
-  const inertia=1.34,vDenom=Math.max(Math.abs(u),2.8);
+  const inertia=1.34*inert,vDenom=Math.max(Math.abs(u),2.8);
   const sF=Math.atan2(v-a*st.yawRate,vDenom)-delta*sig(u);
   const sR=Math.atan2(v+b*st.yawRate,vDenom);
   st.slipF=sF;st.slipR=sR;
-  const gFront=st.grip*cfg.front*(1+st.load),gRear=st.grip*cfg.rear*(1-st.load)*mix(1,cfg.hand,st.handMix);
+  const gFront=st.grip*cfg.front*front*(1+st.load),gRear=st.grip*cfg.rear*rear*(1-st.load)*mix(1,cfg.hand,st.handMix);
   // Braking can use up part of available tire force, leaving less for cornering.
-  const fxF=clamp(Math.abs(longitudinal)*(longitudinal<0?.36:.28),0,gFront*4.3);
-  const fxR=clamp(Math.abs(longitudinal)*(longitudinal<0?.24:.41)+st.handMix*1.7,0,gRear*2.7);
+  const fxF=clamp(Math.abs(longitudinal)*(longitudinal<0?.36:frontDrive==null?.28:.69*frontDrive),0,gFront*4.3);
+  const fxR=clamp(Math.abs(longitudinal)*(longitudinal<0?.24:frontDrive==null?.41:.69*(1-frontDrive))+st.handMix*1.7,0,gRear*2.7);
   const Ff=tire(-sF*19.0,fxF,gFront*7.15), Fr=tire(-sR*23.0,fxR,gRear*7.15);
   const low=1-clamp((mag-.7)/3.7,0,1);
   let lateral=mix(Ff*Math.cos(delta)+Fr,-v*7.8,low);

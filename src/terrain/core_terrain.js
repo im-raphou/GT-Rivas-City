@@ -59,7 +59,38 @@ function fundInside(x,z,q){
 }
 const fundMix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
 const fundStepOutline=[...fundLow,...fundHigh.slice().reverse()];
+// A short landing reconciles the stair datum with the surveyed terrain.
+ // The same triangles provide the rendered pavement and the walking surface.
+ const fundLanding=(()=>{
+  const outer=fundLow.map((p,i)=>{
+   const q=fundHigh[i],d=projected(p,q);
+   return fundMix(p,q,-1.37/d);
+  }),tri=[];
+  const point=(k,i,t)=>{
+   const [x,z]=fundMix(fundMix(fundLow[i],fundLow[i+1],k),fundMix(outer[i],outer[i+1],k),t);
+   const ground=heightAt(x,z)+.043;
+   return [x,fundStart+(ground-fundStart)*t*t*(3-2*t),z];
+  };
+  for(let i=0;i<fundLow.length-1;i++){
+   const m=Math.ceil(projected(fundLow[i],fundLow[i+1])/.65),n=5;
+   for(let j=0;j<m;j++)for(let k=0;k<n;k++){
+    const a=point(j/m,i,k/n),b=point((j+1)/m,i,k/n),c=point((j+1)/m,i,(k+1)/n),d=point(j/m,i,(k+1)/n);
+    tri.push([a,b,c],[a,c,d]);
+   }
+  }
+  function at(x,z){
+   if(x<8||x>42||z<-164||z>-148)return null;
+   for(const [a,b,c] of tri){
+    if(x<Math.min(a[0],b[0],c[0])||x>Math.max(a[0],b[0],c[0])||z<Math.min(a[2],b[2],c[2])||z>Math.max(a[2],b[2],c[2]))continue;
+    const P=b[0]-a[0],Q=b[2]-a[2],R=c[0]-a[0],S=c[2]-a[2],D=P*S-Q*R;
+    const u=((x-a[0])*S-(z-a[2])*R)/D,w=((z-a[2])*P-(x-a[0])*Q)/D;
+    if(u>=-1e-5&&w>=-1e-5&&u+w<=1.00001)return a[1]+u*(b[1]-a[1])+w*(c[1]-a[1]);
+   }return null;
+  }
+  return {tri,at};
+ })();
 function noCarStair(x,z,margin=.0){
+ if(clarinSteps.near(x,z,margin))return true;
  if(x<8-margin||x>40+margin||z<-163-margin||z>-144+margin)return false;
  if(fundInside(x,z,fundStepOutline))return true;
  if(margin<=0)return false;
@@ -83,6 +114,8 @@ function fundLevel(x,z,layer,currentY,radius){
   const y=fundDeckSurface(x,z);
   if(Math.abs(currentY-y)<.47)return {layer:'ground',y,hit:null};
  }
+ const landing=fundLanding.at(x,z);
+ if(landing!==null&&Math.abs(currentY-landing)<.32)return {layer:'ground',y:landing,hit:null};
  if(layer==='hallNorth'&&Math.abs(currentY-heightAt(x,z))<.32)return {layer:'ground',y:heightAt(x,z),hit:null};
  return null;
 }

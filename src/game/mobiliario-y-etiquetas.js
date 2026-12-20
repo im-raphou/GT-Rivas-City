@@ -1,4 +1,4 @@
-const outsideTrees = [...D.t.filter((q) => !coreTrees.isCore(q)), ...EXPANSION.t];
+const outsideTrees = [...D.t.filter((q) => !coreTrees.isCore(q)), ...EXPANSION.t].filter(p => !almendrosTrees.isPlaced(p));
 const trunks = new T.InstancedMesh(
   new T.CylinderGeometry(0.13, 0.21, 2.2, 6),
   mat(0x695a40),

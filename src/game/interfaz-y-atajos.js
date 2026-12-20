@@ -77,6 +77,10 @@ $('#doorAction').addEventListener('click', () => {
   RivasInterior.toggle();
   document.body.classList.toggle('indoors', RivasInterior.active);
 });
+$('#carView').textContent='CÁMARA · '+driveViews[vehicleView].name;
+$('#carView').addEventListener('click',()=>{if(drivingCar&&!garage.on)nextVehicleView();});
+$('#carLights').addEventListener('click',()=>{if(drivingCar&&!garage.on)vehicleFX.toggleLights();});
+$('#carDoor').addEventListener('click',e=>{if(drivingCar&&!garage.on)vehicleFX.toggleDoor(e.shiftKey?1:0);});
 document.addEventListener('keydown', (e) => {
   if (!active || e.repeat || garage.on) return;
   if (e.code === 'KeyE' && garage.near()) {
@@ -111,6 +115,12 @@ document.addEventListener('keydown', (e) => {
     }
   }
   if (RivasInterior.active) return;
+  if(drivingCar&&!mapLarge&&!aerial&&e.code==='KeyQ'){e.preventDefault();nextVehicleView();return;}
+  if (drivingCar && !mapLarge && !aerial && ['KeyY','KeyZ'].includes(e.code)) {
+    e.preventDefault();
+    if(e.code==='KeyY')vehicleFX.toggleLights(); else vehicleFX.toggleDoor(e.shiftKey?1:0);
+    return;
+  }
   if (e.code === 'KeyI') trafficControl();
   if (e.code === 'KeyO') RivasInterior.visitNext();
   if (e.code === 'KeyG') setGod(!god);

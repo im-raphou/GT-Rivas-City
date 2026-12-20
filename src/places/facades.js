@@ -24,8 +24,12 @@ wallsMaterial.onBeforeCompile=shader=>{
  shader.fragmentShader='varying vec4 pF,iF;uniform float uNight;\n'+rectGLSL+shader.fragmentShader
  .replace('#include <color_fragment>',`#include <color_fragment>
  float x=pF.x,y=pF.y,L=pF.z,H=pF.w,Z=iF.x,floors=iF.y,seed=iF.z,front=iF.w;
+ front=floor(front+.5);
  float fam=floor(front*.5);front=mod(front,2.);
- float pitch=Z<.5?mix(2.42,3.10,step(1.5,fam)):Z<1.5?mix(2.51,3.06,step(1.5,fam)):Z<2.5?6.6:Z<3.5?3.4:Z<4.5?4.6:Z<5.5?2.2:Z<6.5?3.:Z<7.5?2.9:4.7;
+ bool cov=fam==3.;
+ bool covMid=fam==4.;
+ bool covLine=fam==5.;
+ float pitch=cov?2.54:covMid?2.8:covLine?3.7:Z<.5?mix(2.42,3.10,step(1.5,fam)):Z<1.5?mix(2.51,3.06,step(1.5,fam)):Z<2.5?6.6:Z<3.5?3.4:Z<4.5?4.6:Z<5.5?2.2:Z<6.5?3.:Z<7.5?2.9:4.7;
  float cols=max(1.,floor(L/pitch+.30));
  float xf=x/max(.01,L)*cols, yf=max(0.,y/max(.01,H-.27)*floors);
  vec2 f=fract(vec2(xf,yf));vec2 bay=floor(vec2(xf,yf));
@@ -52,6 +56,42 @@ wallsMaterial.onBeforeCompile=shader=>{
    glass*=1.-.43*band(f.y,.62,.80,aa)*step(.45,randF(vec2(bay.x,seed)));
    panel+=.13*band(f.x,.015,.11,aa);
   }
+ }else if(covLine){
+  // The repeated brick piers and paired openings follow each local facade.
+  float show=step(3.35,L), frontBay=step(10.,L);
+  float inset=mix(.25,.19,frontBay);
+  vec4 glazed=vec4(inset,.30,.80,.79);
+  frame=show*rr(f,glazed+vec4(-.045,-.065,.047,.048),aa);
+  glass=show*rr(f,glazed,aa);
+  float shutter=step(.73,randF(vec2(seed,bay.x+bay.y*.23)));
+  glass*=1.-.56*shutter*band(f.y,.56,.78,aa);
+  sill=show*.74*rr(f,vec4(.13,.21,.87,.27),aa);
+  panel=.16*band(f.y,.04,.12,aa)+.22*band(y,.05,.79,.07)
+       +.18*band(y,H-.46,H-.13,.055)+.09*band(f.x,.06,.12,aa);
+  door=0.;
+ }else if(covMid){
+  // Naranjo pilot: exposed brick and a narrow metallic frame; no survey
+  // of individual openings, attic footprint, access or refurbishment.
+  float show=step(2.35,L);
+  glass=show*rr(f,vec4(.23,.35,.77,.78),aa);
+  frame=show*rr(f,vec4(.18,.31,.82,.82),aa);
+  sill=show*.65*rr(f,vec4(.16,.27,.84,.32),aa);
+  panel=.12*band(f.y,.89,.98,aa)+.12*band(y,.22,.52,.06);
+ }else if(cov){
+  // The repeated tower pattern is drawn in each original edge's local
+  // coordinates: orientation follows the mapped polygon, not world north.
+  float endFace=step(7.7,L);
+  float inset=mix(.25,.19,endFace);
+  float bayOn=step(3.75,L);
+  glass=bayOn*rr(f,vec4(inset,.36,1.-inset,.78),aa);
+  frame=bayOn*rr(f,vec4(inset-.045,.32,1.-inset+.045,.81),aa);
+  sill=bayOn*rr(f,vec4(inset-.079,.277,1.-inset+.079,.328),aa);
+  float shutter=step(.57,randF(vec2(seed,bay.x+bay.y*1.7)));
+  glass*=1.-.52*shutter*band(f.y,.60,.78,aa);
+  panel=.20*band(f.y,.025,.113,aa)*step(.18,y)
+       +.18*band(y,.33,.79,.055)
+       +.22*band(y,H-.57,H-.20,.045);
+  door=0.; // no entrance location assumed from a footprint
  }else if(Z<1.5){
   float variant=step(.49,randF(vec2(seed,bay.x)));
   glass=rr(f,mix(vec4(.17,.28,.81,.82),vec4(.22,.15,.78,.85),variant),aa);
@@ -135,6 +175,34 @@ function canopyLegs(e,k){
   if(high>low+.22)edgeBox(0x909a98,e,u,(low+high)*.5,-.25,.25,high-low,.25);
  }
 }
+// First Covibar tower family. The reference gives an eligibility signature,
+ // not replacement geometry. New candidates must match every test within the
+ // pilot cluster; a wider rollout requires separately verified references.
+const covibarFamily=(()=>{
+ const start=performance.now(),signature=q=>{
+  const lengths=q.map((a,i)=>projected(a,q[(i+1)%q.length])).sort((a,b)=>a-b);
+  const area=Math.abs(q.reduce((sum,[x,z],i)=>{const [u,v]=q[(i+1)%q.length];return sum+x*v-z*u;},0))/2;
+  const perimeter=lengths.reduce((a,b)=>a+b,0);
+  return {lengths:lengths.map(x=>x/perimeter),area,perimeter};
+ };
+ const master=D.b.find(b=>b[3]==='465777450');
+ const results=[],ids=new Set(),base=master&&signature(master[0]);
+ if(!base)return {ids,results,elapsed:performance.now()-start};
+ for(const [q,height,kind,id,profile,floors] of D.b){
+  if(profile!=='apartments'||kind||D.roofTiers?.[id]||D.coreFacade?.[id])continue;
+  const dl=Math.hypot((Math.min(...q.map(p=>p[0]))+Math.max(...q.map(p=>p[0])))/2+144.77,
+    (Math.min(...q.map(p=>p[1]))+Math.max(...q.map(p=>p[1])))/2+731.62);
+  if(dl>88)continue;
+  if(floors!==10){results.push({id,floors,reason:'other-height'});continue;}
+  const t=signature(q);
+  const delta=t.lengths.length===base.lengths.length?t.lengths.reduce((a,b,i)=>a+Math.abs(b-base.lengths[i]),0):null;
+  const same=delta!==null&&delta<.12&&Math.abs(t.area/base.area-1)<.06&&Math.abs(t.perimeter/base.perimeter-1)<.05&&height===master[1];
+  results.push({id,floors,delta,area:t.area,perimeter:t.perimeter,reason:same?'family':'other-outline'});
+  if(same)ids.add(id);
+ }
+ return {ids,results,elapsed:performance.now()-start};
+})();
+const naranjoPilot=new Set(['668837467','668838841']), naranjoAudit=[];
 const drawnBuildings=D.b.flatMap(row=>{
  const [poly,h,k,id,profile,floors]=row, tier=D.roofTiers?.[id];
  return tier?tier.map(([q,f])=>[q,h,k,id,profile,floors,row[6],f,poly]):[row];
@@ -146,6 +214,10 @@ for(let idx=0;idx<drawnBuildings.length;idx++){
  const [q,oldH,kind,id,profile,sourceLevels,roofShape,cadOverride,refQ]=rec, aerialDatum=D.coreFacade?.[id],cadFloors=cadOverride||aerialDatum?.[0]||0;
  const h=cadFloors?cadFloors*(profile==='house'?2.78:2.99)+.47:oldH;
  const style=Math.max(0,profiles.indexOf(profile==='house'&&cadFloors>2?'apartments':profile)),seed=Number(id)%10007;
+ if(id==='669085033'||id==='669292048'||id==='669085034')continue;
+ if(['669085032','669292047','669292050','669292064'].includes(id))continue;
+ if(['669292049','669292051','669292052','669292053','669292054'].includes(id))continue;
+ if(['669292055','669292056','669292057','669292058','669292059','669292060'].includes(id))continue;
  if(/^669089(?:584|598|600|602|604|606|607|608|609|610)$/.test(id))continue;
  if(['170349647','100391878','100391870','1074630664','365355704','9192029'].includes(id))continue;
  if(['266311886','665712995','665713005','665714719','665714720','671056171'].includes(id))continue;
@@ -173,7 +245,10 @@ for(let idx=0;idx<drawnBuildings.length;idx++){
  const plausible=style===0?[[0xbf906f,0xb08a6b,0xb98875],[0xd0c2ae,0xcac0aa,0xd7c9ae],[0xb37f68,0xb88366,0xbd9070]]:
  style===1?[[0xb58a74,0xb88776,0xa77b68],[0xcbc4b8,0xc3b7a4,0xbdbcab],[0xb17158,0xb67e62,0xa97d65]]:
  style===2?[[0xa2a7a5,0xa9aea9,0x939fa1],[0x9ca5a5,0xa1adab,0xa8aaa3]]:null;
- const wallColor=inCore&&plausible?plausible[fam][shade%3]:colors[shade];
+ const cov=covibarFamily.ids.has(id),lineal=covibarLineal.ids.get(id);
+ const naranjo=naranjoPilot.has(id)&&!refQ&&!cadFloors&&profile==='apartments'&&sourceLevels===6&&h===19.1;
+ if(naranjo)naranjoAudit.push({id,q,h,corners:q.length,floors:k.floors,base:k.cy});
+ const wallColor=lineal?lineal.color:naranjo?(id==='668837467'?0xae745f:0xa9715b):cov?0xaf6b50:inCore&&plausible?plausible[fam][shade%3]:colors[shade];
  const topY=k.cy+h, roofHue=style<=1?(hashF(seed+86)<.55?0x946854:0x8b8580):style===2?0xa9a5a0:0xa9a29a;
  const rc=rgba(aerialDatum?.[1]??roofHue,.90+hashF(seed+88)*.19);
  const pitched=style===0&&roofShape!=='flat'&&!refQ&&q.length===4&&aerialDatum?.[2]&&edges.every(e=>e.L>=3);
@@ -199,11 +274,29 @@ for(let idx=0;idx<drawnBuildings.length;idx++){
   const yb=style===5?edgeTop-.29:foot;
   const a=[e.a[0],yb,e.a[1],0,k.cy], b=[e.b[0],yb,e.b[1],e.L,k.cy];
   const d=[e.a[0],edgeTop,e.a[1],0,k.cy], f=[e.b[0],edgeTop,e.b[1],e.L,k.cy];
-  const cfg={...k,L:e.L,front:front+fam*2,h:edgeTop-k.cy,floors:k.floors};
+  const cfg={...k,L:e.L,front:front+(lineal?5:naranjo?4:cov?3:fam)*2,h:edgeTop-k.cy,floors:k.floors};
   if(dir>0){wallTri(a,f,b,[e.nx,e.nz],c,cfg);wallTri(a,d,f,[e.nx,e.nz],c,cfg);}
   else{wallTri(a,b,f,[e.nx,e.nz],c,cfg);wallTri(a,f,d,[e.nx,e.nz],c,cfg);}
   if(style===5&&e.L>3)canopyLegs(e,k);
-  if(style===1&&k.floors>1&&front&&e.L>7&&hashF(seed+4)<.60){
+  if(cov&&e.L>3.75){
+   for(const y of [k.cy+1.00,edgeTop-.24])edgeBox(0x935e48,e,e.L*.5,y,.022,e.L-.048,.12,.074);
+  }
+  // Shallow lintels/sills only on clear street-facing spans. If an edge
+  // is a medianera, keep the mapped wall but do not project geometry into it.
+  if(lineal&&e.L>9.6){
+   const columns=Math.max(1,Math.floor(e.L/3.7+.30)), bay=e.L/columns;
+   const near=D.b.filter(([other,_,kind,otherId])=>otherId!==id&&other.some(([x,z])=>x>k.l-8&&x<k.r+8&&z>k.t-8&&z<k.b+8));
+   for(let j=0;j<columns;j++){
+    const u=(j+.5)*bay;
+    if([u-bay*.35,u,u+bay*.35].some(t=>near.some(([q])=>inside(...localPt(e,t,.42),q))))continue;
+    for(let i=1;i<k.floors;i++){
+     const y=k.cy+(i+.235)*(h-.27)/k.floors;
+     edgeBox(0x9a8f84,e,u,y,.075,bay*.71,.095,.15);
+     lineal.sills++;
+    }
+   }
+  }
+  if(!lineal&&!cov&&!naranjo&&style===1&&k.floors>1&&front&&e.L>7&&hashF(seed+4)<.60){
    const count=Math.max(2,Math.floor(e.L/2.75+.3)), step=e.L/count;
    for(let floor=1;floor<k.floors;floor++)for(let j=0;j<count;j++){
     if(hashF(seed+8+j*4)<.36)continue;
@@ -256,6 +349,12 @@ const boxLight=0xc6beb0,brickC=0xa36652;
 /*MUNICIPAL*/
 /*MALL_APPLE*/
 /*LORCA_SITE*/
+/*VENUS_RESIDENTIAL*/
+/*APOLO_RESIDENTIAL*/
+/*MINERVA_RESIDENTIAL*/
+/*PABLO_PILOT_MASS*/
+/*PABLO_ADJACENT_MASS*/
+/*PABLO_PI03_MASS*/
 /*METRO_SITE*/
 /*SANTA_MONICA*/
 /*FUTURA_SITE*/

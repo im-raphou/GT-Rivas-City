@@ -58,6 +58,11 @@ $('#enter').addEventListener('click', () => {
   $('#start').hidden = true;
   void RivasAudio.unlock();
 });
+$('#enterDrive').disabled=false;
+$('#enterDrive').addEventListener('click',()=>{
+  $('#enter').click();
+  $('#rcParking').click();
+});
 document.addEventListener('keydown', (e) => {
   if (e.code === 'KeyL' && active && !touch && !mapLarge && !aerial && !drivingCar) {
     try {

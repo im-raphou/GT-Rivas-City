@@ -33,6 +33,11 @@ const {chromium, devices} = require('playwright');
   assert.equal((await state()).active,true);
   await page.locator('.mobile-menu-toggle').tap();
   await shown('#mobileMenu'); await shown('#cristoEntrance');
+  const group = page.locator('#metroPueblo').locator('xpath=ancestor::details').first();
+  await group.locator('summary').tap();
+  await shown('#metroPueblo');
+  await group.locator('summary').tap();
+
   await page.getByRole('button',{name:'Mapa',exact:true}).tap();
   await shown('#map'); await hidden('#cristoEntrance');
   await page.locator('#expand').tap();

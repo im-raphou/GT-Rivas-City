@@ -1,0 +1,5 @@
+# Calle Minerva 1 · Pablo Iglesias
+
+- Existing footprint and collision: [OpenStreetMap way 669085034](https://www.openstreetmap.org/way/669085034), building:levels=4; the existing Catastro/OSM footprint crosswalk also records 4. The [address-level Idealista Catastro portal summary](https://www.idealista.com/maps/rivas-vaciamadrid-madrid/calle-minerva/1/) reports 2; not substituted for the block-wide count.
+- Address-specific Catastro photo (linked above): muted salmon render; continuous recessed gallery with a lined soffit, slender posts and horizontal rails; two distinct flat stepped crown masses; two distinct upper windows nearest the camera, three clearly separated openings and one partly visible further back; one clearly visible, light-framed glazed door plus its horizontal neighbor and an upper shuttered bay nearby. Other openings are obscured; no claim of a building-wide count.
+- Orient the detailed elevation on the public-facing side of the footprint supported by photo viewpoint. Heights, spacing and depths are interpreted in game units, not surveyed. Other elevations are schematic, interior unavailable, image never used as texture.

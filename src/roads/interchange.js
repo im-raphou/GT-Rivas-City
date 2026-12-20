@@ -140,6 +140,7 @@ buildOverpass();
 /*OESTE_DETALLES*/
 /*CITY_ROUNDABOUTS*/
 /*URBAN_ROADS*/
+/*FUNDICION_ISLAND*/
 const mappedWall=D.interchange.retaining;
 if(mappedWall?.length){
  const front=[],sill=[];

@@ -1,0 +1,9 @@
+# Pérdida de contacto en los cambios de rasante, 0.65
+
+Se retira del mapa la pista ficticia de la 0.64 y su botón. No se retoca ninguna cota, calle o malla de terreno para producir el despegue.
+
+El coche estima el apoyo longitudinal usando una distancia similar a la batalla. En una cresta, si la curvatura del suelo exige bajar más rápido de lo que permite la gravedad a esa velocidad, compara su trayectoria de caída con la calzada que tiene delante. Si se separan de verdad, sale con la velocidad vertical que llevaba al coronar, sin impulso adicional y sin depender de GAS, Espacio ni del modo de coche. Se excluyen bordillos, obstáculos, túneles, pasos a distinto nivel y accesos protegidos para no confundir sus uniones con un cambio de rasante. No se modifican el salto peatonal ni los controles del coche.
+
+Prueba reproducible: `pruebas/rastrear-rasantes-v065.py` busca candidatos en el relieve original; `pruebas/rasantes-mapa-v065.cjs` los reproduce en Chromium con la simulación del juego y con el terreno intacto. Los 100 km/h iniciales son una condición del ensayo automatizado del videojuego; la velocidad exacta en la cresta puede ser inferior. La separación máxima se mide respecto a la superficie bajo el coche, no respecto a la altitud del lugar de salida. La malla de elevación del prototipo no es una medición de lo que haría un vehículo real en esas calles.
+
+En la misma pasada automatizada sobre una vía de servicio del mapa (estado de entrada de 100 km/h), la 0.64 no despegó y la 0.65 sí: ~94,7 km/h en la cresta, 0,93 s en el aire, ~1,88 m respecto al firme, aterrizaje sin contacto lateral. A 30 km/h en ese mismo punto no despegó. El test unitario comprueba llano, pendiente constante, valle y bordillo sin activaciones y una cresta pronunciada con activación sólo a velocidad alta.

@@ -24,13 +24,25 @@
     "src/places/commercial_faces.js"
   ],
   "CORE_STREET": [
-    "src/places/core_street.js"
+    "src/places/core_street.js",
+    "src/places/pi02_passage_material.js",
+    "src/places/pi_public_ground.js",
+    "src/places/naranjo_ground.js",
+    "src/places/grimey_factory.js",
+    "src/places/grimey_yard.js"
+  ],
+  "CLARIN_ACCESS": [
+    "src/places/clarin_access.js"
+  ],
+  "CLARIN_STEPS": [
+    "src/places/clarin_steps.js"
   ],
   "CORE_TERRAIN": [
     "src/terrain/core_terrain.js"
   ],
   "CORE_TREES": [
-    "src/places/core_trees.js"
+    "src/places/core_trees.js",
+    "src/places/almendros_trees.js"
   ],
   "CRISTO_MDT05": [
     "data/cristo_mdt05.json"
@@ -51,6 +63,7 @@
     "src/terrain/expanded_terrain.js"
   ],
   "FACADES": [
+    "src/places/covibar_lineal.js",
     "src/places/facades.js"
   ],
   "FUTURA_SITE": [
@@ -61,6 +74,9 @@
   ],
   "GARAGE": [
     "src/driving/taller.js"
+  ],
+  "FUNDICION_ISLAND": [
+    "src/roads/fundicion_island.js"
   ],
   "INTERCHANGE": [
     "src/roads/interchange.js"
@@ -97,7 +113,11 @@
   ],
   "METRO_SURFACE": [
     "src/places/metro_surface_data.js",
+    "src/places/pueblo_metro_data.js",
     "src/places/metro_surface.js"
+  ],
+  "PUEBLO_METRO": [
+    "src/places/pueblo_metro_site.js"
   ],
   "MIGUEL_RIOS": [
     "src/places/miguel_site.js"
@@ -165,9 +185,13 @@
     "src/terrain/paint_urban_cover.js"
   ],
   "URBAN_ROADS": [
-    "src/roads/urban_roads.js"
+    "src/roads/urban_roads.js",
+    "src/roads/cycleways.js"
   ],
   "VEHICLE": [
+    "src/driving/vehicle_finish.js",
+    "src/driving/vehicle_models.js",
+    "src/driving/vehicle_fx.js",
     "src/driving/vehicle.js"
   ],
   "WAYPOINTS": [
@@ -175,5 +199,23 @@
   ],
   "ZIGURAT_SCALE": [
     "src/terrain/zigurat_scale.js"
+  ],
+  "VENUS_RESIDENTIAL": [
+    "src/places/venus_residential.js"
+  ],
+  "APOLO_RESIDENTIAL": [
+    "src/places/apolo_residential.js"
+  ],
+  "PABLO_PILOT_MASS": [
+    "src/places/pablo_pilot_mass.js"
+  ],
+  "MINERVA_RESIDENTIAL": [
+    "src/places/minerva_residential.js"
+  ],
+  "PABLO_ADJACENT_MASS": [
+    "src/places/pablo_adjacent_mass.js"
+  ],
+  "PABLO_PI03_MASS": [
+    "src/places/pablo_pi03_mass.js"
   ]
 }

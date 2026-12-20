@@ -2,6 +2,8 @@
 /*FACADES*/
 for (const q of outerBridges.colliders) blocks.push({ ...datumOf(q), q, kind: 'bridgePier' });
 /*EXPANSION_BUILDINGS*/
+/*CLARIN_ACCESS*/
+/*PUEBLO_METRO*/
 /*MIGUEL_RIOS*/
 const stageYaw = (-39 * Math.PI) / 180,
   stageQ = [

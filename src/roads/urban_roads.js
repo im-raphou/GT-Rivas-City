@@ -43,13 +43,72 @@ const urbanRoads=(()=>{
  function backstop(x,z){
   if(puebloLevels.ownsGround(x,z))return true;
   if(x>left&&x<right&&z>top&&z<bottom){
-   if(parking.isCut(x,z,.02)||mallCourtyard.contains(x,z,.03)||outsideCut(x,z)||noCarStair(x,z,0))return true;
+   // For the west portal use the exact same per-pixel aperture as the terrain.
+   // Whole-quad omission here cuts a sawtooth in the through lane.
+   if((!(x>-59&&x<-30&&z>-65&&z<-31)&&parking.isCut(x,z,.02))||mallCourtyard.contains(x,z,.03)||outsideCut(x,z)||noCarStair(x,z,0))return true;
    // Main motorway and dedicated ramp/roundabout meshes take precedence.
    if(x<-105&&x>-440&&z>-32&&z<198&&nearCorridors(x,z,-.11).length)return true;
    if(nearCorridors(x,z,-.13).some(([C])=>C.type==='motor'))return true;
    return false;
   }
   return true;
+ }
+ // The rendered terrain uses a different triangulation from heightAt. At Regenta, Clarín and the avenue by Rivas Centro,
+ // project the paved polygons onto the actual visible triangles, keeping 2.6 cm
+ // clearance. The DEM, terrain triangles, road edges and physics stay unchanged.
+ const drapeBoxes=[[-755,-832,-552,-625],[-530,-754,-421,-638],[-176,-164,-13,28]], grid=10, groundCells=new Map();
+ const cross=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+ const box=(ps)=>[Math.min(...ps.map(p=>p[0])),Math.min(...ps.map(p=>p[1])),Math.max(...ps.map(p=>p[0])),Math.max(...ps.map(p=>p[1]))];
+ const intersects=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+ const at=(a,cb)=>{for(let x=Math.floor(a[0]/grid);x<=Math.floor(a[2]/grid);x++)for(let z=Math.floor(a[1]/grid);z<=Math.floor(a[3]/grid);z++)cb(x+':'+z);};
+ for(const m of scene.children){
+  if(m.name!=='CORE TERRAIN'&&m.name!=='EXPANDED TERRAIN')continue;
+  const g=m.geometry,v=g.attributes.position,j=g.index;
+  g.computeBoundingBox();const {min,max}=g.boundingBox;
+  if(!drapeBoxes.some(rect=>intersects(rect,[min.x,min.z,max.x,max.z])))continue;
+  for(let i=0;i<(j?.count??v.count);i+=3){
+   const pts=[i,i+1,i+2].map(k=>{const s=j?j.getX(k):k;return [v.getX(s),v.getZ(s),v.getY(s)];});
+   const bounds=box(pts);if(!drapeBoxes.some(rect=>intersects(rect,bounds)))continue;
+   const [a,b,c]=pts,det=cross(a,b,c);if(Math.abs(det)<1e-8)continue;
+   const tri={a,b,c,det,bounds};
+   at(bounds,k=>{if(!groundCells.has(k))groundCells.set(k,[]);groundCells.get(k).push(tri);});
+  }
+ }
+ function clipGround(poly,{a,b,c,det}){
+  for(const [u,v] of [[a,b],[b,c],[c,a]]){
+   const next=[];if(!poly.length)break;
+   let p=poly.at(-1),d=cross(u,v,p)*Math.sign(det);
+   for(const q of poly){
+    const e=cross(u,v,q)*Math.sign(det);
+    if((d>=0)!==(e>=0))next.push(fundMix(p,q,d/(d-e)));
+    if(e>=0)next.push(q);
+    p=q;d=e;
+   }
+   poly=next;
+  }
+  return poly;
+ }
+ let drapedTriangles=0;
+ function roadTriangle(c,verts,y){
+  const ps=verts.map(([x,_,z])=>[x,z]),bounds=box(ps);
+  if(!drapeBoxes.some(([l,t,r,b])=>bounds[0]>=l&&bounds[1]>=t&&bounds[2]<=r&&bounds[3]<=b)){
+   add(c,...verts);return;
+  }
+  const touched=new Set();at(bounds,k=>{for(const t of groundCells.get(k)||[])if(intersects(bounds,t.bounds))touched.add(t);});
+  let covered=0,result=[];
+  for(const t of touched){
+   const clipped=clipGround(ps,t);if(clipped.length<3)continue;
+   const {a,b,c:k,det}=t;
+   const project=p=>[p[0],a[2]+(b[2]-a[2])*cross(a,p,k)/det+(k[2]-a[2])*cross(a,b,p)/det+y,p[1]];
+   for(let i=1;i<clipped.length-1;i++){
+    const area=Math.abs(cross(clipped[0],clipped[i],clipped[i+1]));
+    if(area>1e-8){covered+=area;result.push([clipped[0],clipped[i],clipped[i+1]].map(project));}
+   }
+  }
+  // An unsupported patch must keep its original polygon, not leave a hole.
+  if(!result.length||Math.abs(covered-Math.abs(cross(...ps)))>.001){add(c,...verts);return;}
+  for(const item of result)add(c,...item);
+  drapedTriangles+=result.length;
  }
  function point(p,y){return [p[0],heightAt(...p)+y,p[1]];}
  function add(c,a,b,d,count=true){
@@ -59,7 +118,7 @@ const urbanRoads=(()=>{
  }
  function quad(c,a,b,d,e,y){
   const P=point(a,y),Q=point(b,y),R=point(d,y),S=point(e,y);
-  add(c,P,Q,R);add(c,P,R,S);
+  roadTriangle(c,[P,Q,R],y);roadTriangle(c,[P,R,S],y);
  }
  const direction=(a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1;return [dx/L,dz/L];};
  const side=(p,v,w)=>[p[0]-v[1]*w,p[1]+v[0]*w];
@@ -121,7 +180,7 @@ const urbanRoads=(()=>{
   });
   outer=outer.sort((a,b)=>Math.atan2(a[1]-p[1],a[0]-p[0])-Math.atan2(b[1]-p[1],b[0]-p[0]));
   const c=arms.some(o=>color(o.data)==='asphalt')?'asphalt':color(arms[0].data),C=point(p,.025);
-  for(let i=0;i<outer.length;i++)add(c,C,point(outer[i],.025),point(outer[(i+1)%outer.length],.025));joins++;
+  for(let i=0;i<outer.length;i++)roadTriangle(c,[C,point(outer[i],.025),point(outer[(i+1)%outer.length],.025)],.025);joins++;
  }
  const colors={asphalt:0x555b64,service:0x686b6e,gravel:0xa69b82,pavers:0x90897f,concrete:0x797e7a,paint:0xd9d8c6},materials=new Map();
  function material(kind){
@@ -140,11 +199,25 @@ const urbanRoads=(()=>{
    };
    m.customProgramCacheKey=()=> 'rivas-solid-road-'+kind;
   }
+  const roadShader=m.onBeforeCompile;
+  m.onBeforeCompile=shader=>{
+   roadShader.call(m,shader);
+   shader.uniforms.streetParkingMask={value:parkingMask};
+   shader.uniforms.streetParkingBox={value:parkingCutBox};
+   shader.vertexShader='varying vec2 streetXZ;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nstreetXZ=position.xz;');
+   shader.fragmentShader='varying vec2 streetXZ; uniform sampler2D streetParkingMask; uniform vec4 streetParkingBox;\n'+shader.fragmentShader
+    .replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
+     if(streetXZ.x>-59.&&streetXZ.x<-30.&&streetXZ.y>-65.&&streetXZ.y<-31.){
+      vec2 uvPark=(streetXZ-streetParkingBox.xy)/streetParkingBox.zw;
+      if(texture2D(streetParkingMask,vec2(uvPark.x,1.-uvPark.y)).r>.50) discard;
+     }`);
+  };
+  m.customProgramCacheKey=()=> 'rivas-solid-road-west-portal-'+kind;
   materials.set(kind,m);return m;
  }
  for(const {c,verts} of bins.values()){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.computeVertexNormals();g.computeBoundingSphere();
   const mesh=new T.Mesh(g,material(c));mesh.name='DRIVABLE '+c;mesh.receiveShadow=true;scene.add(mesh);
  }
- return {ways,metres:Math.round(metres),joins,marks,skips,foundRings,triangles,tiles:bins.size};
+ return {ways,metres:Math.round(metres),joins,marks,skips,foundRings,triangles,drapedTriangles,tiles:bins.size};
 })();

@@ -1,0 +1,4 @@
+# Auditorio Pilar Bardem · taquilla y acceso curvo
+- Referencias: huella OSM [w266311886](https://www.openstreetmap.org/way/266311886), PNOA existente y [fotografía municipal, página PDF 67](https://www.rivasciudad.es/wp-content/uploads/2026/03/RDRC-Abril-2026.pdf#page=67). Se describen y redibujan los elementos; no se incorpora la foto.
+- La foto muestra una ventanilla de taquilla con dos intercomunicadores circulares, una marquesina ligera, dos vanos acristalados visibles y tres pilares redondos bajo el frente curvo de ladrillo. Sus dimensiones, la separación y el encaje en la planta son interpretaciones, no medidas de fachada.
+- Se conserva la huella y la colisión del edificio. No se añade un interior ni una puerta interactiva. La prueba pilar-taquilla.cjs comprueba las mallas, la geometría declarada y el paseo junto al acceso.

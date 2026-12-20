@@ -46,6 +46,7 @@ function isWater(x, z) {
 }
 function clear(x, z) {
   if (x < left || x > right || z < top || z > bottom || isWater(x, z)) return false;
+  if (extraGroundObstacles.some(blocked => blocked(x, z))) return false;
   const around = blockIndex.get(Math.floor(x / cell) + ':' + Math.floor(z / cell)) || [];
   for (const k of around) {
     if (x < k.l - 0.49 || x > k.r + 0.49 || z < k.t - 0.49 || z > k.b + 0.49) continue;

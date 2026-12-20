@@ -19,6 +19,13 @@ const coreTrees=(()=>{
   const type=cityTree?'broad':leaf==='broadleaved'?'broad':r<.51?'broad':r<.77?'pine':r<.93?'column':'small';
   if(type==='broad'){
    const h=3.35+r*1.40,w=2.49+r*.57;trunk(x,z,g,h,1.56,0x71624a);
+   // Preserve the mapped centre. Trunk flare and crown core are original
+   // visual approximations, not a confirmed species or canopy survey.
+   if(cityTree){
+    mesh(2,0x665742,x,g+.115,z,2.52,.23,2.52);
+    mesh(0,0x4c6440,x,g+h*.74,z,w*.54,.64,w*.51,r*6);
+    mesh(1,0x42573a,x+w*.22,g+h*.75,z-w*.17,w*.38,.59,w*.30,r);
+   }
    for(let j=0;j<7;j++){
     const a=2.4*j+r*4,D=w*(j===0?.12:.49),dx=Math.sin(a)*D,dz=Math.cos(a)*D;
     const c=[0x4c6a43,0x536e45,0x58764c,0x66844e,0x5c7951][(j+i)%5];

@@ -3,6 +3,7 @@ const RivasInterior=(()=>{
  const defs={
   lorca:{title:'Federico García Lorca',zone:'Patio central',doors:[[10.8,-14.5],[17.4,-5.7]],reach:11.0,exitYaw:Math.PI*.50},
   metro:{title:'Metro Rivas-Urbanizaciones',zone:'Vestíbulo público',doors:[[-27.9,-1318.1]],reach:10.4,exitYaw:Math.PI*.61},
+  futura:{title:'Metro Rivas Futura',zone:'Vestíbulo y dos andenes',doors:[D.h2o.futuraDoor],reach:6.5,exitYaw:Math.PI*.82},
   rivas:{title:'Rivas Centro',zone:'Galería comercial',doors:municipal?.doors?.map(d=>d.point)||[[12.65,-43.40],[20.7,-118.30]],reach:2.55,exitYaw:Math.PI*.98},
   bambu:{title:'Bambú',zone:'Boceto del antiguo local · distribución sin verificar',doors:[[-13.68,-51.10]],reach:5.7,exitYaw:Math.PI*1.12},
   h2o:{title:'H2O',zone:'Galería junto al lago',doors:[[1721.6,1950.5],[1717.4,2015.9]],reach:11.8,exitYaw:Math.PI*.53}
@@ -222,7 +223,57 @@ const RivasInterior=(()=>{
   return o;
  }
  /*LOCAL_INTERIORS*/
- const factories={lorca,metro,h2o,rivas:rivasGallery,bambu:bambuOld};
+ // The architects describe a common vestibule and stepped section. The 115 m
+ // platform length is from the opening report. This scene is a stylized,
+ // independent approximation: connections are walkable, not surveyed or boardable.
+ // https://landinez-rey.com/portfolio/estacion_metro_landinezrey/
+ // https://vialibre-ffe.com/noticias.asp?not=2193
+ function futura(){
+  const o=base('futura'),r=o.root,drop=5.1;
+  o.zone=[[-9.9,9.9,-12,1],[-9.65,-4.65,-25,-10],[4.65,9.65,-25,-10],
+   [-9.65,-4.65,-138.8,-23],[4.65,9.65,-138.8,-23]];
+  o.floor=(x,z)=>Math.abs(x)>4.65?-drop*clampN((-z-12)/12,0,1):0;
+  tile(0,-5.5,20,13,'#b8b8ad')(r);
+  wall(0,4.0,-5.5,20,.16,13,r,0xb7c0bf);
+  for(const x of [-10,10])wall(x,2,-5.5,.20,4.0,13,r,0x697b7d);
+  wall(0,1.9,1.15,20,3.8,.18,r,glass);frameDiv(0,1.04,3.6,18,r);
+  wall(0,1.85,-12.06,9.2,3.7,.18,r,0x707c7c);
+  for(let n=0;n<6;n++)strip((n-2.5)*3.2,3.88,-5.5,.12,11,0xf4f3df,r);
+  sign('RIVAS FUTURA · LÍNEA 9',0,2.77,-11.94,7.88,.59,r,{bg:'#76236d'});
+  for(const side of [-1,1]){
+   const x=side*7.15,direction=side<0?'PUERTA DE ARGANDA':'ARGANDA DEL REY';
+   sign('↓ '+direction,x,2.70,-11.75,4.56,.40,r,{bg:'#76236d',size:90});
+   const steps=34;
+   for(let j=0;j<steps;j++){
+    const z=-12-(j+.5)*12/steps,y=-drop*(j+1)/steps;
+    wall(x,y-.10,z,5.00,.20,12/steps+.015,r,j%2?0xa9aba8:0xb8bab5);
+    wall(x,y+.008,z+.15,4.99,.016,.045,r,0x686f70);
+   }
+   for(const e of [x-2.58,x+2.58]){
+    wall(e,-1.7,-18,.16,4.5,12,r,0x9ca49f);
+    rod([e,.91,-11.97],[e,.91-drop,-24.03],.06,m(0x5d686a,.48,.26),r);
+   }
+   const plate=tile(x,-81.5,5,115,'#a8aca9');plate(r);r.children.at(-1).position.y-=drop;
+   wall(side*9.74,-drop+1.93,-81.5,.17,3.88,115,r,0xaab8b6);
+   wall(x,-drop+3.99,-81.5,5.0,.13,115,r,0xb7c6c5);
+   wall(x,-drop+1.82,-139.08,5.1,3.64,.15,r,0x526265);
+   const inner=side*4.74;
+   wall(inner,-drop+.013,-81.5,.16,.026,115,r,0xe3b344);
+   for(let k=0;k<8;k++){
+    const z=-31-k*14;
+    strip(x,-drop+3.88,z,3.84,.12,0xf1f6e8,r);
+    sign('RIVAS FUTURA · '+direction,side*9.63,-drop+2.46,z,5.0,.47,r,{bg:'#76236d',size:81},-side*Math.PI/2);
+    box(side*9.2,-drop+.45,z,0.65,.16,2.40,m(0x8b9b9d,.49,.21),r);
+    o.solid.push([side*9.2-.34,side*9.2+.34,z-1.21,z+1.21]);
+   }
+  }
+  wall(0,-drop-1.01,-83.5,9.22,.19,119,r,0x666762);
+  for(const x of [-3.9,-2.455,2.455,3.9])wall(x,-drop-.85,-83.5,.069,.086,119,r,0x757c7c);
+  for(let j=0;j<120;j++)for(const x of [-3.1775,3.1775])wall(x,-drop-.94,-24-j,2.54,.08,.23,r,0x858980);
+  wall(0,-drop+4.0,-83.5,9.32,.25,119,r,0x8a9493);
+  return o;
+ }
+ const factories={lorca,metro,futura,h2o,rivas:rivasGallery,bambu:bambuOld};
  function allowed(o,x,z,r=.26) {
   return o.zone.some(([a,b,c,d])=>x>a+r&&x<b-r&&z>c+r&&z<d-r)
    && !o.solid.some(([a,b,c,d])=>x>a-r&&x<b+r&&z>c-r&&z<d+r);
@@ -274,6 +325,7 @@ const RivasInterior=(()=>{
  }
  function feetAt(o,x,z,y,pad=.25){
   if(!allowed(o,x,z,pad))return null;
+  if(o.floor){const h=o.floor(x,z);return Math.abs(y-h)<.60?h:null;}
   if(!o.stair)return 0;
   const {a,b,n,s,yn}=o.stair, [u,v,w,j]=o.upperVoid;
   const on=x>a+pad&&x<b-pad&&z>=n&&z<=s;

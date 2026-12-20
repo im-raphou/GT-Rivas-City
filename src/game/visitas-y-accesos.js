@@ -45,21 +45,30 @@ function directionForJump(a, b) {
 }
 urbanJump.addEventListener('click', () => urbanVisit());
 
-function faceTour() {
-  const names = [
-    ['hall', 'Ayuntamiento'],
-    ['culture', 'Federico García Lorca'],
-    ['mall', 'Rivas Centro'],
-    ['bambu', 'Bambú · B-27'],
-    ['mcd', 'McDonald’s · Calle Industria'],
-  ];
-  facadeIndex = (facadeIndex + 1) % names.length;
-  const [id, name] = names[facadeIndex],
-    k = featured[id],
-    e = k.e,
-    u = k.u ?? e.L * 0.48,
-    [ex, ez] = localPt(e, u);
-  const ideal = id === 'hall' ? 26 : id === 'mall' ? 19 : id === 'bambu' ? 13 : id === 'mcd' ? 24 : 17;
+if(venusResidence)featured.venus3={e:venusResidence.edge,u:venusResidence.edge.L*.55};
+if(apoloResidential)featured.apolo3={e:apoloResidential.view,u:apoloResidential.view.L*.52};
+if(minervaResidence)featured.minerva1={e:minervaResidence.front,u:minervaResidence.front.L*.44};
+const facadeDestinations=[
+  ['hall','Ayuntamiento'],
+  ['culture','Federico García Lorca'],
+  ['mall','Rivas Centro'],
+  ['bambu','Bambú · B-27'],
+  ['mcd','McDonald’s · Calle Industria'],
+  ['venus3','Pablo Iglesias · Venus'],
+  ['apolo3','Pablo Iglesias · Apolo'],
+  ['minerva1','Pablo Iglesias · Minerva'],
+];
+function faceTour(){
+  facadeIndex=(facadeIndex+1)%facadeDestinations.length;
+  return visitFacade(facadeDestinations[facadeIndex][0]);
+}
+function visitFacade(id) {
+  if(!active||cameraMode||RivasInterior.active)return false;
+  const name=facadeDestinations.find(([key])=>key===id)?.[1];
+  const k=featured[id];
+  if(!k?.e||!name)return false;
+  const e=k.e,u=k.u??e.L*.48,[ex,ez]=localPt(e,u);
+  const ideal = id === 'hall' ? 26 : id === 'mall' ? 19 : id === 'bambu' ? 13 : id === 'mcd' ? 24 : /^(venus3|apolo3|minerva1)$/.test(id) ? 10 : 17;
   let best = null,
     low = Infinity;
   for (const d of [ideal, ideal - 4, ideal + 4, ideal - 8, ideal + 8])
@@ -94,6 +103,12 @@ function faceTour() {
       : id === 'culture'
         ? landing(-5.4, 3.8) || best || spawn
         : best || landing(...localPt(e, u, ideal)) || spawn;
+  if(!god){
+    setGoal(point);
+    announce(name+' · destino marcado');
+    return true;
+  }
+  clearGoal();
   setDriving(false);
   walkLayer = 'ground';
   unlock();
@@ -110,6 +125,7 @@ function faceTour() {
   pitch = id === 'culture' ? 0.115 : 0.055;
   facility = id;
   announce(name);
+  return true;
 }
 function visitPiruli() {
   setDriving(false);
@@ -419,7 +435,18 @@ $('#piruliWalk').addEventListener('click', () => {
 });
 $('#mallNorth').addEventListener('click', () => visitCivic('mallNorth'));
 $('#metro').addEventListener('click', visitMetro);
+$('#metroPueblo').addEventListener('click',()=>{
+ const q=puebloMetroSite.loc,look=puebloMetroSite.door;
+ if(!god){setGoal(q);return;}
+ unlock();keys.clear();setMap(false);setAerial(false);
+ setDriving(false);walkLayer='ground';carTrack=null;
+ cam.position.set(q[0],heightAt(...q)+1.72,q[1]);
+ yaw=Math.atan2(q[0]-look[0],q[1]-look[1]);pitch=.035;
+ facility='metroPueblo';announce('Metro Rivas Vaciamadrid · acceso Wenceslao García');
+});
+window.metroPuebloInfo=()=>puebloMetroSite.stats();
 $('#facadeTour').addEventListener('click', faceTour);
+$('#lorcaFacade').addEventListener('click', () => visitFacade('culture'));
 $('#rcParking').addEventListener('click', () => {
   if (!active || cameraMode) return;
   const q = parking.sample(0);
@@ -486,4 +513,28 @@ $('#bridgeNorth').addEventListener('click', () => {
   walkLayer = 'ground';
   facility = 'bridgeNorth';
   announce('Puente norte · accede por tu carril');
+});
+
+const grimeyApron=[391.5,734],grimeyStageBtn=$('#grimeyStage');
+$('#grimeyVisit').addEventListener('click',()=>{
+ if(!active||cameraMode||!grimeyFactory.facade)return;
+ if(!god){setGoal(grimeyApron);announce('Destino · Grimey Factory');return;}
+ const q=landing(...grimeyApron,false);
+ if(!q){announce('Visita Grimey con el punto del mapa');return;}
+ unlock();keys.clear();RivasInterior.flush();setAerial(false);setMap(false);
+ setDriving(false);footJump.reset();walkLayer='ground';facility='grimey';
+ cam.position.set(q[0],heightAt(...q)+1.72,q[1]);
+ yaw=forwardYaw(404-q[0],738-q[1]);pitch=-.045;
+ announce('Grimey Factory · Cincel 2');
+});
+function grimeyStageUI(){
+ const [x,z]=playerXZ(),near=Math.hypot(x-405,z-723)<65;
+ grimeyStageBtn.hidden=!(near&&grimeyYard?.eventAvailable&&!drivingCar&&!aerial&&!mapLarge&&!cameraMode&&!RivasInterior.active);
+}
+grimeyStageBtn.addEventListener('click',()=>{
+ if(grimeyStageBtn.hidden||!grimeyYard?.eventAvailable)return;
+ const on=grimeyYard.toggleEvent();
+ grimeyStageBtn.setAttribute('aria-pressed',String(on));grimeyStageBtn.textContent=on?'RECOGER TARIMA':'MONTAR TARIMA';
+ renderer.shadowMap.needsUpdate=true;
+ announce(on?'Tarima montada · ambiente de evento':'Patio sin tarima');
 });

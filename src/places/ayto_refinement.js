@@ -25,7 +25,7 @@ const aytoRefinement=(()=>{
  }
  function es(poly){
   const sign=Math.sign(poly.reduce((s,[x,z],i)=>{const [u,v]=poly[(i+1)%poly.length];return s+x*v-z*u;},0))||1;
-  return poly.map((p,i)=>edge(p,poly[(i+1)%poly.length],sign));
+  return poly.map((p,i)=>({...edge(p,poly[(i+1)%poly.length],sign),i}));
  }
  const xyz=(p,y)=>[p[0],y,p[1]];
  function plate(poly,y,c){
@@ -53,16 +53,38 @@ const aytoRefinement=(()=>{
   }
   edgeBox(colors.frame,e,b,(y0+y1)/2,.183,.059,y1-y0,.068);
  }
- function bands(e,a,b,y0,y1){
+ const panelColors=[0xa25039,0xa8583c,0xaf5b41,0xa5553c,0xb26246,0xab553d,0xa75138];
+ let panelTiles=0, ventSlots=0, referenceBands=0;
+ function tileBand(e,start,end,y0,y1,salt){
+  const n=Math.max(2,Math.round((y1-y0)/.226)),h=(y1-y0)/n,w=1.28;
+  for(let j=0;j<n;j++){
+   const off=(j%3)*w*.36;
+   for(let x=start-off,k=0;x<end;x+=w,k++){
+    const a=Math.max(start,x)+.008,b=Math.min(end,x+w)-.008;
+    skin(e,.142,y0+j*h+.008,y0+(j+1)*h-.008,panelColors[Math.floor(hashF(k*7.7+j*19.1+salt)*panelColors.length)],.057,a,b);
+    if(b-a>.013)panelTiles++;
+   }
+  }
+ }
+ function louvres(e,a,b,y0,y1,visibleRows){
   lightGlazing(e,a,b,y0,y1);
-  const N=Math.ceil((y1-y0)/.24);
-  for(let j=0;j<=N;j++){
-   const y=y0+(y1-y0)*j/N;
-   skin(e,.325,y,y+.082,j%3?0xa07061:0x886354,.272,a-.035,b+.025);
-   skin(e,.474,y+.068,y+.080,0xb18b78,.033,a-.02,b+.01);
+  const N=visibleRows||Math.max(3,Math.round((y1-y0)/.245));
+  for(let j=0;j<N;j++){
+   const y=y0+(y1-y0)*(j+.47)/N;
+   skin(e,.325,y,y+.068,0x964e38,.265,a-.035,b+.025);
+   skin(e,.471,y+.05,y+.067,0xb37056,.031,a-.02,b+.01);
   }
   for(let u=a+.39;u<b;u+=2.76)
-   edgeBox(0x687775,e,u,(y0+y1)/2,.241,.043,y1-y0,.067);
+   edgeBox(0x596668,e,u,(y0+y1)/2,.239,.038,y1-y0,.066);
+  if(visibleRows)referenceBands++;
+ }
+ function ventStrip(e,a,b,y){
+  const w=.074;
+  skin(e,.173,y-.037,y+.211,0x99533a,.022,a,b);
+  for(let u=a+.031;u<b-.04;u+=w){
+   skin(e,.197,y,y+.172,0x603329,.017,u,u+.026);
+   ventSlots++;
+  }
  }
  function ornament(e,u,y,n,w,h,format){
   const c=document.createElement('canvas');c.width=1024;c.height=340;
@@ -99,14 +121,18 @@ const aytoRefinement=(()=>{
    // Rear walk crosses beneath the overhang, no fake wall at its endpoint.
   }
   for(const [a,b] of [[1.50,2.52],[4.12,5.61],[7.34,H-.055]])skin(e,.033,a,b,n%4?colors.terra:colors.terraB,.19);
-  for(const [a,b] of [[1.63,2.41],[4.27,5.44],[7.52,8.52]])for(let y=a;y<b;y+=.103)
-   skin(e,.141,y,y+.011,(Math.round(y*100)%3)?0xa96a55:0xb5735e,.023,.04,e.L-.041);
+  for(const [a,b] of [[1.57,2.44],[4.19,5.53],[7.41,H-.10]])
+   tileBand(e,.038,e.L-.039,a,b,n*7.1+a);
+  if([1,2,8,9,10,11,12].includes(n)&&e.L>7){
+   ventStrip(e,e.L*.15,e.L*.59,4.35);
+   if(n===11||n===1)ventStrip(e,e.L*.67,e.L*.90,4.35);
+  }
   for(const [a,b] of panelYs){
    if(e.L>10){
     const cuts=n===1?[[.12,e.L*.89],[e.L*.92,e.L-.09]]:
      n===8||n===9?[[.10,e.L*.62],[e.L*.665,e.L-.10]]:[[.12,e.L-.12]];
-    for(const [l,h] of cuts)bands(e,l,h,a,b);
-   }else if(e.L>2.2&&[0,2,3,5,7,8,10,11,12].includes(n))bands(e,.16,e.L-.16,a,b);
+    for(const [l,h] of cuts)louvres(e,l,h,a,b,n===11||n===12?6:0);
+   }else if(e.L>2.2&&[0,2,3,5,7,8,10,11,12].includes(n))louvres(e,.16,e.L-.16,a,b);
    else skin(e,.054,a,b,colors.terra,.13);
   }
   skin(e,.068,H-.10,H+.13,colors.terracap,.28);
@@ -158,7 +184,18 @@ const aytoRefinement=(()=>{
   skin(e,.086,lowY-.089,lowY+.035,0xb6b8ad,.18);
  }
  const nameFace=low.filter(e=>e.L>6&&e.nz>.36).sort((a,b)=>a.L*.18+localPt(a,a.L/2)[1]-(b.L*.18+localPt(b,b.L/2)[1])).at(-1)||low[4];
- ornament(nameFace,nameFace.L*.33,lowY-.62,.194,Math.min(nameFace.L*.80,8.15),1.48,'stone');
+ // Courses on the masonry carrying the municipal wordmark, set back from the text.
+ const stoneColors=[0xa2ada9,0xadb8b1,0x9ca9a8,0xaab5b1,0xa5afa9,0xb2b9b1];
+ let stoneTiles=0;
+ for(let j=0;j<4;j++){
+  const y=lowY-2.37+j*.575,offset=(j%2)*.49;
+  for(let u=-offset,k=0;u<nameFace.L;u+=1.02,k++){
+   const a=Math.max(.07,u)+.011,b=Math.min(nameFace.L-.07,u+1.02)-.011;
+   skin(nameFace,.179,y+.008,y+.567,stoneColors[Math.floor(hashF(k*3.23+j*7.9)*stoneColors.length)],.046,a,b);
+   if(b-a>.013)stoneTiles++;
+  }
+ }
+ ornament(nameFace,nameFace.L*.33,lowY-.72,.225,Math.min(nameFace.L*.80,8.15),1.48,'stone');
  // Low wing to the right of the south entry, whose mural is a six-colour geometric design.
  const muralE=edge([-42.34,61.78],[-21.45,70.15],-1),mY=.23,mW=muralE.L;
  skin(muralE,-.20,-2.62,mY,0x668285,.31);
@@ -180,9 +217,20 @@ const aytoRefinement=(()=>{
  // Narrow visual trench beside the low west wing: geometry traces the real path,
  // preserving the existing hallSouth gameplay deck. A low stone cap keeps it legible.
  const trench=edge([-84.55,63.72],[-70.75,31.12]), trenchN=trench.L;
+ const trenchSurface=[],count=Math.ceil(trenchN/.38);
+ function trenchVertex(u,v){
+  const q=localPt(trench,u,v);return xyz(q,heightAt(...q)+.037);
+ }
+ for(let i=0;i<count;i++)for(let j=0;j<6;j++){
+  const a=trenchN*i/count,b=trenchN*(i+1)/count,v=(j/6-.5)*2.32,w=((j+1)/6-.5)*2.32;
+  const A=trenchVertex(a,v),B=trenchVertex(a,w),C=trenchVertex(b,w),D=trenchVertex(b,v);
+  // terrain-conforming finish; no new collider, no change to walking level.
+  trenchSurface.push(...A,...C,...B,...A,...D,...C);
+ }
+ const trenchFinish=customGeometry(trenchSurface,new T.MeshStandardMaterial({color:0x758482,roughness:.95,side:T.DoubleSide}));
+ trenchFinish.castShadow=false;trenchFinish.name='Pavimento de la rampa de Servicios';
  for(let i=0;i<19;i++){
-  const u=(i+.5)*trenchN/19,w=trenchN/19+.026,x=localPt(trench,u),y=heightAt(...x);
-  edgeBox(0x758482,trench,u,y-.045,0,w,.105,2.32);
+  const u=(i+.5)*trenchN/19,w=trenchN/19+.026;
   for(const s of [-1,1]){
    const h=heightAt(...localPt(trench,u,s*1.38));
    edgeBox(0xc0c0b4,trench,u,h+.135,s*1.29,w,.33,.23);
@@ -230,5 +278,5 @@ const aytoRefinement=(()=>{
   for(const k of [-.21,.21])edgeBox(0x939c98,bike,u+k,y+.27,.22,.045,.58,.051);
   edgeBox(0xa6aeaa,bike,u,y+.56,.22,.45,.045,.056);
  }
- return {annex:'266311885',clockBuilding:'658268332',mainWall:true,lowSiac:true,frontDeck:frontDeck.width,westSlit:trenchN};
+ return {annex:'266311885',clockBuilding:'658268332',mainWall:true,lowSiac:true,frontDeck:frontDeck.width,westSlit:trenchN,trenchTriangles:trenchSurface.length/9,facadeArt:{panelTiles,ventSlots,referenceBands,stoneTiles}};
 })();

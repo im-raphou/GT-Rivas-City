@@ -1,0 +1,7 @@
+# Salto de coche jugable · 0.64
+
+La 0.59 probó un salto en una rampa inyectada exclusivamente en QA. El mapa no traía esa rampa, y el detector anterior dependía mucho de encontrar una transición de pendiente fuerte en una ventana muy corta. La 0.64 lee la pendiente durante más recorrido y comprueba cuánto se separa el firme por delante; esto permite detectar coronas menos abruptas sin convertir las calles planas, acudir al freno de mano o rozar bordillos en un salto. Mantiene gravedad, velocidad horizontal, comprobación de colisiones del mapa y aterrizaje. No cambia el salto del personaje.
+
+**Jugable:** en Opciones → Pista de saltos (en móvil, Menú → Explorar), con Godmode activo el botón coloca el coche elegido al principio del nuevo circuito ficticio; si está apagado marca el destino. Acelerar recto con W, flecha arriba o GAS. No pulsar Espacio para saltar con un coche: es el freno de mano. Las ruedas acompañan la inclinación de la carrocería en el aire. No se ha modificado ninguna carretera de Rivas para añadir un salto. La pista es un elemento de juego al margen de las vías y su rampa de 35° existe en ambas compilaciones.
+
+Prueba: `pruebas/salto-pista-v064.cjs` acciona el botón real y acelera desde parado; además inyecta una velocidad inicial controlada para la pasada rápida, sin simular que esa velocidad se obtuvo pulsando GAS. El test complementario antiguo mide no despegue en la pendiente suave y a baja velocidad, y salto a pie sin repetición por mantener la tecla.

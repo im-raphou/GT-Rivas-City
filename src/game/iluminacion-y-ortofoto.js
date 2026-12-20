@@ -40,9 +40,20 @@ const lightModes = [
     fog: 0x202c44,
     ex: 1.12,
   },
+  {
+    label: 'LUZ DORADA',
+    pos: [-355, 117, 246],
+    c: 0xffc586,
+    i: 3.20,
+    a: 1.36,
+    sky: 0xccdcff,
+    ground: 0xa08c75,
+    fog: 0xd8ae88,
+    ex: 1.02,
+  },
 ];
 function lighting(next) {
-  mode = ((next % 3) + 3) % 3;
+  mode = ((next % lightModes.length) + lightModes.length) % lightModes.length;
   const v = lightModes[mode];
   night = mode === 2;
   controls.night.value = Number(night);
@@ -50,6 +61,7 @@ function lighting(next) {
   sky.material.uniforms.lightDir.value.set(...v.pos).normalize();
   sky.material.uniforms.nightSky.value = Number(night);
   sky.material.uniforms.daySky.value = Number(mode === 1);
+  sky.material.uniforms.amberSky.value = Number(mode === 3);
   sun.position.set(
     v.pos[0] + sun.target.position.x,
     v.pos[1] + sun.target.position.y,
@@ -74,6 +86,7 @@ function toggleOrtho() {
   showOrtho = !showOrtho;
   $('#ortho').setAttribute('aria-pressed', String(showOrtho));
   if (showOrtho && !mapLarge) setMap(true);
+  else minimap();
 }
 function orthoPaint(g) {
   const [e0, n0, ex, nx, ez, nz] = H.georef,

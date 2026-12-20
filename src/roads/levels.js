@@ -202,7 +202,11 @@ function navigation(x,z,layer,currentY,radius=.0,from=null){
  if(pk)return pk;
  if(layer==='parking')return null;
  if(layer==='ground'&&from&&parking.blockedWrong(x,z,x-from[0],z-from[1],radius))return null;
+ const mp=puebloMetroSite.nav(x,z,layer,currentY,radius,from);if(mp)return mp;
+ if(layer.startsWith(puebloMetroSite.id)||puebloMetroSite.blocked(x,z,radius))return null;
  if(radius<.55){
+  const step=clarinSteps.at(x,z);
+  if(step!==null&&layer==='ground')return Math.abs(step-currentY)<.42?{layer:'ground',y:step,hit:null}:null;
   const level=bellaBridge?.navigation(x,z,layer,currentY,radius)||coreFootLevel(x,z,layer,currentY,radius);if(level)return level;
   if(layer.startsWith('hall')||layer==='piruliWalk'||layer==='bellaWalk')return null;
  }

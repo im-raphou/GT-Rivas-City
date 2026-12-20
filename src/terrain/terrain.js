@@ -13,6 +13,7 @@ const baseHeight=expHeight.get;
 /*ZIGURAT_SCALE*/
 const heightAt=(x,z)=>zigurat.height(x,z,cristoRelief.get(x,z,baseHeight(x,z))+terrainBreak(x,z)+sportGrade(x,z));
 /*CURB_PROFILE*/
+/*CLARIN_STEPS*/
 /*CORE_TERRAIN*/
 /*PARKING_PROFILE*/
 /*MALL_COURTYARD*/
@@ -190,6 +191,16 @@ function clipTunnelMaterial(material){
  };
  material.customProgramCacheKey=()=> 'rivas-tunnel-clip:'+old.toString();
 }
+const clarinCutBox=new T.Vector4(-471,-691,21,25);
+const clarinMaskCanvas=document.createElement('canvas');clarinMaskCanvas.width=clarinMaskCanvas.height=512;
+const clarinCtx=clarinMaskCanvas.getContext('2d');clarinCtx.fillStyle='#000';clarinCtx.fillRect(0,0,512,512);clarinCtx.fillStyle='#fff';
+for(const q of clarinSteps.polys){
+ clarinCtx.beginPath();q.forEach(([x,z],i)=>{
+  const a=(x-clarinCutBox.x)*512/clarinCutBox.z,b=(z-clarinCutBox.y)*512/clarinCutBox.w;
+  if(i)clarinCtx.lineTo(a,b);else clarinCtx.moveTo(a,b);
+ });clarinCtx.closePath();clarinCtx.fill();
+}
+const clarinMask=new T.CanvasTexture(clarinMaskCanvas);clarinMask.generateMipmaps=false;clarinMask.minFilter=T.LinearFilter;
 const parkingCutBox=new T.Vector4(-60,-93,215,141);
 const parkingCutDoc=document.createElement('canvas');parkingCutDoc.width=1536;parkingCutDoc.height=640;
 const kg=parkingCutDoc.getContext('2d');kg.fillStyle='#000';kg.fillRect(0,0,parkingCutDoc.width,parkingCutDoc.height);kg.fillStyle='#fff';
@@ -207,12 +218,15 @@ lg.fillStyle='#fff';lg.beginPath();lakeOutline.forEach(([x,z],i)=>{
 });lg.closePath();lg.fill();
 const lakeMask=new T.CanvasTexture(lakeClip);lakeMask.generateMipmaps=false;lakeMask.minFilter=T.LinearFilter;
 groundMaterial.onBeforeCompile=shader=>{
+ shader.uniforms.clarinMask={value:clarinMask};shader.uniforms.clarinCutBox={value:clarinCutBox};
  shader.uniforms.parkingMask={value:parkingMask};shader.uniforms.parkingBox={value:parkingCutBox};
  shader.uniforms.uNight=controls.night;shader.uniforms.lakeMask={value:lakeMask};shader.uniforms.lakeBox={value:lakeExtent};shader.uniforms.roadDetail={value:roadDetail};shader.uniforms.roadBox={value:roadRect};
  shader.vertexShader='varying vec3 wP;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nwP=position;');
- shader.fragmentShader='varying vec3 wP; uniform float uNight; uniform sampler2D lakeMask; uniform vec4 lakeBox; uniform sampler2D roadDetail; uniform vec4 roadBox; uniform vec4 parkingBox; uniform sampler2D parkingMask;\nfloat cutR(vec2 p,vec2 a,vec2 b){vec2 d=b-a;float k=dot(p-a,d)/dot(d,d);return length(p-a-clamp(k,0.,1.)*d);}\nfloat gHash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n'+shader.fragmentShader
+ shader.fragmentShader='varying vec3 wP; uniform float uNight; uniform sampler2D lakeMask; uniform vec4 lakeBox; uniform sampler2D roadDetail; uniform vec4 roadBox; uniform vec4 parkingBox; uniform sampler2D parkingMask; uniform sampler2D clarinMask; uniform vec4 clarinCutBox;\nfloat cutR(vec2 p,vec2 a,vec2 b){vec2 d=b-a;float k=dot(p-a,d)/dot(d,d);return length(p-a-clamp(k,0.,1.)*d);}\nfloat gHash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n'+shader.fragmentShader
  .replace('#include <map_fragment>',`#include <map_fragment>
  vec2 pos=wP.xz;
+ vec2 stairUv=(pos-clarinCutBox.xy)/clarinCutBox.zw;
+ if(all(greaterThanEqual(stairUv,vec2(0.)))&&all(lessThanEqual(stairUv,vec2(1.)))&&texture2D(clarinMask,vec2(stairUv.x,1.-stairUv.y)).r>.5)discard;
  vec2 patio=pos-vec2(${mallCourtyard.o[0]},${mallCourtyard.o[1]});
  vec2 pH=vec2(dot(patio,vec2(${mallCourtyard.ux.toFixed(7)},${mallCourtyard.uz.toFixed(7)})),dot(patio,vec2(${mallCourtyard.vx.toFixed(7)},${mallCourtyard.vz.toFixed(7)})));
  if(pH.x>${mallCourtyard.U0.toFixed(3)}&&pH.x<${mallCourtyard.U1.toFixed(3)}&&pH.y>${mallCourtyard.V0.toFixed(3)}&&pH.y<${mallCourtyard.V1.toFixed(3)})discard;
@@ -262,7 +276,7 @@ for(let row=0;row<H.rows-1;row+=48)for(let col=0;col<H.cols-1;col+=48){
   const a=heightAt(x+dx,z)-heightAt(x-dx,z),b=heightAt(x,z+dx)-heightAt(x,z-dx),m=Math.hypot(a,2*dx,b);
   normals.setXYZ(k,-a/m,2*dx/m,-b/m);
  }
- g.computeBoundingSphere();const mesh=new T.Mesh(g,groundMaterial);mesh.receiveShadow=true;scene.add(mesh);terrainTiles++;
+ g.computeBoundingSphere();const mesh=new T.Mesh(g,groundMaterial);mesh.name="CORE TERRAIN";mesh.receiveShadow=true;scene.add(mesh);terrainTiles++;
 }
 // Match highway verge and road surfaces to the orthographic centerlines, even under the A-3 flyover.
 const mwayA=[],mwayB=[],mwayM=[],highwayPaint={hiddenMerge:0,tested:0,depth:0};

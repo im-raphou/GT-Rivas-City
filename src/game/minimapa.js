@@ -1,3 +1,39 @@
+/* Sólo tramos con firme verificado en el juego, no rutas propuestas. */
+const cycleTraces = [covibarCycleway.samples, almendrosCycleway.samples, junkalCycleway.samples, ...levanteCycleway.runs.map(r=>r.samples)];
+function cycleMapLabelClearance() {
+  return cycleTraces.filter(p=>p.length>1).map(p=>{
+    const xx=p.map(([x])=>X(x)), zz=p.map(([,z])=>Z(z));
+    return [Math.min(...xx)-4,Math.min(...zz)-4,Math.max(...xx)-Math.min(...xx)+8,Math.max(...zz)-Math.min(...zz)+8];
+  });
+}
+function paintCycleMap(g) {
+  g.save();
+  g.lineCap = 'round';
+  g.lineJoin = 'round';
+  for (const [wide, color] of [[5,'#183c3d'],[2.2,'#83ecdf']]) {
+    g.strokeStyle = color;
+    g.lineWidth = wide;
+    for (const points of cycleTraces) {
+      let prev = null;
+      g.beginPath();
+      for (const p of points) {
+        const [x,z] = p;
+        if (!prev || Math.hypot(x-prev[0],z-prev[1])>2) g.moveTo(X(x),Z(z));
+        else g.lineTo(X(x),Z(z));
+        prev=p;
+      }
+      g.stroke();
+    }
+  }
+  if (mapLarge) {
+    g.font='800 14px system-ui';
+    const label='Tramos bici modelados', width=g.measureText(label).width+29;
+    const x=size-width-10;
+    g.fillStyle='#19231ef0'; g.fillRect(x,10,width,25);
+    g.fillStyle='#83ecdf'; g.fillRect(x+6,21,10,3); g.fillText(label,x+22,27);
+  }
+  g.restore();
+}
 function minimap() {
   const g = ctxMap;
   if (cityMap.active) {
@@ -25,12 +61,13 @@ function minimap() {
   g.fillStyle = '#f8efd9';
   g.font = '800 22px system-ui';
   g.fillText('N ↑', 14, 30);
+  paintCycleMap(g);
   commerce.paint(g, X, Z, size);
   garage.marker(g, X, Z);
   drawRoute(g);
   if (mapLarge) {
-    const loc = [['Plaza de la Constitución', spawn], ...D.poi],
-      boxes = [];
+    const loc = [['Plaza de la Constitución', spawn], ...D.poi, ...(clarinSteps.axis.length ? [['Escalinata de Clarín', clarinSteps.axis[0]]] : [])],
+      boxes = cycleMapLabelClearance();
     g.font = '800 14px system-ui';
     for (const [label, [px, pz]] of loc) {
       const x = X(px),
@@ -50,7 +87,7 @@ function minimap() {
       ]) {
         const l = Math.max(3, Math.min(size - w - 3, x + dx)),
           t = Math.max(3, Math.min(size - 24, z + dy));
-        if (!boxes.some((b) => l < b[0] + b[2] + 3 && b[0] < l + w + 3 && t < b[1] + 24 && b[1] < t + 24)) {
+        if (!boxes.some((b) => l < b[0] + b[2] + 3 && b[0] < l + w + 3 && t < b[1] + (b[3] ?? 24) && b[1] < t + 24)) {
           tx = l;
           ty = t;
           break;

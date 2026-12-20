@@ -118,7 +118,7 @@ function addExpandedTerrain(THREE,scene,heightAt,core,extent){
  material.customProgramCacheKey=()=> 'rivas-outside-paving-v31';
  for(const out of mats.values()){
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(out.pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(out.norm,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(out.uv,2));g.computeBoundingSphere();
-  const mesh=new THREE.Mesh(g,material);mesh.receiveShadow=true;scene.add(mesh);count++;
+  const mesh=new THREE.Mesh(g,material);mesh.name="EXPANDED TERRAIN";mesh.receiveShadow=true;scene.add(mesh);count++;
  }
  return count;
 }

@@ -75,6 +75,30 @@ let navMode = false,
   destination = null,
   lastNav = null,
   solution = null;
+const routeHud=$('#routeHud'),routeArrow=$('#routeArrow'),routeText=$('#routeText');
+function clearRouteHud(){routeHud.hidden=true;}
+function updateRouteHud(){
+  if(!active||!destination||!solution||cityMap.active||commerce.isOpen||cameraMode||garage.on||
+     aerial||mapLarge||RivasInterior.active||document.body.classList.contains('metro-riding')){
+    clearRouteHud();return;
+  }
+  const pos=playerXZ(),points=solution.followRoad||solution.points;
+  let next=destination;
+  // Skip nearby points, but never aim far past an intersection.
+  const gap=drivingCar?18:7;
+  for(const p of points){
+    if(Math.hypot(p[0]-pos[0],p[1]-pos[1])>=gap){next=p;break;}
+  }
+  const course=Math.atan2(next[0]-pos[0],pos[1]-next[1]);
+  const relative=course+(drivingCar?carYaw:yaw);
+  routeArrow.style.transform='rotate('+relative+'rad)';
+  const km=solution.distance/1000;
+  const length=km>=1?km.toFixed(1).replace('.',',')+' km':Math.round(solution.distance/5)*5+' m';
+  const prefix=solution.hudLabel||(solution.kind==='road'?'Ruta aprox.':'En línea recta');
+  const label=prefix+' · '+length;
+  if(routeText.textContent!==label)routeText.textContent=label;
+  routeHud.hidden=false;
+}
 function refreshMapNote() {
   if (navMode) {
     note.textContent = 'Pulsa el mapa para marcar una ruta';
@@ -97,6 +121,7 @@ function setNav(flag) {
   if (flag && !mapLarge) setMap(true);
 }
 function setGoal(p) {
+  guidedBambu.reset();
   destination = p;
   solution = null;
   lastNav = null;
@@ -105,13 +130,16 @@ function setGoal(p) {
   announce('Destino marcado');
 }
 function clearGoal() {
+  guidedBambu.reset();
   destination = null;
   solution = null;
+  clearRouteHud();
   lastNav = null;
   setNav(false);
   refreshMapNote();
 }
 function updateNavigation() {
+  if (guidedBambu.update()) return;
   if (!destination) return;
   const [x, z] = playerXZ(),
     mode = drivingCar ? 'drive' : 'walk';

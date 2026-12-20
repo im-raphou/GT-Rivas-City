@@ -102,6 +102,70 @@ const pilarBardem=(()=>{
   ctx.beginPath();poly.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();ctx.stroke();
  }
  mural(c,north,10.96,Y+15.35,.04,11.94,3.17);
+ // The public ticket-office frontage is on the other side of the block from
+ // the fly-tower lettering. The April municipal photo shows one serving
+ // window (two intercom apertures), two glazed bays and three visible
+ // cylindrical columns; exact width/height is not implied by the photograph.
+ const arc=[...q.slice(2,6),q[7],q[8]];
+ const radiusOut=.79;
+ const curved=arc.slice(1).map((b,i)=>edge(arc[i],b));
+ const arcOuter=arc.map((p,i)=>{
+  const a=curved[Math.max(0,i-1)],b=curved[Math.min(curved.length-1,i)],d=Math.max(.6,1+a.nx*b.nx+a.nz*b.nz);
+  return [p[0]+radiusOut*(a.nx+b.nx)/d,p[1]+radiusOut*(a.nz+b.nz)/d];
+ });
+ const arcBack=arc.map((p,i)=>{const a=curved[Math.min(curved.length-1,i)];return [p[0]-a.nx*2.35,p[1]-a.nz*2.35];});
+ const brickBand=[...arcOuter,...arcBack.slice().reverse()];
+ const brickFin=4.78,brickTop=10.54;
+ shell(brickBand,brickFin,brickTop,0xae735b,0x94877c);
+ slab(brickBand,brickFin,0xd3c9b8);
+ for(let i=0;i<arcOuter.length-1;i++){
+  const k=edge(arcOuter[i],arcOuter[i+1]);
+  edgeBox(0x5b483c,k,k.L/2,Y+brickFin+.026,.016,k.L+.013,.062,.086);
+  for(let n=0,y=brickFin+.088;y<brickTop-.050;y+=.184,n++){
+   edgeBox(n%5===0?0xa16853:0xa96e57,k,k.L/2,Y+y,.018,k.L,.009,.014);
+  }
+ }
+ const posts=[localPt(curved[0],.28,.66),localPt(curved[2],curved[2].L-.33,.66),localPt(curved[4],curved[4].L-.32,.66)];
+ for(const [x,z] of posts){
+  const down=heightAt(x,z)+.013,up=Y+brickFin+.015;
+  if(up-down<.6)continue;
+  const col=new T.Mesh(new T.CylinderGeometry(.206,.220,up-down,16),mat(0xb9b5aa));
+  col.name='Pilar Bardem · pilar de acceso';col.position.set(x,(down+up)*.5,z);col.receiveShadow=true;col.castShadow=true;scene.add(col);
+  const base=new T.Mesh(new T.CylinderGeometry(.244,.246,.105,16),mat(0x9d9586));
+  base.position.set(x,down+.036,z);base.receiveShadow=true;scene.add(base);
+ }
+ const glass=0x465b63,frame=0x555e61,shine=0xa7bab8;
+ function entrance(k,u,w){
+  const [x,z]=localPt(k,u,.18),y=heightAt(x,z)+.045;
+  edgeBox(frame,k,u,y+1.56,.100,w,3.10,.18);
+  edgeBox(glass,k,u,y+1.16,.201,w-.14,2.19,.051);
+  edgeBox(0x58717d,k,u,y+2.67,.202,w-.14,.78,.052);
+  for(const a of [-1,0,1])edgeBox(shine,k,u+a*(w*.5-.045),y+1.54,.235,.047,3.01,.060);
+  edgeBox(0x9ca6a2,k,u,y+2.28,.238,w-.035,.055,.059);
+  edgeBox(0x84958f,k,u,y+.086,.239,w-.035,.065,.059);
+  for(const a of [-1,1])edgeBox(0xc0c0af,k,u+a*.10,y+1.03,.257,.038,.31,.043);
+  edgeBox(0x464a45,k,u,y+3.51,.19,.19,.15,.25);
+  return [x,z];
+ }
+ const glazedBays=[entrance(curved[3],curved[3].L*.61,2.08),entrance(curved[1],curved[1].L*.60,1.56)];
+ const ticket=edge(q[8],q[9]),u=ticket.L*.26,[tx,tz]=localPt(ticket,u,.11),g=heightAt(tx,tz);
+ edgeBox(0xb9b7ac,ticket,u,g+1.23,.098,2.08,1.07,.19);
+ edgeBox(0x4c6069,ticket,u,g+1.24,.210,1.97,.94,.055);
+ edgeBox(0xb1b5b0,ticket,u,g+.745,.221,2.03,.060,.094);
+ for(const a of [-1,1]){
+  const o=u+a*.43,[x,z]=localPt(ticket,o,.250);
+  const m=new T.Mesh(new T.TorusGeometry(.081,.022,10,20),mat(0x303c40));
+  m.name='Pilar Bardem · intercomunicador';m.position.set(x,g+1.23,z);m.rotation.y=Math.atan2(ticket.nx,ticket.nz);scene.add(m);
+  edgeBox(0x777e78,ticket,o,g+.742,.270,.35,.038,.20);
+ }
+ edgeBox(0xa34f24,ticket,u,g+1.99,.209,1.36,.45,.048);
+ sign('TAQUILLAS',ticket,u,g+1.99,.244,1.19,.36,'#fff6df');
+ const canopyMat=new T.MeshStandardMaterial({color:0xb8c3b4,opacity:.66,transparent:true,side:T.DoubleSide,roughness:.43,depthWrite:false});
+ const glassRoof=new T.Mesh(new T.BoxGeometry(2.42,.041,1.03),canopyMat),cover=localPt(ticket,u,.61);
+ glassRoof.name='Pilar Bardem · marquesina de taquilla';glassRoof.position.set(cover[0],g+2.27,cover[1]);
+ glassRoof.rotation.y=-Math.atan2(ticket.dz,ticket.dx);scene.add(glassRoof);
+ edgeBox(0x73766d,ticket,u,g+2.258,1.128,2.43,.035,.038);
+ for(const v of [-1,1])edgeBox(0x73766d,ticket,u+v*1.193,g+2.255,.61,.039,.037,1.03);
  blocks.push({q,l:datum.l,r:datum.r,t:datum.t,b:datum.b,kind:'pilarBardem'});
- return {id:'266311886', view:[133,-51], focus:[151,-28], tower:20.45,ledges:3};
+ return {id:'266311886', view:[133,-51], focus:[151,-28], tower:20.45,ledges:3,taquilla:{position:[tx,tz],intercoms:2,columns:posts.length,glazedBays,measured:false}};
 })();

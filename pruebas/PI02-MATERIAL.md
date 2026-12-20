@@ -1,0 +1,7 @@
+# PI-02 · transición de pavimentos en Zeus
+
+El módulo `src/places/pi02_passage_material.js` se carga después de `core_street.js` en la lista `CORE_STREET` de `src/componentes.json`. Usa Calle de Zeus, [OSM w90056317](https://www.openstreetmap.org/way/90056317), con el eje y el ancho interpretado de 4,5 m de `coreRoadSurvey`. La vía es de convivencia; OSM no le asigna material. Las bandas de losas y su remate poco saliente son un acabado interpretado, no inventario de aceras ni medición sobre el terreno.
+
+La calzada, el MDT, los perfiles de aceras, la red de navegación y las colisiones no se modifican. Se comprueban los extremos y centro de las celdas frente a calzada, aceras previamente elevadas, huellas próximas, verdes cartografiados y recortes; los últimos metros adelgazan y no pisan ningún cruce. Las dos mallas reciben sombras pero no las proyectan.
+
+Prueba reproducible: compilar ambos HTML (`python build_html.py` y `python build_html.py --movil`) y lanzar `python pruebas/pi02-material.py` en la raíz con Playwright + Chromium. En escritorio se abrió el mapa por M y se hizo clic; el encuadre se comprueba tal como se solicitó y con ±1,67 m laterales. El probe recorre exclusivamente la superficie ya existente. Se midieron 104,14 m² interpretados, 1.218 centros válidos, 2.804 triángulos, 0,051 m de desnivel únicamente visual. No hay revisión in situ ni prueba en un teléfono físico.

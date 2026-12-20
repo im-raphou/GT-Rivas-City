@@ -17,8 +17,10 @@ if(touch){
  const credits=$('.credits'),position=$('#positionHud');
  mapSlot.append(mapBox);scroll.append(position,bar,mapSlot,credits);
  const sections=[
-  ['Desplazarse',['routeBambu','urbanJump','rcParking','cristoEntrance','westLoop','pk17Madrid','pk17Valencia','pk19Madrid','pk19Valencia','lower','bridge','bridgeNorth']],
-  ['Explorar',['commerce','facadeTour','portals','mallNorth','mallDoor','bambuDoor','hallWalk','northStairs','bellavista','bellaBridge','piruli','piruliWalk','metro','futura','viaductFutura','futuraLift','h2o','santaMonica','school','sports','eco']],
+  ['Desplazarse',['routeBambu','urbanJump','cristoEntrance','westLoop','pk17Madrid','pk17Valencia','pk19Madrid','pk19Valencia','lower','bridge','bridgeNorth']],
+  ['Rivas Centro',['mallNorth','mallDoor','lorcaFacade','hallWalk','northStairs','bambuDoor','rcParking']],
+  ['Metro',['metro','metroPueblo','futura','viaductFutura','futuraLift']],
+  ['Explorar',['grimeyVisit','commerce','facadeTour','portals','bellavista','bellaBridge','piruli','piruliWalk','h2o','santaMonica','school','sports','eco']],
   ['Ajustes',['lighting','quality','sound','traffic','carMode','garage','photoBtn','aerial','citywide']]
  ];
  for(const [label,ids] of sections){

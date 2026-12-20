@@ -79,18 +79,35 @@ def build_offline(mobile, out):
     game = configure_hud(compile_game(), 'mobile' if mobile else 'desktop')
     css = ordered('src/styles')
     if mobile:
-        css = css + read('src/styles/movil.css') + '\n'
+        game = re.sub(r'(?m)^[ \t]+', '', game)
+        game = re.sub(r'(?m)^//[^\r\n]*(?:\r?\n|$)', '', game)
+        css = re.sub(r'(?m)^[ \t]+', '', css + read('src/styles/movil.css') + '\n')
+        css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+        css = re.sub(r'\s*([{};])\s*', r'\1', css)
     page = base_page(mobile)
     page = replace_once(page, '/*BASE_STYLES*/', css)
     bootstrap = read('src/app/carga-local.js')
     ortho = ROOT / 'assets/ortofoto' / ('pnoa-mobile.jpg' if mobile else 'pnoa.jpg')
     values = {key: b64_bytes(gzip.compress((ROOT / f'data/{name}.json').read_bytes(), compresslevel=9, mtime=0))
               for key, name in DATASETS.items()}
-    values.update(ORTHO=b64_bytes(ortho.read_bytes()), TRAFFIC_DATA=read('data/traffic.json'),
-                  COMMERCE_DATA=read('data/mapped_shops.json'), GAME=game)
+    values.update(ORTHO=b64_bytes(ortho.read_bytes()), TRAFFIC_DATA=b64_bytes(gzip.compress((ROOT / 'data/traffic.json').read_bytes(), compresslevel=9, mtime=0)),
+                  COMMERCE_DATA=b64_bytes(gzip.compress((ROOT / 'data/mapped_shops.json').read_bytes(), compresslevel=9, mtime=0)), GAME=game)
     boot = MARKER.sub(lambda m: values[m[1]].replace('</script', '<\\/script'), bootstrap)
-    page = replace_once(page, '<!--SCRIPTS-->',
-                        f'<script>{read(VENDOR)}</script><script>{boot}</script>')
+    if mobile:
+        renderer_z = b64_bytes(gzip.compress((ROOT / VENDOR).read_bytes(), compresslevel=9, mtime=0))
+        bootstrap_renderer = (
+            'async function loadMobileRenderer(){'
+            'const raw=Uint8Array.from(atob("' + renderer_z + '"),s=>s.charCodeAt(0));'
+            'const s=document.createElement("script");'
+            's.textContent=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).text();'
+            'document.head.appendChild(s); if(typeof THREE!=="object")throw new Error("No se pudo iniciar Three.js");'
+            '}'
+        )
+        boot = replace_once(boot, 'button.disabled=false;loadGame();', 'await loadMobileRenderer();button.disabled=false;loadGame();')
+        scripts = f'<script>{bootstrap_renderer}{boot}</script>'
+    else:
+        scripts = f'<script>{read(VENDOR)}</script><script>{boot}</script>'
+    page = replace_once(page, '<!--SCRIPTS-->', scripts)
     out.write_text(page, encoding='utf-8')
 
 

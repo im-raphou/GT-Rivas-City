@@ -1,0 +1,16 @@
+# Estética, huellas y primeras dos incorporaciones · 0.67
+
+En el taller del parking de Rivas Centro, la pestaña **Estética** suma faldón Sport o Circuito (con labio delantero y aletas en Circuito), ala alta o labio trasero, y neones inferiores de cuatro colores. Se pueden combinar con pintura y llantas y quedan guardados por separado para cada coche. La estética no da potencia, agarre ni carga aerodinámica adicional. El Brava cede su alerón de serie al montar otra pieza, sin desactivar las luces de freno.
+
+- **Kumo R:** coupé original inspirado en las proporciones del [Skyline R33 de la colección Nissan](https://www.nissan-global.com/EN/HERITAGE_COLLECTION/skyline_gt-r_bcnr33.html), ligeramente ensanchado, con pilotos redondos. 4,67 × 1,82 × 1,36 m, batalla 2,72 m en el juego.
+- **Regente V8:** berlina original inspirada en las dimensiones del [BMW M5 de 2021](https://www.press.bmwgroup.com/global/article/attachment/T0330569EN/479626#page=1), con frontal, zaga y materiales propios. 4,983 × 1,903 × 1,473 m, batalla 2,982 m en el juego.
+- Se ampliaron los perfiles del modelo de conducción con batalla y reparto longitudinal delantero/trasero propios para estos dos coches. Son aproximaciones de juego, no réplicas de los diferenciales de Nissan/BMW; no se retocan los otros cuatro perfiles ni la física de cambios de rasante. Se mantienen articuladas las dos puertas delanteras por modelo.
+
+Las huellas salen de las dos ruedas traseras al derrapar en firme, tienen anchura en función del neumático y del deslizamiento, borde suave y desvanecimiento. Se interrumpen en aire, tierra, parking y teletransporte. El búfer acotado conserva hasta 640 bandas de tramo sin aumentar indefinidamente la memoria. Un frenado en recta sin deslizamiento no pinta marcas.
+
+## Referencias y compatibilidad
+[ArcadeCarPhysics](https://github.com/SergeyMakeev/ArcadeCarPhysics) es de Unity (MIT para su código; lista activos por separado), [Game Mechanic Vehicles](https://github.com/Mahdi94x/Game_Mechanic_Vehicles) es una demostración de Chaos de Unreal, y [Vehicle Framework](https://github.com/SmashPhil/Vehicle-Framework) y [su fork](https://github.com/Bqr1s/Vehicle-Framework) se dirigen a RimWorld. No son módulos que se ejecuten en el juego web. Se usaron como referencias, sin incorporar código o binarios suyos. Las fichas de mods de GTA/FiveM son referencias visuales y de funciones, no proveedores de modelos en esta entrega; en particular, el [mod del R33](https://www.gta5-mods.com/vehicles/nissan-skyline-gt-r-r33-pandem-add-on-fivem-extras-rhd) acredita un modelo de otro juego. No se descargan ni redistribuyen mallas, logos, texturas o sonidos de esos mods.
+
+Compilación móvil: se comprime el renderizador local con gzip para dejar margen sin reducir la resolución de la ortofoto, sustituir el motor ni requerir internet. El ZIP conserva código y licencia de Three.js.
+
+Pruebas: `taller-flota-v067.cjs` selecciona los seis coches, monta las tres piezas en el Kumo, revisa que el Regente siga de serie, recarga para confirmar persistencia y restablece los valores. `huellas-jugables-v067.cjs` ejecuta la conducción real en el mapa, verifica anchura y freno recto, y fuerza el renderizado de la malla en Chromium. No equivale a validar todos los coches de los enlaces ni todos los dispositivos.

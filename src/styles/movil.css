@@ -289,3 +289,7 @@
     height: 59px;
   }
 }
+
+.mobile-edition #routeHud{top:calc(var(--mt) + 52px)}
+
+#footHop{display:none}.mobile-edition:not(.driving) .pad #footHop{display:block;position:fixed;right:4.8vw;bottom:15vh;font-size:10px;font-weight:900;min-width:55px}

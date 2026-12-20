@@ -1,0 +1,7 @@
+# Grimey Factory: cierre, grafiti y canasta
+
+La captura marcada del prototipo y la vista oblicua marcada de Google Earth aportadas por Raphou corrigen el patio de la 0.61: el grafiti va **sobre el muro lateral largo**, no en un expositor aislado; delante de ese muro y cerca del retorno va **la canasta**. El cierre continúa hacia la calle y termina junto al hueco de acceso. La ortofoto [PNOA Máxima Actualidad](https://pnoa.ign.es/pnoa-imagen/ortofotos-pnoa-maxima-actualidad), consultada en EPSG:25830 BBOX 453835,4466490,453985,4466690, confirma la planta de ese límite y la relación con nave, calle y estacionamiento. No se incluyen las imágenes, mallas ni texturas de Google Earth ni las anotaciones. Los dibujos murales son originales.
+
+El cierre tiene murete bajo, postes y malla; se eleva en el lado grafiteado. El tramo paralelo a la calzada se ha ajustado levemente hacia dentro para respetar el ancho de carretera del prototipo. No se añade colisión sobre la vía pública; el primer acceso de visita se conserva por el hueco, con nueva posición segura a pie. La tarima sigue siendo temporal y se separa de la canasta. El acabado, alturas, tamaño del grafiti y posición del poste son aproximaciones; la prueba no verifica partes ocultas ni dimensiones de obra.
+
+`grimey-patio-v062.cjs` prueba la visita, los puntos de colisión del cierre y su exclusión de la calzada, además de montar y desmontar la tarima y encender/apagar los focos.

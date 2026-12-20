@@ -27,13 +27,28 @@ const parkingBase=(()=>{
  }
  const west=near(...q[4]).s,east=near(...q[15]).s;
  const p0=heightAt(...q[0])+.04,p1=heightAt(...q.at(-1))+.045;
+ // The last metres share the existing traffic ring: they are not a trench.
+ // Depression begins beyond the outer edge, on the mall side only.
+ const throat=6.9,westApron=8.1;
  function floor(s){
   const u=Math.min(1,Math.max(0,s/(west+10))),v=Math.min(1,Math.max(0,(total-s)/(total-east+11)));
   const smooth=t=>t*t*(3-2*t);
-  return s<west+10?p0+(low-p0)*smooth(u):s>east-11?p1+(low-p1)*smooth(v):low;
+  const old=s<west+10?p0+(low-p0)*smooth(u):s>east-11?p1+(low-p1)*smooth(v):low;
+  if(s<westApron+8.8){
+   const p=sample(s),g=heightAt(p.x,p.z)+.037;
+   return g+(old-g)*smooth(Math.max(0,Math.min(1,(s-westApron)/8.8)));
+  }
+  if(s<total-throat-7)return old;
+  const p=sample(s),g=heightAt(p.x,p.z)+.037;
+  return g+(old-g)*smooth(Math.max(0,Math.min(1,(total-throat-s)/7)));
  }
  function width(s){
-  if(s<west+12||s>east-12)return s>east-12?6.2:5.25;
+  if(s>east-12){
+   // Use almost the interior width at the mouth, without expanding onto the ring.
+   const t=Math.max(0,Math.min(1,(s-total+6)/6));
+   return 6.2+.22*t*t*(3-2*t);
+  }
+  if(s<west+12)return 5.25;
   return 6.30+10.20*Math.max(0,Math.min(1,(s-west-13)/13,(east-13-s)/13));
  }
  const E0=sample(0),E1=sample(total);
@@ -63,7 +78,7 @@ const parkingBase=(()=>{
   }
   return null;
  }
- return {q:r,dist,total,sample,near,allowed,floor,width,west,east,transitions,cuts,under};
+ return {q:r,dist,total,sample,near,allowed,floor,width,west,east,transitions,cuts,under,throat,westApron,eastSeam:sample(total-throat)};
 })();
 /* Reference-confirmed one-way west entry and split east entrance/exit,
    plus the mapped exit-only Fundición ramp. The interior connector is fictional. */
@@ -108,7 +123,7 @@ const parking=(()=>{
   const a=branchSample(s),b=branchSample(s+1.1);
   if(heightAt(a.x,a.z)-branchFloor(s)>.06)cut.push([[a.x,a.z],[b.x,b.z],branchWidth*.5-.09]);
  }
-const stations=[...new Set([0,base.total,base.west,base.east,...Array.from({length:Math.ceil(base.total/.68)},(_,i)=>i*.68)])].sort((a,b)=>a-b);
+const stations=[...new Set([0,base.westApron,base.total,base.total-base.throat,base.west,base.east,...Array.from({length:Math.ceil(base.total/.68)},(_,i)=>i*.68)])].sort((a,b)=>a-b);
 const branchStations=[...new Set([0,branchPortal,total,...Array.from({length:Math.ceil(total/.68)},(_,i)=>i*.68)])].sort((a,b)=>a-b);
  const apertures=[];
  function deck(s,v){const q=base.sample(s);return [q.x-q.dz*v,q.z+q.dx*v];}
@@ -165,7 +180,10 @@ const branchStations=[...new Set([0,branchPortal,total,...Array.from({length:Mat
    if(veh&&((n.s<2.1&&a<-.45&&da<0)||(!n.branch&&n.s>base.total-2.1&&b>.45&&db>0&&n.side<=-.30)))return null;
    return {layer:'parking',y,hit:n};
   }
-  if(layer!=='ground'||n.d>cap||Math.abs(currentY-y)>=.80)return null;
+  // Keep the original legal lane alignment when acquiring the east ramp.
+  // The added mouth width is steering clearance, not an earlier lane handover.
+  const acquireCap=veh&&!n.branch&&n.s>base.total-5.2?Math.min(cap,3.10-radius-.05):cap;
+  if(layer!=='ground'||n.d>acquireCap||Math.abs(currentY-y)>=.80)return null;
   const enterA=n.s<5.2&&a>=-.17&&da>.0003;
   const enterB=!n.branch&&n.s>base.total-5.2&&b<=.17&&db<-.0003&&(!veh||n.side<.30);
   const enterC=!veh&&!!n.branch&&n.s-offset>total-5.2&&c<=.17&&dc<-.0003;

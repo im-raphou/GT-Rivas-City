@@ -161,15 +161,37 @@ const municipal=(()=>{
   recordBox(0x969990,x,wallT+.43,z,1.23,.86,.88,-.39);
   recordBox(0x616e70,x,wallT+.886,z,1.04,.04,.62,-.39);
  }
+ // Public front facing the square (photo reference: town hall from the west).
+ // The clerestory is a slim ribbon above a tall continuous curtain wall, not
+ // a second row of uniform floor-height windows.
+ const glazing={panels:0,clerestory:0};
  for(let j=0;j<7;j++){
   const u=(j+.44)*L/7;
-  edgeBox(colors.limestone,main,u,Y+1.31,1.36,.40,2.78,.44);
-  window(main,u,Y+4.50,.24,L/7*.73,1.40,2);
-  window(main,u,Y+6.70,.24,L/7*.69,1.10,2,0x627b7f);
+  edgeBox(colors.limestone,main,u,Y+1.24,1.37,.54,2.62,.52);
+  if(j>0)window(main,u+.78,Y+1.02,.16,.79,1.79,1,0x405257);
  }
- edgeBox(colors.limestone,main,L*.51,Y+2.92,1.10,L+.36,.43,2.75);
- rail(main,4.4,L-.54,Y+3.16,2.42);
- edgeBox(colors.terra,main,L*.51,Y+7.61,.29,L+.35,.63,.66);
+ brick(main,L*.54,Y+5.73,.18,L*.90,4.27);
+ const longStart=L*.13,longEnd=L*.974,span=longEnd-longStart;
+ edgeBox(0x5c6867,main,(longStart+longEnd)*.5,Y+4.25,.25,span,1.89,.112);
+ const widths=[1.0,1.25,1.10,.77,1.24,1.02,1.17,.82,1.02,.86,1.13,1.02],sum=widths.reduce((a,b)=>a+b,0);
+ const colorsPane=[0x577a86,0x4a6978,0x468396,0x496d75,0x578492,0x306d8a,0x527783,0x476d7e,0x58849a,0x5b8595,0x416b7a,0x507987];
+ let tab=longStart;
+ for(let j=0;j<widths.length;j++){
+  const w=span*widths[j]/sum,u=tab+w*.5;
+  edgeBox(colorsPane[j],main,u,Y+4.24,.317,w-.064,1.77,.056);
+  if(j%4!==2)edgeBox(0xa6b2ac,main,u,Y+4.09+(j%3)*.10,.355,w,.047,.061);
+  edgeBox(0xa5afa9,main,tab,Y+4.25,.36,.065,1.89,.064);
+  glazing.panels++;tab+=w;
+ }
+ for(const v of [3.30,5.19])edgeBox(colors.frame||0xa1aca7,main,(longStart+longEnd)*.5,Y+v,.359,span+.06,.078,.073);
+ for(let j=0;j<10;j++){
+  const w=L*.74/10,u=L*.20+(j+.50)*w;
+  edgeBox(j%3?0x718992:0x5a707a,main,u,Y+6.96,.29,w-.042,.31,.095);
+  edgeBox(0x7d8178,main,u-w*.5,Y+6.96,.343,.039,.34,.06);
+  glazing.clerestory++;
+ }
+ edgeBox(colors.limestone,main,L*.51,Y+2.94,1.02,L+.36,.69,2.67);
+ edgeBox(colors.terra,main,L*.51,Y+7.62,.28,L+.35,.58,.62);
  const clockAt=[32.57,19.37],clockHeight=15.4;
  const frontNormal=[-.925,-.38], along=[.38,-.925], tx=clockAt[0]+frontNormal[0]*1.98,tz=clockAt[1]+frontNormal[1]*1.98;
  const tower=E([tx-along[0]*2.29,tz-along[1]*2.29],[tx+along[0]*2.29,tz+along[1]*2.29],1);
@@ -177,8 +199,14 @@ const municipal=(()=>{
  edgeBox(colors.limestone,tower,tc,Y+clockHeight/2,-1.98,4.58,clockHeight,3.98);
  edgeBox(colors.soffit,tower,tc,Y+clockHeight+.10,-1.98,4.72,.16,4.15);
  addClock(tower,tc,Y+11.72,.10);
- for(let i=0;i<4;i++){const u=tc+(i-1.5)*.51;edgeBox(0x8e928a,tower,u,Y+5,.28,.029,1.79,.036);edgeBox(i%2?0xa4322d:0xcdb747,tower,u+.14,Y+5.25,.29,.29,.45,.042);}
- label('AYUNTAMIENTO DE RIVAS',main,L*.54,Y+2.96,2.61,L*.64,.39,null,'#3b4039');
+ const towerReturn=E(localPt(tower,0,-3.97),localPt(tower,0,.01));
+ addClock(towerReturn,towerReturn.L*.50,Y+11.72,.075);
+ edgeBox(0x525e60,tower,tc,Y+3.40,.33,1.86,.70,.70);
+ edgeBox(colors.limestone,tower,tc,Y+2.98,.37,2.03,.15,.78);
+ window(tower,tc,Y+4.18,.073,1.45,1.38,2,0x55787f);
+ for(let i=0;i<3;i++){const u=tc+(i-1)*.52;edgeBox(0x8e928a,tower,u,Y+4.69,.67,.029,1.83,.036);edgeBox(i===1?0xcdb747:0xa4322d,tower,u+.14,Y+5.05,.68,.29,.54,.042);}
+ label('RIVAS VACIAMADRID',main,L*.56,Y+3.02,2.39,L*.31,.31,null,'#323a36');
+ label('Ayuntamiento  ·  Alcaldía',main,L*.56,Y+2.68,2.39,L*.26,.20,null,'#39423b');
  // Mall: grey industrial/metal skin, recessed dark glazing on its street fronts.
  const mq=mall[0], mE=edges(mq), M=heightAt(15,-43)-.15, mH=M+9.98;
  shell(mq,M-1.2,mH,0xa0a8a6,0xa6a59a);keepCollision(mq,'mall');
@@ -307,7 +335,31 @@ const municipal=(()=>{
    const e=E(a,b);edgeBox(0xbab9ad,e,e.L*.5,y+.006,-.013,e.L,.036,.085);
   }
  }
- from(fundTread,0xa6a7a0);from(fundFront,0x737b77);
+ // World-aligned joints stay continuous across the triangulated forecourt.
+ // Material and joint dimensions are interpretations, not a paving survey.
+ function fundFinish(o,name,dx,dz,brickW,brickD,bevel,seed){
+  if(!o)return;
+  o.name='Fundición · '+name;o.material=o.material.clone();
+  o.material.onBeforeCompile=shader=>{
+   shader.vertexShader='varying vec2 tileWorld;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntileWorld=position.xz;');
+   shader.fragmentShader='varying vec2 tileWorld;\nfloat tileNoise(vec2 p){return fract(sin(dot(p,vec2(67.287,129.053)))*43758.5453); }\n'+shader.fragmentShader
+    .replace('#include <color_fragment>',`#include <color_fragment>
+      vec2 q=vec2(dot(tileWorld,vec2(${dx},${dz})),dot(tileWorld,vec2(${-dz},${dx})));
+      vec2 tiled=q/vec2(${brickW},${brickD});tiled.x+=${seed===0?'mod(floor(tiled.y),2.)*.5':'0.'};
+      vec2 cell=floor(tiled),edge=min(fract(tiled),1.-fract(tiled));
+      vec2 fw=max(fwidth(tiled),vec2(.0001));
+      float coverage=max(fw.x,fw.y);
+      float joint=1.-min(smoothstep(${bevel},${bevel}+fw.x,edge.x),smoothstep(${bevel},${bevel}+fw.y,edge.y));
+      float fade=1.-smoothstep(.19,.62,coverage);
+      float grain=(tileNoise(floor(tileWorld*24.))-.5)*(1.-smoothstep(.12,.28,coverage));
+      diffuseColor.rgb*=1.+fade*(.085*(tileNoise(cell+vec2(${seed}.0,1.))-.5)-.275*joint)+.10*grain;
+     `);
+  };
+  o.material.customProgramCacheKey=()=> 'fund-pavement-'+name;
+ }
+ fundFinish(from(fundTread,0xaeaca2),'huellas de la escalinata',.953,.303,1.32,.37,.017,3);
+ from(fundFront,0x737b77);
+ fundFinish(from(fundLanding.tri.flat(2),0xb9b2a7),'encuentro con la acera',.953,.303,.56,.27,.030,0);
  const TT=T.ShapeUtils.triangulateShape(fundDeck.map(p=>new T.Vector2(...p)),[]);
  function apronTess(a,b,c,depth=0){
   if(depth<6&&Math.max(projected(a,b),projected(b,c),projected(c,a))>2.25){
@@ -316,7 +368,7 @@ const municipal=(()=>{
   }else for(const v of [a,b,c])fundPave.push(...P(v,fundDeckSurface(...v)));
  }
  for(const f of TT)apronTess(...f.map(i=>fundDeck[i]));
- from(fundPave,0xb7b8ab);
+ fundFinish(from(fundPave,0xb1aaa0),'adoquín de la explanada',.953,.303,.56,.27,.030,0);
  const westWall=fundDeck.slice(0,7);
  for(let i=1;i<westWall.length;i++){
   const e=E(westWall[i-1],westWall[i]),[x,z]=localPt(e,e.L/2),base=heightAt(x,z)-.39;
@@ -380,5 +432,5 @@ const municipal=(()=>{
  const Bguide=[[-55.65,76.26],[22.0,-144.4]],Fguide=[[-9.65,9.36],[ -10.86,-31.0]];
  featured.hall={e:main,u:14,l:25,r:47,t:11,b:46,cy:Y};
  featured.mall={e:plazaE,u:plazaE.L*.81,l:-32,r:138,t:-127,b:-3,cy:M};
- return {annex:a,alcaldia:o,mall:mq,doors:[pDoor,nDoor],abbey:clockAt,bridgeVisit:Bguide[0],mallVisit:Bguide[1],frontVisit:Fguide[0],mallPlazaVisit:Fguide[1],clock:clockAt};
+ return {alcaldiaArt:{clockFaces:2,flags:3,panels:glazing.panels,clerestory:glazing.clerestory},annex:a,alcaldia:o,mall:mq,doors:[pDoor,nDoor],abbey:clockAt,bridgeVisit:Bguide[0],mallVisit:Bguide[1],frontVisit:Fguide[0],mallPlazaVisit:Fguide[1],clock:clockAt};
 })();

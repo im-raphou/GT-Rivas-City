@@ -1,11 +1,11 @@
 /* Reference-driven open portion of TFM L9B. Both exact OSM rail axes, 1,445 mm gauge,
    two surface stretches and the covered Futura join distinguished. 6000-inspired
-   trains are animated scenery, not boardable; existing Metro exterior/interior untouched.
+   trains stop at the two modeled Pueblo platforms; boardability is not simulated.
    Sources: © OpenStreetMap contributors; Comunidad de Madrid Prolongación línea 9;
    Metro Madrid report, strategic noise map fase IV. */
 const metroSurface=(()=>{
  if(typeof metroSurfaceData==='undefined'||metroSurfaceData.length!==2)return null;
- const gauge=1.445, maps=metroSurfaceData, layers=[0,1];
+ const gauge=1.445, maps=metroSurfaceData.map((d,i)=>({...d,openSouth:d.openSouth.concat(puebloMetroData.extension[i])})), layers=[0,1];
  const routes=maps.map(d=>{
   const q=d.openNorth.concat(d.cover.slice(1),d.openSouth.slice(1));
   let rows=[],total=0;for(let i=1;i<q.length;i++){
@@ -20,6 +20,14 @@ const metroSurface=(()=>{
    while(a<b){const m=(a+b+1)>>1;if(rows[m].s<=end)a=m;else b=m-1;}
    const q=rows[a],u=(extend?s:end)-q.s;
    return {x:q.a[0]+q.dx*u,z:q.a[1]+q.dz*u,nx:q.nx,nz:-q.dx,dx:q.dx,dz:q.dz};
+  };
+  const closest=(x,z)=>{
+   let best=Infinity, arc=0;
+   for(const r of rows){
+    const t=clampN((x-r.a[0])*r.dx+(z-r.a[1])*r.dz,0,r.L),dx=x-r.a[0]-t*r.dx,dz=z-r.a[1]-t*r.dz;
+    const d=dx*dx+dz*dz;if(d<best){best=d;arc=r.s+t;}
+   }
+   return arc;
   };
   const n=Math.ceil(total/2.5),step=total/n,grade=.054,launchCut=9;
   const groundAt=(s)=>{
@@ -70,7 +78,7 @@ const metroSurface=(()=>{
    const q=sampleXY(s,extend),x=q.x+u*q.nx,z=q.z+u*q.nz;
    return {...q,x,z,y:Math.abs(u)<=1.44?yAt(s):heightAt(x,z)};
   }
-  return {q,rows,total,cover0,cover1,at,yAt,profileStep:step};});
+  return {q,rows,total,cover0,cover1,at,yAt,closest,profileStep:step};});
  const colors={ballast:0x797871,ballast2:0x8c8a83,rail:0x7d8480,head:0xa0aaa5,rust:0x67605a,tie:0xa7a39a,post:0x777e78,wire:0x414844,liner:0x929087,portal:0xaaa79a};
  function V(p,h=0){return [p.x,p.y+h,p.z];}
  function quad(a,...v){a.push(...v[0],...v[1],...v[2],...v[0],...v[2],...v[3]);}
@@ -227,7 +235,13 @@ const metroSurface=(()=>{
  }
  for(const i of layers){
   const r=routes[i], pos=i?r.cover1-45:241;
-  fleet.push({r,dir:i?-1:1,pos,cars:[carriage(true),carriage(false),carriage(false,true)],age:0});
+  const dir=i?-1:1;
+  // Pueblo's modeled platforms run from u=-60 to +55 about this origin.
+  // Stop the center carriage at u=0, so both cabs stay within the platforms.
+  const puebloArc=r.closest(2288.10,2997.07);
+  fleet.push({r,dir,pos,cars:[carriage(true),carriage(false),carriage(false,true)],
+   stopArc:puebloArc+dir*18.50,dwell:0,served:false,speed:pos<r.cover0?19.5:12.5});
+
  }
  function visibleSpan(r,s){
   if(s< -spanRadius||s>r.total+spanRadius)return null;
@@ -271,8 +285,24 @@ const metroSurface=(()=>{
   let near=false;
   for(const f of fleet){
    const r=f.r,nearStop=Math.min(Math.abs(f.pos-r.cover0),Math.abs(f.pos-r.cover1));
-   const vel=mixR(12.5,19.5,smoothN(Math.min(1,nearStop/85)));
-   f.pos=stepArc(r,f.pos,f.dir,dt*vel);
+   const cruise=mixR(12.5,19.5,smoothN(Math.min(1,nearStop/85)));
+   const remaining=(f.stopArc-f.pos)*f.dir;
+   if(f.dwell>0){
+    f.dwell=Math.max(0,f.dwell-dt);
+   }else if(dt>0){
+    const braking=1.12, accel=.95, approach=!f.served&&remaining>=0;
+    const target=approach?Math.min(cruise,Math.max(0,Math.sqrt(2*.94*remaining)-.04)):cruise;
+    const next=f.speed+clampN(target-f.speed,-braking*dt,accel*dt);
+    const ds=(f.speed+next)*dt*.5;
+    f.speed=next;
+    if(approach&&(ds>=remaining||(remaining<.002&&next<.05))){
+     f.pos=f.stopArc;f.speed=0;f.dwell=11;f.served=true;
+    }else{
+     const old=f.pos;
+     f.pos=stepArc(r,f.pos,f.dir,ds);
+     if((f.pos-old)*f.dir<0)f.served=false;
+    }
+   }
    for(let i=0;i<f.cars.length;i++){
     const P=showCar(f.cars[i],r,f.pos-f.dir*i*18.50,f.dir);
     if(P&&(!viewer||Math.hypot(P.x-viewer.x,P.z-viewer.z)<1120))near=true;
@@ -299,7 +329,7 @@ const metroSurface=(()=>{
   });
  }
  update(0);
- return {update,audit,paths:maps.map(x=>[x.openNorth,x.openSouth]),data:maps,
+ return {update,audit,sampleAt:(i,x,z)=>{const a=routes[i],s=a.closest(x,z);return {...a.at(s),arcM:s};},paths:maps.map(x=>[x.openNorth,x.openSouth]),data:maps,
   stat:()=>({trackPairs:2,exposedMeters:Math.round(length),coveredFuturaMeters:Math.round(routes[0].cover1-routes[0].cover0),
-   gaugeMM:gauge*1000,trains:fleet.map(f=>({arcM:f.pos,visible:f.cars.filter(c=>c.visible).length,position:f.cars[0].position.toArray()}))})};
+   gaugeMM:gauge*1000,trains:fleet.map(f=>({arcM:f.pos,speedMS:f.speed,dwellSeconds:f.dwell,stopArcM:f.stopArc,visible:f.cars.filter(c=>c.visible).length,position:f.cars[0].position.toArray()}))})};
 })();

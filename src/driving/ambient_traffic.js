@@ -85,7 +85,7 @@ const AmbientTraffic=(()=>{
   const c=circuits[r];c.s=[0];for(let i=1;i<c.points.length;i++)c.s.push(c.s.at(-1)+projected(c.points[i-1],c.points[i]));
   c.total=c.s.at(-1);prepareStreet(c);const ring=[];
   const xs=c.points.map(p=>p[0]),zs=c.points.map(p=>p[1]);c.box=[Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs)];
-  const count=6+r%2;
+  const count=Number.isInteger(c.count)?Math.max(3,Math.min(12,c.count)):6+r%2;
   for(let i=0;i<count;i++){
    const distance=c.total*(i+(r===0?.34:.24))/(count+.13);
    const p=position(c,distance),body=makeBody(r*8+i);

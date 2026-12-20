@@ -205,3 +205,14 @@ body {
     font-size: 10px;
   }
 }
+
+.pad-status{display:block;color:#a6e2ce;font-size:10px;line-height:1.35;margin-top:3px}
+.pad-status[hidden]{display:none}
+
+#routeHud{position:absolute;top:17px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:7px;max-width:calc(100vw - 24px);padding:4px 11px 4px 7px;border-radius:20px;border:1px solid #6f887d;background:#182621ec;color:#fcf1d4;font:700 12px system-ui;white-space:nowrap;pointer-events:none}
+#routeHud[hidden],.cinema #routeHud,.mobile-menu-open #routeHud{display:none}
+#routeArrow{display:inline-grid;place-items:center;inline-size:23px;block-size:23px;color:#ffdb97;font:800 21px/1 system-ui}
+
+#footHop{display:none}
+
+#vehicleSwitches button,#grimeyStage,#footHop{pointer-events:auto}

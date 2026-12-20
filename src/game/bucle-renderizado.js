@@ -1,10 +1,17 @@
+function setSwitchState(el,on){const s=String(on);if(el.getAttribute('aria-pressed')!==s)el.setAttribute('aria-pressed',s);}
 function frame(now) {
   if (active) {
     updatePositionHud(now);
     garage.ui();
+    if(tick%8===0)grimeyStageUI();
+    if(drivingCar){
+      setSwitchState($('#carLights'),vehicleFX.status.signal);
+      setSwitchState($('#carDoor'),vehicleFX.status.door[0]>.5);
+    }
   }
   const dt = Math.max(0, Math.min(0.1, (now - row) / 1000));
   row = now;
+  RivasPad.update(active && !garage.on && !commerce.isOpen && !mapLarge && !aerial && !cameraMode);
   if (
     active &&
     !garage.on &&
@@ -20,7 +27,7 @@ function frame(now) {
       carStep(1 / 120);
       carAccumulator -= 1 / 120;
     }
-  } else carAccumulator = 0;
+  } else {carAccumulator = 0;vehicleFX.tick(dt);}
   if (
     active &&
     !garage.on &&
@@ -31,33 +38,9 @@ function frame(now) {
     !RivasInterior.active &&
     !drivingCar
   ) {
-    const k = (...s) => s.some((v) => keys.has(v));
-    if (k('ArrowLeft')) yaw += dt * 1.7;
-    if (k('ArrowRight')) yaw -= dt * 1.7;
-    const f = Number(k('KeyW', 'ArrowUp')) - Number(k('KeyS', 'ArrowDown'));
-    const r = Number(k('KeyD')) - Number(k('KeyA'));
-    if (f || r) {
-      const step = ((k('ShiftLeft', 'ShiftRight') ? 8.3 : 4.7) * dt) / Math.hypot(f, r);
-      const x = cam.position.x + (-f * Math.sin(yaw) + r * Math.cos(yaw)) * step;
-      const z = cam.position.z + (-f * Math.cos(yaw) - r * Math.sin(yaw)) * step;
-      const y = cam.position.y - 1.72;
-      let nav = navigation(x, z, walkLayer, y, 0.32, [cam.position.x, cam.position.z]);
-      if (nav) {
-        walkLayer = nav.layer;
-        cam.position.set(x, nav.y + 1.72, z);
-      } else
-        for (const [xx, zz] of [
-          [x, cam.position.z],
-          [cam.position.x, z],
-        ]) {
-          nav = navigation(xx, zz, walkLayer, y, 0.32, [cam.position.x, cam.position.z]);
-          if (nav) {
-            walkLayer = nav.layer;
-            cam.position.set(xx, nav.y + 1.72, zz);
-            break;
-          }
-        }
-    }
+    stepFoot(dt);
+  } else if(drivingCar||RivasInterior.active) {
+    if(footJump.airborne)footJump.reset();
   }
   if (cameraMode) photoStep(dt);
   else if (RivasInterior.active) RivasInterior.move(dt);
@@ -68,15 +51,14 @@ function frame(now) {
     speed: carSpeed,
     gear: physics.gear,
     rpm: physics.rpm,
-    throttle:
-      Number(keys.has('KeyW') || keys.has('ArrowUp')) - Number(keys.has('KeyS') || keys.has('ArrowDown')),
+    throttle: drivingInputs().throttle,
     slip: slipMps,
     insideTunnel:
       (!!carTrack && atRoute(carTrack.r, carTrack.s).covered) ||
       (roadLayer === puebloLevels.id &&
         atRoute(puebloLevels.r, nearestRoute(puebloLevels.r, carPos.x, carPos.z).s).covered),
     surface: lastSurface,
-    hand: keys.has('Space'),
+    hand: drivingInputs().hand,
   });
   if (!drivingCar) cam.rotation.set(pitch, yaw, 0, 'YXZ');
   if (aerial) {
@@ -112,7 +94,7 @@ function frame(now) {
       fly.lookAt(-12, heightAt(-12, -12), -12);
     }
   }
-  scene.fog.density = aerial ? (night ? 0.0013 : 0.00076) : night ? 0.0023 : 0.0015;
+  scene.fog.density = aerial ? (night ? 0.0013 : mode===3?.00112:.00076) : night ? 0.0023 : mode===3?.00173:.0015;
   const insideNow = RivasInterior.active;
   const view = garage.on
     ? garage.camera()
@@ -140,10 +122,13 @@ function frame(now) {
   const actor = drivingCar ? carPos : { x: cam.position.x, y: cam.position.y - 1.72, z: cam.position.z };
   const trafficMoves =
     !insideNow && AmbientTraffic.update(dt, view, actor, { live: active && !mapLarge && !cameraMode, night });
+  const pedestriansMove = !insideNow && coreStreet.plazaPaving?.tickPedestrians(active && !mapLarge ? dt : 0, view.position);
   const trainMoves = !insideNow && metroSurface?.update(active && !mapLarge ? dt : 0, view.position);
+  const fx = vehicleFX.status;
   const stamp = [
     RivasInterior.serial,
-    animateWater || trafficMoves || trainMoves ? (now / 32) | 0 : 0,
+    grimeyYard?.event,
+    animateWater || trafficMoves || trainMoves || pedestriansMove ? (now / 32) | 0 : 0,
     view.position.x,
     view.position.y,
     view.position.z,
@@ -157,6 +142,7 @@ function frame(now) {
     carYaw,
     chassisPitch,
     chassisRoll,
+    fx.signal,fx.braking,...fx.door,fx.live?(now/24)|0:-1,
   ].join('/');
   if (stamp !== renderKey || (!insideNow && renderer.shadowMap.needsUpdate)) {
     renderKey = stamp;

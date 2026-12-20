@@ -1,0 +1,6 @@
+# Grimey Factory / fachada refinada
+
+- Dirección, pin y foto exterior: [Grimey, Factory](https://grimey.com/pages/shop/factory) (Calle del Cincel, 2; 40.348527, -3.542697). Sólo se consultó la fotografía para reconstruir rasgos arquitectónicos; la textura de ladrillo, el cartel y toda la geometría se dibujan en el juego. No se incluyen fotografía, logotipo ni los retratos originales en los pilares.
+- Comparación con la foto oficial: cornisa verde, estructura de hormigón clara entre paños rojos, cuatro huecos altos acristalados con travesaño asimétrico, escaparates oscuros y puerta con tiradores, y banda negra saliente con tres letreros separados. Los marcos, paneles, borde de cubierta y franja son geometría con relieve.
+- Fachada de 15,14 m aproximados sobre la arista frontal inferida de la huella OSM 670998132, junto a 658571805; se conservan ambos volúmenes del juego. La arista recorre desde [397,42;742,63] hasta [408,8;732,64], con normal exterior hacia el lado de la calle. Proporciones evaluadas sobre una foto oblicua, no levantamiento ni confirmación catastral de puerta o rótulo. El desnivel del modelo permanece; los umbrales visuales de los escaparates encajan a sus cotas locales y el dintel queda horizontal.
+- El punto y la etiqueta ya existentes permanecen. Sin cambios de colisiones, de terreno, ni interior.
