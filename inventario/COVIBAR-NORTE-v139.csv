@@ -1,0 +1,221 @@
+﻿OSM;Grupo;Tono;Perfil anterior;Plantas OSM explicitas;Altura anterior;Plantas DGC aplicadas;Cobertura union DGC;Solape entre niveles;Pixeles filtrados ratio;Dominio tonal;Lum mediana;Superficie;Partes modeladas;Metodo tonal
+1035461256;noroeste;grafito;house;0;6.2;;0.84;0.0;0.83;0.681;115.3;192.75;0;estadistico
+1035461257;noroeste;grafito;house;0;6.2;;0.8382;0.0;0.773;0.738;110.3;192.58;0;estadistico
+1035461258;noroeste;grafito;house;0;6.2;;0.8382;0.0;0.611;0.636;111.2;192.57;0;estadistico
+1035461259;noroeste;grafito;house;0;6.2;;0.8696;-0.0;0.748;0.735;113.0;148.98;0;estadistico
+1035461260;noroeste;grafito;house;0;6.2;;0.8379;0.0;;;;192.55;0;fila visual
+1035461261;noroeste;grafito;house;0;6.2;;0.7692;0.0;0.685;0.749;112.7;192.57;0;estadistico
+1035461262;noroeste;grafito;house;0;6.2;;0.8371;0.0;0.745;0.617;112.3;192.57;0;estadistico
+1035461263;noroeste;grafito;house;0;6.2;;0.8386;0.0;;;;192.55;0;fila visual
+1035461264;noroeste;grafito;house;0;6.2;;0.8383;0.0;;;;192.55;0;fila visual
+1035461265;noroeste;grafito;house;0;6.2;;0.8441;0.0;0.528;0.919;106.7;148.98;0;estadistico
+1035461266;noroeste;grafito;house;0;6.2;;0.8376;-0.0;0.615;0.776;106.8;192.57;0;estadistico
+1035461267;noroeste;grafito;house;0;6.2;;0.7646;-0.0;0.517;0.82;97.8;192.55;0;estadistico
+1035461268;noroeste;grafito;house;0;6.2;;0.8357;0.0;0.758;0.691;110.3;192.67;0;estadistico
+1035461269;noroeste;grafito;house;0;6.2;;0.8374;-0.0;0.679;0.76;109.3;192.48;0;estadistico
+1035461270;noroeste;grafito;house;0;6.2;;0.837;0.0;0.677;0.65;109.7;192.67;0;estadistico
+1035461271;noroeste;grafito;house;0;6.2;;0.8363;0.0;0.743;0.639;111.2;148.91;0;estadistico
+1035461273;noroeste;grafito;house;0;6.2;;0.838;-0.0;;;;192.65;0;fila visual
+1035461274;noroeste;grafito;house;0;6.2;;0.8383;-0.0;0.695;0.677;109.3;192.57;0;estadistico
+1035461275;noroeste;grafito;house;0;6.2;;0.8382;-0.0;0.633;0.593;110.3;192.57;0;estadistico
+1035461276;noroeste;grafito;house;0;6.2;;0.8615;-0.0;;;;148.98;0;fila visual
+1035461277;noroeste;grafito;house;0;6.2;;0.8383;-0.0;0.596;0.624;110.3;192.73;0;estadistico
+1339363305;teja este;teja;house;0;6.2;2;0.9891;0.0;1.0;1.0;142.0;66.25;2;estadistico
+1339363309;teja este;teja;house;0;6.2;1/2/3;0.9839;-0.0;0.994;1.0;134.0;95.72;3;estadistico
+1354239694;teja oeste;teja;house;0;6.2;1/2/3;0.9979;0.0;0.959;0.938;134.0;95.73;3;estadistico
+1468973326;teja este;teja;house;0;6.2;1/2;0.9549;-0.0;0.92;0.826;139.0;102.98;3;estadistico
+1468973327;teja este;teja;house;0;6.2;1/2;0.99;-0.0;0.968;0.983;131.3;108.29;3;estadistico
+1468973328;teja este;teja;house;0;6.2;1/2;0.9689;0.0;0.995;0.884;135.7;104.78;3;estadistico
+1468973329;teja este;teja;house;0;6.2;1/2;0.9936;0.0;0.989;1.0;129.0;103.93;3;estadistico
+1468973330;teja este;teja;house;0;6.2;1/2;0.9941;0.0;0.966;0.884;128.0;105.03;3;estadistico
+1468973331;teja este;teja;house;0;6.2;1/2;0.9559;0.0;0.984;0.983;135.0;105.76;3;estadistico
+1468973332;teja este;teja;house;0;6.2;1/2;0.9871;-0.0;1.0;0.984;150.0;105.77;3;estadistico
+1468973333;teja este;teja;house;0;6.2;1/2;0.9839;0.0;1.0;0.994;151.3;104.46;3;estadistico
+1468973334;teja este;teja;house;0;6.2;1/2;0.9742;-0.0;0.995;1.0;148.7;106.23;3;estadistico
+1468973335;teja este;teja;house;0;6.2;;0.9945;-0.0;1.0;0.983;149.7;104.37;0;estadistico
+1468973336;teja este;teja;house;0;6.2;1/2;0.9699;0.0;1.0;0.994;152.7;104.75;3;estadistico
+1468973337;teja este;teja;house;0;6.2;1/2;0.9875;0.0;0.994;0.994;150.7;104.47;3;estadistico
+1468973339;teja este;teja;house;0;6.2;1/2;0.9689;0.0;1.0;0.973;149.5;105.93;3;estadistico
+1468973341;teja este;teja;house;0;6.2;1/2;0.9933;0.0;0.994;1.0;138.0;105.11;3;estadistico
+1468973342;teja este;teja;house;0;6.2;1/2;0.9619;0.0;1.0;1.0;140.3;103.05;3;estadistico
+1468973343;teja este;teja;house;0;6.2;1/2;0.9843;0.0;0.938;0.765;133.3;172.71;3;estadistico
+1468973358;teja este;teja;house;0;6.2;1/2/3;0.9926;-0.0;0.994;1.0;135.0;103.15;6;estadistico
+1468973359;teja este;teja;house;0;6.2;1/2/3;0.9652;0.0;0.995;1.0;129.7;105.93;4;estadistico
+1468973379;teja este;teja;house;0;6.2;1/2;0.9559;0.0;1.0;1.0;136.3;74.55;2;estadistico
+1468986367;este;claro;house;0;6.2;;0.9877;-0.0;1.0;0.769;176.7;105.92;0;estadistico
+1468986415;teja este;teja;house;0;6.2;1/2;0.9838;-0.0;1.0;1.0;150.7;101.26;3;estadistico
+1468986416;teja este;teja;house;0;6.2;1/2;0.972;0.0;0.989;0.864;133.3;103.33;3;estadistico
+1468986417;teja este;teja;house;0;6.2;;0.9851;0.0;0.971;0.964;151.7;101.37;0;estadistico
+1468986418;teja este;teja;house;0;6.2;1/2;0.973;0.0;0.978;1.0;155.2;103.3;3;estadistico
+1468986419;teja este;teja;house;0;6.2;1/2;0.9898;-0.0;1.0;1.0;155.3;101.31;3;estadistico
+1468986420;teja este;teja;house;0;6.2;1/2;0.9751;-0.0;1.0;1.0;154.3;103.37;3;estadistico
+1468986421;teja este;teja;house;0;6.2;1/2;0.9817;0.0;0.978;1.0;154.3;104.91;3;estadistico
+1468986422;teja este;teja;house;0;6.2;1/2;0.9836;-0.0;0.983;1.0;153.5;103.44;3;estadistico
+1468986423;teja este;teja;house;0;6.2;1/2;0.9856;0.0;0.984;0.901;135.0;106.19;3;estadistico
+1468986424;teja este;teja;house;0;6.2;1/2;0.9684;-0.0;1.0;1.0;139.3;103.45;3;estadistico
+1469009542;oeste;grafito;apartments;0;8.5;1/2/3;0.9766;0.0;;;;79.6;4;fila visual
+1469009543;oeste;grafito;apartments;0;8.5;1/2/3;0.977;0.0;0.531;0.816;109.8;80.21;4;estadistico
+1469009544;oeste;grafito;apartments;0;8.5;;0.9772;-0.0;0.723;0.804;107.3;80.33;0;estadistico
+1469009545;oeste;grafito;apartments;0;8.5;1/2/3;0.9763;0.0;0.58;0.94;107.3;81.42;5;estadistico
+1469009546;oeste;grafito;apartments;0;8.5;1/2/3;0.9777;-0.0;0.51;0.595;108.8;81.56;4;estadistico
+1469009547;oeste;grafito;apartments;0;8.5;1/2/3;0.9786;-0.0;;;;80.05;4;fila visual
+1469009548;oeste;grafito;apartments;0;8.5;1/2/3;0.9844;-0.0;0.699;0.65;107.3;80.91;4;estadistico
+1469009549;oeste;grafito;apartments;0;8.5;1/2/3;0.9828;-0.0;;;;81.05;3;fila visual
+1469009550;oeste;grafito;apartments;0;8.5;1/2/3;0.9843;-0.0;0.622;0.618;111.3;81.77;4;estadistico
+1469009551;oeste;grafito;apartments;0;8.5;1/2/3;0.9899;0.0;;;;80.22;4;fila visual
+1469009552;oeste;grafito;apartments;0;8.5;1/2/3;0.9869;-0.0;0.504;0.7;104.0;80.26;4;estadistico
+1469009553;oeste;grafito;apartments;0;8.5;1/2/3;0.9895;0.0;0.683;0.629;110.0;80.82;4;estadistico
+1469009554;oeste;grafito;apartments;0;8.5;;0.9842;-0.0;0.507;0.736;110.2;81.63;0;estadistico
+1469009555;oeste;grafito;apartments;0;8.5;1/2/3;0.9874;0.0;0.791;0.691;105.8;79.99;4;estadistico
+1469009557;oeste;grafito;apartments;0;8.5;;0.9732;-0.0;0.803;0.658;106.0;81.24;0;estadistico
+1469009559;oeste;grafito;apartments;0;8.5;1/2/3;0.9847;0.0;0.829;0.655;110.2;80.58;5;estadistico
+1469009560;oeste;grafito;apartments;0;8.5;;0.9891;0.0;;;;79.91;0;fila visual
+1469009561;oeste;grafito;apartments;0;8.5;1/2/3;0.9849;-0.0;;;;81.77;4;fila visual
+1469009562;oeste;grafito;apartments;0;8.5;1/2/3;0.9854;0.0;;;;80.96;4;fila visual
+1469009563;oeste;grafito;apartments;0;8.5;1/2/3;0.9851;-0.0;0.775;0.818;108.0;80.88;4;estadistico
+1469009564;oeste;grafito;apartments;0;8.5;1/2/3;0.9795;-0.0;0.543;0.829;110.0;79.99;5;estadistico
+1469009566;oeste;grafito;apartments;0;8.5;1/2/3;0.9771;0.0;0.524;0.813;109.0;81.32;5;estadistico
+1469009567;oeste;grafito;apartments;0;8.5;1/2/3;0.978;0.0;0.669;0.684;110.7;80.31;4;estadistico
+1469009568;oeste;grafito;apartments;0;8.5;1/2/3;0.9777;0.0;;;;80.21;4;fila visual
+1469009570;oeste;grafito;apartments;0;8.5;1/2/3;0.9827;0.0;0.842;0.624;112.3;79.84;5;estadistico
+1469009571;oeste;grafito;apartments;0;8.5;1/2/3;0.9739;0.0;0.648;0.717;109.8;81.81;5;estadistico
+1469009572;oeste;grafito;apartments;0;8.5;1/2/3;0.9741;0.0;;;;80.99;4;fila visual
+1469009573;oeste;grafito;apartments;0;8.5;;0.9747;-0.0;0.667;0.787;109.3;80.92;0;estadistico
+1469009574;oeste;grafito;apartments;0;8.5;1/2/3;0.9884;0.0;0.596;0.607;113.8;79.94;4;estadistico
+1469009575;oeste;grafito;apartments;0;8.5;1/2/3;0.9842;0.0;;;;81.68;5;fila visual
+1469009576;oeste;grafito;apartments;0;8.5;1/2/3;0.9812;0.0;0.832;0.706;111.0;81.3;5;estadistico
+1469009577;oeste;grafito;apartments;0;8.5;;0.9856;-0.0;0.529;0.703;108.5;80.35;0;estadistico
+1469009578;oeste;grafito;apartments;0;8.5;1/2/3;0.9912;0.0;;;;80.2;4;fila visual
+1469009579;oeste;grafito;apartments;0;8.5;1/2/3;0.9857;0.0;0.698;0.845;109.3;79.56;4;estadistico
+1469009580;suroeste;grafito;apartments;0;8.5;1/2/3;0.9878;-0.0;0.721;0.673;110.3;80.1;4;estadistico
+1469009581;oeste;grafito;apartments;0;8.5;1/2/3;0.9841;0.0;;;;81.0;4;fila visual
+1469009582;oeste;grafito;apartments;0;8.5;1/2/3;0.9888;-0.0;;;;79.72;4;fila visual
+1469009583;oeste;grafito;apartments;0;8.5;1/2/3;0.989;0.0;;;;81.05;5;fila visual
+1469009584;suroeste;grafito;apartments;0;8.5;1/2/3;0.992;-0.0;;;;79.96;4;fila visual
+1469009585;suroeste;grafito;apartments;0;8.5;1/2/3;0.9922;-0.0;;;;80.98;4;fila visual
+1469009586;suroeste;grafito;apartments;0;8.5;1/2/3;0.9928;0.0;0.609;0.714;110.2;79.82;4;estadistico
+1469009587;suroeste;grafito;apartments;0;8.5;;0.9964;0.0;;;;79.88;0;fila visual
+1469009588;suroeste;grafito;apartments;0;8.5;1/2/3;0.9962;0.0;0.577;0.696;109.3;80.0;4;estadistico
+1469009589;suroeste;grafito;apartments;0;8.5;1/2/3;0.9939;0.0;;;;80.9;4;fila visual
+1469009590;suroeste;grafito;apartments;0;8.5;1/2/3;0.9932;-0.0;;;;81.07;4;fila visual
+1469009591;suroeste;grafito;apartments;0;8.5;1/2/3;0.9897;-0.0;;;;79.81;4;fila visual
+1469009592;oeste;grafito;apartments;0;8.5;1/2/3;0.9786;0.0;0.739;0.695;113.3;81.02;3;estadistico
+1469009593;suroeste;grafito;apartments;0;8.5;1/2/3;0.9936;-0.0;0.536;0.635;108.0;79.85;4;estadistico
+1469009594;suroeste;grafito;apartments;0;8.5;1/2/3;0.9926;-0.0;0.531;0.776;106.2;81.06;4;estadistico
+1469009595;suroeste;grafito;apartments;0;8.5;1/2/3;0.9924;0.0;;;;79.89;4;fila visual
+1469009596;oeste;grafito;apartments;0;8.5;;0.9891;-0.0;0.539;0.882;103.7;80.93;0;estadistico
+1469009597;oeste;grafito;apartments;0;8.5;1/2/3;0.9907;0.0;;;;79.8;4;fila visual
+1469009598;oeste;grafito;apartments;0;8.5;1/2/3;0.9901;-0.0;;;;79.89;5;fila visual
+1469009599;oeste;grafito;apartments;0;8.5;1/2/3;0.9877;0.0;;;;79.84;4;fila visual
+1469009600;oeste;grafito;apartments;0;8.5;1/2/3;0.9864;0.0;;;;81.05;4;fila visual
+1469009601;oeste;grafito;apartments;0;8.5;1/2/3;0.9869;0.0;;;;80.94;4;fila visual
+1469009602;oeste;grafito;apartments;0;8.5;1/2/3;0.9856;0.0;0.565;0.872;110.0;79.47;4;estadistico
+1469009604;suroeste;grafito;apartments;0;8.5;1/2/3;0.9768;0.0;0.718;0.637;110.8;81.01;4;estadistico
+1469009605;suroeste;grafito;apartments;0;8.5;1/2/3;0.9825;-0.0;;;;79.87;4;fila visual
+1469009606;suroeste;grafito;apartments;0;8.5;1/2/3;0.9865;0.0;;;;81.07;4;fila visual
+1469009607;suroeste;grafito;apartments;0;8.5;1/2/3;0.9888;0.0;;;;79.86;4;fila visual
+1469009608;suroeste;grafito;apartments;0;8.5;1/2/3;0.9863;0.0;;;;80.93;4;fila visual
+1469009609;suroeste;grafito;apartments;0;8.5;1/2/3;0.9847;0.0;0.563;0.9;108.2;79.82;4;estadistico
+1469009610;suroeste;grafito;apartments;0;8.5;1/2/3;0.9908;-0.0;0.621;0.667;111.3;80.02;4;estadistico
+1469009611;suroeste;grafito;apartments;0;8.5;1/2/3;0.9886;0.0;;;;79.82;4;fila visual
+1469009612;suroeste;grafito;apartments;0;8.5;1/2/3;0.989;0.0;;;;81.04;4;fila visual
+1469009613;suroeste;grafito;apartments;0;8.5;1/2/3;0.9854;0.0;;;;81.13;4;fila visual
+1469009614;suroeste;grafito;apartments;0;8.5;1/2/3;0.9891;0.0;0.582;0.768;110.7;80.0;4;estadistico
+1469009615;suroeste;grafito;apartments;0;8.5;1/2/3;0.9901;-0.0;0.746;0.764;111.0;80.82;4;estadistico
+1469009616;suroeste;grafito;apartments;0;8.5;1/2/3;0.9859;0.0;;;;79.86;4;fila visual
+1469009617;suroeste;grafito;apartments;0;8.5;1/2/3;0.9916;-0.0;;;;79.82;4;fila visual
+1469009618;suroeste;grafito;apartments;0;8.5;1/2/3;0.9854;-0.0;;;;79.83;4;fila visual
+1469009619;suroeste;grafito;apartments;0;8.5;1/2/3;0.9884;0.0;0.718;0.804;103.8;79.94;4;estadistico
+1469009620;suroeste;grafito;apartments;0;8.5;1/2/3;0.9865;-0.0;0.676;0.729;103.5;80.95;5;estadistico
+1469009621;suroeste;grafito;apartments;0;8.5;1/2/3;0.982;-0.0;;;;79.85;3;fila visual
+1469009622;suroeste;grafito;apartments;0;8.5;1/2/3;0.9877;-0.0;0.55;0.636;105.3;81.0;4;estadistico
+1469009623;suroeste;grafito;apartments;0;8.5;;0.9865;-0.0;;;;80.92;0;fila visual
+1469009624;suroeste;grafito;apartments;0;8.5;1/2/3;0.9832;0.0;0.636;0.809;104.0;79.86;4;estadistico
+1469009625;suroeste;grafito;apartments;0;8.5;1/2/3;0.986;0.0;0.514;0.753;110.7;80.21;4;estadistico
+1469009626;norte;grafito;apartments;0;8.5;1/2/3;0.9907;0.0;;;;77.47;4;fila visual
+1469009627;norte;grafito;apartments;0;8.5;;0.9011;0.0;;;;78.12;0;fila visual
+1469009628;norte;grafito;apartments;0;8.5;;0.8971;0.0;0.638;0.716;99.0;79.02;0;estadistico
+1469009629;norte;grafito;apartments;0;8.5;;0.8999;0.0;0.766;0.705;112.7;78.76;0;estadistico
+1469009630;norte;grafito;apartments;0;8.5;;0.8947;0.0;0.752;0.592;114.0;78.56;0;estadistico
+1469009631;norte;grafito;apartments;0;8.5;;0.8993;0.0;0.73;0.62;113.3;78.28;0;estadistico
+1469009632;norte;grafito;apartments;0;8.5;;0.8962;0.0;0.721;0.602;114.2;78.72;0;estadistico
+1469009633;norte;grafito;apartments;0;8.5;;0.8979;-0.0;;;;78.49;0;fila visual
+1469009634;norte;grafito;apartments;0;8.5;;0.8965;0.0;0.652;0.622;107.5;78.5;0;estadistico
+1469009635;norte;grafito;apartments;0;8.5;1/2/3;0.9937;0.0;;;;78.28;5;fila visual
+1469009637;norte;grafito;apartments;0;8.5;;0.8987;0.0;0.857;0.694;116.8;78.77;0;estadistico
+1469009648;norte;grafito;apartments;0;8.5;;0.8977;0.0;1.0;0.6;112.7;78.34;0;estadistico
+1469009649;norte;grafito;apartments;0;8.5;;0.8909;0.0;0.85;0.75;113.5;78.51;0;estadistico
+1469009650;norte;grafito;apartments;0;8.5;1/2/3;0.9947;0.0;0.793;0.748;113.3;78.27;4;estadistico
+1469009651;norte;grafito;apartments;0;8.5;;0.887;0.0;0.891;0.821;112.7;79.03;0;estadistico
+1469009652;norte;grafito;apartments;0;8.5;1/2/3;0.9961;0.0;;;;78.74;4;fila visual
+1469009653;norte;grafito;apartments;0;8.5;1/2/3;0.9862;0.0;0.62;0.6;114.0;78.53;4;estadistico
+1469009654;norte;grafito;apartments;0;8.5;1/2/3;0.9901;-0.0;0.763;0.68;107.3;78.21;6;estadistico
+1469009655;norte;grafito;apartments;0;8.5;1/2/3;0.9818;0.0;0.826;0.728;112.2;79.0;6;estadistico
+1469009656;norte;grafito;apartments;0;8.5;1/2/3;0.9789;-0.0;0.669;0.72;106.0;78.38;5;estadistico
+1469009657;norte;grafito;apartments;0;8.5;1/2/3;0.9917;0.0;;;;78.07;5;fila visual
+1469009658;norte;grafito;apartments;0;8.5;;0.8868;0.0;0.681;0.596;115.3;78.96;0;estadistico
+1469009659;norte;grafito;apartments;0;8.5;;0.8965;0.0;0.703;0.784;111.7;78.82;0;estadistico
+1469009660;norte;grafito;apartments;0;8.5;1/2/3;0.9863;0.0;0.822;0.694;111.3;78.59;4;estadistico
+1469009661;norte;grafito;apartments;0;8.5;;0.8907;0.0;0.556;0.6;114.0;78.16;0;estadistico
+1469009662;norte;grafito;apartments;0;8.5;;0.8841;0.0;;;;78.7;0;fila visual
+1469009663;norte;grafito;apartments;0;8.5;1/2/3;0.9922;0.0;;;;78.34;5;fila visual
+1469009664;norte;grafito;apartments;0;8.5;;0.8862;0.0;0.632;0.674;115.0;78.53;0;estadistico
+1469009665;norte;grafito;apartments;0;8.5;;0.8885;0.0;;;;78.11;0;fila visual
+1469009666;norte;grafito;apartments;0;8.5;;0.8827;0.0;0.735;0.73;111.0;78.96;0;estadistico
+1469009667;norte;grafito;apartments;0;8.5;;0.8922;0.0;0.504;0.638;112.3;78.82;0;estadistico
+1469009668;norte;grafito;apartments;0;8.5;;0.883;-0.0;0.772;0.771;106.3;78.53;0;estadistico
+1469009669;norte;grafito;apartments;0;8.5;1/2/3;0.9852;0.0;;;;78.4;3;fila visual
+1469009670;norte;grafito;apartments;0;8.5;1/2/3;0.9791;0.0;0.59;0.646;111.5;78.97;5;estadistico
+1469009671;norte;grafito;apartments;0;8.5;;0.8966;0.0;0.647;0.682;108.3;78.1;0;estadistico
+1469009672;norte;grafito;apartments;0;8.5;;0.8993;-0.0;0.726;0.602;112.3;78.2;0;estadistico
+1469009673;norte;grafito;apartments;0;8.5;;0.8943;0.0;;;;79.03;0;fila visual
+1469009674;norte;grafito;apartments;0;8.5;;0.8973;0.0;;;;78.74;0;fila visual
+1469009675;norte;grafito;apartments;0;8.5;;0.8937;-0.0;;;;78.49;0;fila visual
+1469009676;norte;grafito;apartments;0;8.5;1/2/3;0.9886;0.0;;;;78.25;4;fila visual
+1469009677;norte;grafito;house;0;6.2;;0.8931;0.0;;;;78.76;0;fila visual
+1469009678;norte;grafito;apartments;0;8.5;;0.8933;0.0;;;;78.45;0;fila visual
+1469009679;norte;grafito;apartments;0;8.5;;0.893;0.0;0.783;0.667;80.7;78.55;0;estadistico
+1469009680;norte;grafito;apartments;0;8.5;;0.8964;-0.0;;;;78.22;0;fila visual
+1469009681;norte;grafito;apartments;0;8.5;;0.8913;-0.0;;;;79.06;0;fila visual
+1469009682;norte;grafito;apartments;0;8.5;1/2/3;0.9812;-0.0;0.715;0.724;110.7;78.57;4;estadistico
+1469009683;norte;grafito;apartments;0;8.5;1/2/3;0.9831;0.0;0.766;0.648;113.0;78.81;4;estadistico
+1469009684;norte;grafito;apartments;0;8.5;1/2/3;0.9841;-0.0;;;;78.32;5;fila visual
+1469009685;norte;grafito;apartments;0;8.5;;0.8861;-0.0;0.843;0.78;104.2;79.01;0;estadistico
+1469009692;este;claro;apartments;0;8.5;;0.8333;0.0;0.75;0.928;170.2;101.34;0;estadistico
+1469009693;este;claro;apartments;0;8.5;;0.8179;-0.0;0.701;0.771;172.3;102.93;0;estadistico
+1469009694;este;claro;apartments;0;8.5;;0.8313;0.0;0.615;0.774;173.3;101.79;0;estadistico
+1469009695;este;claro;apartments;0;8.5;;0.8246;0.0;0.658;0.87;174.7;102.79;0;estadistico
+1469009696;este;claro;apartments;0;8.5;;0.8301;0.0;0.686;0.835;174.7;101.84;0;estadistico
+1469009697;este;claro;apartments;0;8.5;;0.823;0.0;0.763;0.923;176.8;102.84;0;estadistico
+1469009698;este;claro;apartments;0;8.5;1/2;0.9887;0.0;0.691;0.881;176.7;124.93;3;estadistico
+1469009699;este;claro;apartments;0;8.5;1/2;0.9811;-0.0;0.749;0.723;170.0;125.36;2;estadistico
+1469009700;este;claro;apartments;0;8.5;;0.8305;0.0;;;;101.87;0;fila visual
+1469009701;este;claro;apartments;0;8.5;;0.8209;0.0;0.765;0.895;180.0;102.85;0;estadistico
+1469009702;este;claro;apartments;0;8.5;1/2;0.9863;-0.0;0.721;0.673;163.0;124.37;2;estadistico
+1469009703;este;claro;apartments;0;8.5;1/2;0.979;0.0;0.668;0.923;180.0;125.17;3;estadistico
+1469009704;este;claro;apartments;0;8.5;1/2;0.991;-0.0;0.742;0.766;176.3;124.04;3;estadistico
+1469009705;este;claro;apartments;0;8.5;1/2;0.9895;0.0;0.575;0.727;171.3;150.76;2;estadistico
+1469009706;este;claro;apartments;0;8.5;2/3;0.9603;0.0;0.765;0.846;179.0;86.18;2;estadistico
+1469009707;este;claro;apartments;0;8.5;2/3;0.9714;0.0;0.693;0.858;180.0;86.46;2;estadistico
+1469009708;este;claro;apartments;0;8.5;2/3;0.9639;0.0;0.781;0.826;175.0;86.19;2;estadistico
+1469009709;este;claro;apartments;0;8.5;;0.9825;-0.0;0.695;0.822;176.0;86.41;0;estadistico
+1469009710;este;claro;apartments;0;8.5;1/2;0.9934;-0.0;0.599;0.855;171.3;149.42;3;estadistico
+1469009711;este;claro;apartments;0;8.5;1/2;0.9864;-0.0;0.612;0.828;170.7;149.21;3;estadistico
+1469009712;este;claro;apartments;0;8.5;1/2;0.9871;0.0;0.618;0.794;171.3;123.97;2;estadistico
+1469009713;este;claro;apartments;0;8.5;1/2;0.9907;0.0;0.542;0.919;173.0;124.29;2;estadistico
+1469009714;este;claro;apartments;0;8.5;1/2/3;0.9852;0.0;0.763;0.767;172.7;86.43;6;estadistico
+1469009715;este;claro;apartments;0;8.5;1/2/3;0.9795;-0.0;0.708;0.89;175.0;86.11;5;estadistico
+1469009716;este;claro;apartments;0;8.5;;0.828;0.0;0.595;0.845;174.0;101.84;0;estadistico
+1469009717;este;claro;apartments;0;8.5;;0.829;-0.0;0.709;0.961;178.0;101.49;0;estadistico
+1469009718;este;claro;apartments;0;8.5;;0.8316;0.0;0.799;0.932;176.7;101.75;0;estadistico
+1469009719;este;claro;apartments;0;8.5;;0.8331;-0.0;0.734;0.956;177.3;101.64;0;estadistico
+1469009720;este;claro;apartments;0;8.5;;0.8194;-0.0;0.519;0.927;176.7;101.85;0;estadistico
+1469009721;este;claro;apartments;0;8.5;;0.829;0.0;;;;101.48;0;fila visual
+1469009723;este;claro;apartments;0;8.5;;0.8322;0.0;0.694;0.866;174.0;101.41;0;estadistico
+1469009724;este;claro;apartments;0;8.5;;0.8232;-0.0;0.614;0.85;172.3;101.84;0;estadistico
+1469009726;este;claro;apartments;0;8.5;;0.8251;-0.0;0.707;0.962;178.0;101.84;0;estadistico
+1469009727;este;claro;apartments;0;8.5;;0.7871;0.0;0.563;0.835;168.3;101.46;0;estadistico
+1469009728;este;claro;apartments;0;8.5;;0.8331;0.0;0.723;0.714;172.3;101.59;0;estadistico
+1469009729;este;claro;apartments;0;8.5;;0.8224;0.0;0.724;0.769;178.2;101.76;0;estadistico
+1469009730;este;claro;apartments;0;8.5;1/2/3;0.9781;0.0;0.995;0.75;154.3;107.12;4;estadistico
+1469009731;este;claro;apartments;0;8.5;1/2/3;0.9722;-0.0;0.995;0.791;175.0;105.19;4;estadistico

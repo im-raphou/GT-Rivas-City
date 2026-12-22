@@ -1,0 +1,12 @@
+# Sector 01 · Plaza de la Constitución
+447 registros de edificio del modelo y 52 cubiertas aparte. Esta tanda no completa el sector; las fichas separan el exterior contrastado de las medidas estimadas.
+
+| Elemento | Ancla | Contraste / representación | Pendiente |
+| --- | --- | --- | --- |
+| Servicios Administrativos | OSM w266311885 | [Foto municipal del cuerpo de terracota y el zócalo](https://www.rivasciudad.es/equipamiento/concejalia-de-innovacion-y-modernizacion/). Losas en hileras, ventilaciones, lamas, paños de piedra y ventanal inferior. | Dimensiones de juntas, composición de las fachadas laterales y número exacto de módulos no levantados. |
+| Alcaldía de la plaza | OSM w658268332 | [Vista desde la plaza](https://www.telemadrid.es/noticias/madrid/Rivas-convoca-a-5000-mayores-para-que-opinen-sobre-los-planes-municipales-0-2658934130--20240408072857.html): dos caras de reloj visibles, tres banderas, banda acristalada principal y franja alta estrecha. | Medidas y número de paños del lado no visible. No confundir con la Casa Consistorial histórica del Casco. |
+| Pilar Bardem · taquilla | OSM w266311886 | [Revista municipal, abril 2026](https://www.rivasciudad.es/wp-content/uploads/2026/03/RDRC-Abril-2026.pdf#page=67): rótulo naranja, interfonos, acceso acristalado y pilares. | No se ha medido el ancho de cada vano ni se añade interior nuevo. |
+| BicinRivas 04 y 17 | OSM [n2732480690](https://www.openstreetmap.org/node/2732480690), [n11494439496](https://www.openstreetmap.org/node/11494439496) | Los puntos OSM dan posición y capacidad de diez plazas cada uno. [Directorio municipal](https://todoenrivas.rivasciudad.es/es/shops/bicin-rivas-plaza-de-la-constitucion) confirma la estación de la plaza, no se usa su pin como coordenada exacta. | Orientación y tipo de anclaje aproximados. |
+| Otros objetos de calle | OSM [n12308286715](https://www.openstreetmap.org/node/12308286715), [n12467277129](https://www.openstreetmap.org/node/12467277129), [n13696117214](https://www.openstreetmap.org/node/13696117214), [n12467226392](https://www.openstreetmap.org/node/12467226392) | Contenedores y papelera canina; solo se renderiza una pieza si su huella cabe sobre el lugar documentado sin cruzar calzada, edificios ni huecos. | Fotografías de modelo y orientación. Las piezas no comprobadas se omiten, no se desplaza el punto para hacerlas encajar. |
+
+Crédito cartográfico: © OpenStreetMap contributors, ODbL. La geometría y los materiales del juego son originales. Las fotos externas son únicamente referencias, no forman parte del juego.

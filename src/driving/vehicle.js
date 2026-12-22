@@ -15,7 +15,7 @@ function loadVehicle(id){
 loadVehicle('hatch');
 let drivingCar=false,carSpeed=0,carYaw=0,carTrack=null,tunnelChoice=0;
 let roadLayer='ground',velocityX=0,velocityZ=0,slipMps=0,lastSkid=null,skidIndex=0,skidCount=0,firstCarCam=true;
-let carAir=null,airCooldown=0;
+let carAir=null,airCooldown=0,carRollover=null;
 const VEHICLE_GRAVITY=9.81;
 let physics=RivasTires.init(),carMode=0,lastSurface='ASFALTO',chassisPitch=0,chassisRoll=0,lastCollision=false;
 const contactMap=document.createElement('canvas');contactMap.width=contactMap.height=512;
@@ -31,7 +31,7 @@ function roadGrip(x,z,layer){
  return {g:.89,name:'PAVIMENTO'};
 }
 function yAtWheel(x,z){
- if(roadLayer==='ground')return espiralRingHeight(x,z)??(heightAt(x,z)+curbGrid.rise(x,z));
+ if(roadLayer==='ground')return espiralRingHeight(x,z)??(heightAt(x,z)+wheelCurbHeight(x,z));
  if(roadLayer==='parking')return parking.floor(parking.near(x,z).s);
  const r=routeById[roadLayer],hit=nearestRoute(r,x,z);
  return atRoute(r,hit.s,clampN(hit.side,-r.width*.55,r.width*.55)).y;
@@ -53,8 +53,8 @@ function nextVehicleView(){
 function verticalResponse(dt,fx,fz){
  const rx=Math.cos(carYaw),rz=-Math.sin(carYaw),tune=garage.tuning();
  if(carAir){
-  chassisPitch=mixR(chassisPitch,clampN(Math.atan2(carAir.vy,Math.max(3,Math.abs(carSpeed))),-.42,.42),1-Math.exp(-dt*6.2));
-  chassisRoll*=Math.exp(-dt*5);chassis.rotation.set(chassisPitch,0,chassisRoll,'YXZ');
+  chassisPitch=mixR(chassisPitch,clampN(Math.atan2(carAir.vy,Math.max(3,Math.abs(carSpeed)))+(carAir.pose?.pitch??0),-.43,.43),1-Math.exp(-dt*6.2));
+  chassisRoll=mixR(chassisRoll,carAir.pose?.roll??0,1-Math.exp(-dt*5));chassis.rotation.set(chassisPitch,0,chassisRoll,'YXZ');
   chassis.position.y*=Math.exp(-dt*8);
   for(const w of wheels){
    const k=w.userData,target=k.base-.14;
@@ -81,7 +81,9 @@ function verticalResponse(dt,fx,fz){
   }else{rear+=y*.5;}
   if(k.x<0)left+=y*.5;else right+=y*.5;
   ground+=y*.25;
-  k.spin-=carSpeed/k.base*dt;k.spinner.rotation.x=k.spin;
+  const powered=carModelId==='hatch'?k.z<0:carModelId==='gt'||carModelId==='coupe'?k.z>0:true;
+  const spin=powered?(physics.burnout||0)*42:0;
+  k.spin-=(carSpeed/k.base+spin)*dt;k.spinner.rotation.x=k.spin;
  }
  chassisPitch=mixR(chassisPitch,clampN(Math.atan2(front-rear,carModel.spec.wheelbase)+physics.fx*.005,-.73,.73),1-Math.exp(-dt*11));
  chassisRoll=mixR(chassisRoll,clampN(Math.atan2(right-left,carModel.spec.width*.89)-physics.fy*.010,-.42,.42),1-Math.exp(-dt*10));
@@ -112,54 +114,85 @@ const skidMesh=new T.Mesh(skidGeo,new T.ShaderMaterial({
 skidMesh.name='Huellas · contacto trasero';
 skidMesh.onBeforeRender=()=>{skidUniforms.clock.value=performance.now()*.001;};
 skidMesh.frustumCulled=false;scene.add(skidMesh);
-function clearMotion(){carAir=null;airCooldown=0;carSpeed=velocityX=velocityZ=slipMps=0;lastSkid=null;physics=RivasTires.init(carYaw);lastCollision=false;
+function clearMotion(){carAir=null;airCooldown=0;carRollover=null;car.rotation.x=car.rotation.z=0;carSpeed=velocityX=velocityZ=slipMps=0;lastSkid=null;physics=RivasTires.init(carYaw);lastCollision=false;
  chassisPitch=chassisRoll=0;chassis.rotation.set(0,0,0);chassis.position.y=0;
  for(const w of wheels){w.userData.y=w.userData.base;w.userData.v=0;w.position.y=w.userData.base;w.rotation.y=0;}
 }
+// Owned car belongs to the world, independently of the first-person actor.
+let carPlaced=false, parkedLayer='ground';
 function setDriving(flag){
- drivingCar=flag;car.visible=flag;
+ if(!flag&&drivingCar){
+  parkedLayer=roadLayer;
+  car.position.copy(carPos);car.rotation.y=carYaw;
+ }
+ drivingCar=flag;car.visible=carPlaced;
  document.body.classList.toggle('driving',flag);
- const b=$('#carToggle');b.setAttribute('aria-pressed',String(flag));b.textContent=flag?'SALIR DEL COCHE':'COCHE';
+ const b=$('#carToggle');b.setAttribute('aria-pressed',String(flag));b.textContent=flag?'SALIR DEL COCHE':carPlaced?'SUBIR AL COCHE':'COCHE';
  if(!flag){carTrack=null;roadLayer='ground';if(cam.fov!==68){cam.fov=68;cam.updateProjectionMatrix();}clearMotion();$('#carInfo').textContent='';}
  else firstCarCam=true;
+ renderKey='';renderer.shadowMap.needsUpdate=true;
 }
 function riding(pos,yaw){
  if(noCarStair(pos[0],pos[1],1.2)){const q=landing(pos[0],pos[1],true);if(!q)return;pos=q;}
- carPos.set(pos[0],heightAt(pos[0],pos[1]),pos[1]);carYaw=yaw;clearMotion();setDriving(true);
+ carPos.set(pos[0],heightAt(pos[0],pos[1]),pos[1]);carYaw=yaw;carPlaced=true;clearMotion();setDriving(true);
 }
 function surfaceDestination(pos){
  if(noCarStair(pos[0],pos[1],1.2)){const q=landing(pos[0],pos[1],true);if(!q)return;pos=q;}
  roadLayer='ground';carTrack=null;firstCarCam=true;clearMotion();
  carPos.set(pos[0],heightAt(pos[0],pos[1]),pos[1]);
 }
+function doorLandings(layer){
+ const out=[],c=Math.cos(carYaw),s=Math.sin(carYaw),here=[carPos.x,carPos.z];
+ for(const sign of [-1,1])for(const extra of [.59,.83]){
+  const side=(carModel.spec.width*.5+extra)*sign;
+  const x=here[0]+c*side-s*.28,z=here[1]-s*side-c*.28;
+  const nav=navigation(x,z,layer,carPos.y,.32,here);
+  if(nav&&nav.layer===layer&&Math.abs(nav.y-carPos.y)<.64)out.push({x,z,y:nav.y});
+ }
+ return out;
+}
+function parkedBlocks(x,y,z,layer){
+ if(!carPlaced||drivingCar||Math.abs(y-carPos.y)>.80)return false;
+ const dx=x-carPos.x,dz=z-carPos.z;
+ if(Math.abs(dx)>4||Math.abs(dz)>4)return false;
+ const c=Math.cos(carYaw),s=Math.sin(carYaw);
+ return Math.abs(dx*c-dz*s)<carModel.spec.width*.47+.23&&Math.abs(dx*s+dz*c)<carModel.spec.length*.455+.23;
+}
 function leaveCar(){
  if(carAir){announce('Espera a aterrizar.');return;}
- const here=carPos.clone(),layer=roadLayer;
- setDriving(false);
- if(layer!=='ground'){
-  walkLayer=layer;cam.position.set(here.x,here.y+1.72,here.z);
- }else{
-  const side=[here.x+Math.cos(carYaw)*1.6,here.z-Math.sin(carYaw)*1.6];
-  const pos=landing(...side)||landing(here.x,here.z)||spawn;
-  walkLayer='ground';cam.position.set(pos[0],heightAt(...pos)+1.72,pos[1]);
- }
- yaw=carYaw;pitch=-.04;announce('A pie');
+ if(carRollover){announce('Coche volcado. Reinicia para volver a conducir.');return;}
+ if(Math.hypot(velocityX,velocityZ)>.85||Math.abs(carSpeed)>.85){announce('Detén el coche para bajar.');return;}
+ const layer=roadLayer,p=doorLandings(layer)[0];
+ if(!p){announce('No hay espacio junto a las puertas.');return;}
+ setDriving(false);footJump.reset();
+ walkLayer=layer;cam.position.set(p.x,p.y+1.72,p.z);
+ yaw=carYaw;pitch=-.04;announce('A pie · el coche se queda aquí');
 }
 function toggleCar(){
- if(!active)return;
+ if(!active||cameraMode||garage.on||RivasInterior.active||commerce.isOpen)return;
  if(drivingCar){leaveCar();return;}
- unlock();keys.clear();setMap(false);setAerial(false);
+ if(footJump.airborne){announce('Aterriza antes de subir.');return;}
  const level=walkLayer;
- if(level.startsWith('hall')||level.startsWith(puebloMetroSite.id)||level==='piruliWalk'||level==='bellaWalk'){announce('La pasarela es peatonal');return;}
- if(level!=='ground'){
-  riding([cam.position.x,cam.position.z],yaw);roadLayer=level;
-  if(level==='parking'){carPos.y=parking.floor(parking.near(carPos.x,carPos.z).s);return;}
-  const r=routeById[level],n=nearestRoute(r,carPos.x,carPos.z);carPos.y=atRoute(r,n.s,n.side).y;
-  return;
+ if(carPlaced){
+  const from=[cam.position.x,cam.position.z],y=cam.position.y-1.72;
+  const reachable=level===parkedLayer&&Math.abs(carPos.y-y)<.75&&doorLandings(parkedLayer).some(p=>{
+   if(Math.hypot(p.x-from[0],p.z-from[1])>1.45)return false;
+   for(let f=.25;f<=.75;f+=.25){
+    const x=mixR(from[0],p.x,f),z=mixR(from[1],p.z,f);
+    const floor=navigation(x,z,level,y,.32,from);
+    if(!floor||floor.layer!==level||parkedBlocks(x,floor.y,z,level))return false;
+   }
+   return true;
+  });
+  if(!reachable){announce('Acércate a una puerta de tu coche.');return;}
+  unlock();keys.clear();setMap(false);setAerial(false);
+  roadLayer=parkedLayer;setDriving(true);
+  announce('Al volante · conserva tu coche y sus mejoras');return;
  }
- if(noCarStair(cam.position.x,cam.position.z,1.1)){announce('La escalinata es peatonal');return;}
+ if(level!=='ground'||noCarStair(cam.position.x,cam.position.z,1.1)){announce('Ve a la calle para sacar el coche por primera vez.');return;}
  const pos=landing(cam.position.x,cam.position.z,true);if(!pos)return;
- riding(pos,yaw);announce('W/S acelera o frena · A/D gira · Espacio derrapa');
+ unlock();keys.clear();setMap(false);setAerial(false);
+ riding(pos,yaw);announce('W/S acelera o frena · A/D gira · W + Espacio al parar prepara la salida');
 }
 function enterApproach(r,s,label){
  unlock();keys.clear();setMap(false);setAerial(false);
@@ -176,7 +209,7 @@ function jumpBridge(){
  if(!active)return;
  enterApproach(overpass,overpass.start-6,'Paso elevado de la A-3 · dirección libre');
 }
-const collisionAudit={contacts:0,slides:0,escapes:0,separations:0};
+const collisionAudit={contacts:0,slides:0,escapes:0,separations:0,trafficContacts:0};
 function footprintDepth(x,z,dir,nav){
  const u=Math.sin(dir),v=Math.cos(dir);
  let depth=0;
@@ -204,7 +237,7 @@ function footprintDepth(x,z,dir,nav){
   const localPitch=Math.abs(front+back)<.18&&Math.abs(front-back)>.90&&Math.max(Math.abs(front),Math.abs(back))<1.29?(front-back)/2.50:0;
   for(const [j,side] of [[1.14,0],[-1.06,0],[0,.66],[0,-.66],[.94,.56],[.94,-.56],[-.91,.56],[-.91,-.56]]){
    const X=x-u*j+v*side,Z=z-v*j-u*side;
-   if(!clear(X,Z)||noCarStair(X,Z,.25)||mallCourtyard.contains(X,Z,.08))depth+=1;
+   if(!clear(X,Z,true)||noCarStair(X,Z,.25)||mallCourtyard.contains(X,Z,.08))depth+=1;
    else if(Math.abs(heightAt(X,Z)-H0-j*localPitch)>.79)depth+=(Math.abs(heightAt(X,Z)-H0-j*localPitch)-.79)*2.5;
   }
   return depth;
@@ -217,21 +250,43 @@ function footprintDepth(x,z,dir,nav){
  return depth;
 }
 function trafficDepth(x,y,z,dir,layer){return layer==='parking'?{depth:0,x:0,z:0}:AmbientTraffic.contact(x,y,z,dir);}
-function driveContact(oldX,oldY,oldZ,oldYaw,X,Z,heading,vx,vz,throttle,steering,dt){
+function driveContact(oldX,oldY,oldZ,oldYaw,X,Z,heading,vx,vz,throttle,steering,dt,airY=null){
  const layer=roadLayer,at=[oldX,oldZ],base={layer,y:oldY};
  let baseS,baseA;
  const probe=(x,z,dir,recover)=>{
   const nav=navigation(x,z,layer,oldY,.69,at);if(!nav)return null;
-  const sd=footprintDepth(x,z,dir,nav),ad=trafficDepth(x,nav.y,z,dir,nav.layer).depth;
+  const sd=footprintDepth(x,z,dir,nav),ad=trafficDepth(x,airY===null?nav.y:Math.max(nav.y,airY),z,dir,nav.layer).depth;
   if(sd<.0005&&ad<.0005)return {x,z,dir,nav};
   if(!recover)return null;
   baseS??=footprintDepth(oldX,oldZ,oldYaw,base);
-  baseA??=trafficDepth(oldX,oldY,oldZ,oldYaw,layer);
+  baseA??=trafficDepth(oldX,carAir?.y??oldY,oldZ,oldYaw,layer);
   const terrainImproves=sd<.0005||(baseS>.0005&&sd<baseS-.0001);
   const trafficImproves=ad<.0005||(baseA.depth>.0005&&ad<baseA.depth-.00002);
   return terrainImproves&&trafficImproves?{x,z,dir,nav,escape:true}:null;
  };
  const move=probe(X,Z,heading,false);if(move)return {...move,vx,vz};
+ const target=navigation(X,Z,layer,oldY,.69,at);
+ if(target&&layer!=='parking'){
+  const contact=trafficDepth(X,airY===null?target.y:Math.max(target.y,airY),Z,heading,target.layer);
+  if(contact.depth>=.0005&&footprintDepth(X,Z,heading,target)<.0005){
+   baseA=trafficDepth(oldX,carAir?.y??oldY,oldZ,oldYaw,layer);
+   const response=RivasAirContact.settle(vx,vz,contact.x,contact.z);
+   if(baseA.depth<.0005){
+    // Find the contact edge rather than rotating the displacement into a bounce.
+    let lo=0,hi=1,safe={x:oldX,z:oldZ,dir:oldYaw,nav:base};
+    const delta=Math.atan2(Math.sin(heading-oldYaw),Math.cos(heading-oldYaw));
+    for(let i=0;i<7;i++){
+     const t=(lo+hi)*.5,p=probe(mixR(oldX,X,t),mixR(oldZ,Z,t),oldYaw+delta*t,false);
+     if(p){lo=t;safe=p;}else hi=t;
+    }
+    collisionAudit.contacts++;collisionAudit.trafficContacts++;
+    AmbientTraffic.impact(contact.vehicle,response.impact);
+    return {...safe,vx:response.vx,vz:response.vz,traffic:true};
+   }
+   // An NPC already overlapping can still be escaped via decreasing-depth probes.
+   AmbientTraffic.impact(contact.vehicle,response.impact);
+  }
+ }
  // Keep the low-speed turning behaviour of the parking manoeuvres. For braking/reverse
  // use the contact solver below, including reduced overlap as a valid way out.
  if(layer==='parking'&&throttle>=0){
@@ -243,7 +298,7 @@ function driveContact(oldX,oldY,oldZ,oldYaw,X,Z,heading,vx,vz,throttle,steering,
  collisionAudit.contacts++;
  // Keep steering where it fits, but don't commit a heading that puts a corner in the obstacle.
  const correction=probe(X,Z,oldYaw,true)||probe(X,Z,oldYaw+ang*.35,true);
- if(correction)return {...correction,vx:vx*.87,vz:vz*.87,slide:true};
+ if(correction)return {...correction,vx:vx*.94,vz:vz*.94,slide:true};
  const moves=[];
  if(d>.00001){
   // Tangents around a corner, then conservative axial slide. Never add movement through a solid collider.
@@ -262,7 +317,7 @@ function driveContact(oldX,oldY,oldZ,oldYaw,X,Z,heading,vx,vz,throttle,steering,
   const p=probe(oldX+u,oldZ+v,heading,true)||probe(oldX+u,oldZ+v,oldYaw,true);
   if(p)return {...p,vx:u/dt*.82,vz:v/dt*.82,slide:true};
  }
- baseA??=trafficDepth(oldX,oldY,oldZ,oldYaw,layer);
+ baseA??=trafficDepth(oldX,carAir?.y??oldY,oldZ,oldYaw,layer);
  if(throttle&&baseA.depth>.0005){
   const k=Math.min(.031,.012+baseA.depth*.022),p=probe(oldX+baseA.x*k,oldZ+baseA.z*k,oldYaw,true);
   if(p){collisionAudit.separations++;return {...p,vx:0,vz:0};}
@@ -332,7 +387,53 @@ function crestRelease(x,z,y,ux,uz,speed){
  }
  return {vy,grade,curvature};
 }
+const roofContactProbe=new T.Vector3();
+function placeSettledWreck(){
+ const {width:w,roof,length:L,cab,hood,tail}=carModel.spec;
+ const ux=Math.cos(carYaw),uz=-Math.sin(carYaw),fx=-Math.sin(carYaw),fz=-Math.cos(carYaw);
+ const x=carPos.x,z=carPos.z,h=(dx,dz)=>yAtWheel(x+dx,z+dz);
+ const pitch=clampN(Math.atan2(h(fx*L*.34,fz*L*.34)-h(-fx*L*.34,-fz*L*.34),L*.68),-.75,.75);
+ const bank=clampN(Math.atan2(h(ux*w*.38,uz*w*.38)-h(-ux*w*.38,-uz*w*.38),w*.76),-.9,.9);
+ car.rotation.set(pitch,carYaw,carRollover.angle+bank,'YXZ');
+ // The overturned collider rests on translated roof/body support points,
+ // not just on the terrain directly below the car's centre.
+ const points=[[roof,cab[1],cab[2],w*.37],[hood,-L*.48,cab[1],w*.44],[tail,cab[2],L*.48,w*.44]];
+ let y=-Infinity;
+ for(const [height,a,b,width] of points)for(const p of [-width,width,0])for(const q of [a,b,(a+b)*.5]){
+  roofContactProbe.set(p,height,q).applyEuler(car.rotation);
+  y=Math.max(y,h(roofContactProbe.x,roofContactProbe.z)-roofContactProbe.y);
+ }
+ car.position.y=y+.025;
+}
+function advanceRollover(dt){
+ const state=RivasRollover.step(carRollover,dt);
+ velocityX*=Math.exp(-dt*(state.settled?14:3.1));velocityZ*=Math.exp(-dt*(state.settled?14:3.1));
+ const x=carPos.x+velocityX*dt,z=carPos.z+velocityZ*dt;
+ const nav=navigation(x,z,'ground',carPos.y,.69,[carPos.x,carPos.z]);
+ if(nav?.layer==='ground'&&footprintDepth(x,z,carYaw,nav)<.0005&&AmbientTraffic.contact(x,nav.y,z,carYaw).depth<.0005)
+  carPos.set(x,nav.y,z);
+ else {velocityX=velocityZ=0;}
+ carSpeed=Math.hypot(velocityX,velocityZ);
+ car.rotation.set(0,carYaw,state.angle,'YXZ');
+ // Lift around the shell's centre and let the roof come to ground, not through it.
+ car.position.copy(carPos);car.position.y+=Math.abs(Math.sin(state.angle))*carModel.spec.width*.49+
+   (1-Math.cos(state.angle))*carModel.spec.roof*.46;
+ if(state.settled)placeSettledWreck();
+ chassis.rotation.set(0,0,0);chassis.position.y=0;
+ for(const w of wheels){
+  const k=w.userData;w.position.set(k.x,k.base,k.z);w.rotation.set(0,0,0);
+ }
+ const fx=-Math.sin(carYaw),fz=-Math.cos(carYaw);
+ const x0=carPos.x-fx*6.2,z0=carPos.z-fz*6.2;
+ const a=1-Math.exp(-dt*10);
+ cam.position.set(mixR(cam.position.x,x0,a),mixR(cam.position.y,Math.max(carPos.y+3.1,heightAt(x0,z0)+1.85),a),mixR(cam.position.z,z0,a));
+ cam.lookAt(car.position.x,car.position.y+.55,car.position.z);
+ physics.rpm=890;physics.drifting=false;lastSkid=null;
+ vehicleFX.tick(dt,{brake:true});
+ $('#carInfo').textContent=state.settled?'VOLCADO · R / VOLVER A LA PLAZA':'VOLCANDO';
+}
 function carStep(dt){
+ if(carRollover){advanceRollover(dt);return;}
  const { throttle, steering, hand }=drivingInputs();
  airCooldown=Math.max(0,airCooldown-dt);const wasAir=carAir!==null,previousLayer=roadLayer,oldGround=wasAir?carAir.ground:carPos.y;
  const oldYaw=carYaw,mag=Math.hypot(velocityX,velocityZ),fx0=-Math.sin(carYaw),fz0=-Math.cos(carYaw);
@@ -343,12 +444,19 @@ function carStep(dt){
  const tune=garage.tuning(),outside=roadLayer!=='parking';
  const maneuver=!outside||(mag<8&&carPos.x>-75&&carPos.x<165&&carPos.z>-80&&carPos.z<65&&parking.apertures.some(q=>q.some(p=>Math.hypot(p[0]-carPos.x,p[1]-carPos.z)<7)));
  if(!wasAir)RivasTires.step(physics,{throttle,turn:steering,hand,grip:grip*(outside?tune.traction:1),slope,mode:carMode,motor:tune.motor,model:tune.model,brakes:tune.brakes,suspension:tune.suspension,parking:!outside,maneuver,loose:surface.loose===true},dt);
- else {physics.vx*=Math.exp(-dt*.035);physics.vz*=Math.exp(-dt*.035);physics.yawRate=0;physics.drifting=false;physics.fx=physics.fy=0;}
+ else {
+  carAir.pose??=RivasAirContact.init(carYaw);
+  const turn=RivasAirContact.tilt(carAir.pose,steering,throttle,dt);
+  physics.vx*=Math.exp(-dt*.035);physics.vz*=Math.exp(-dt*.035);
+  physics.yaw=turn;physics.yawRate=carAir.pose.yawRate;
+  physics.drifting=false;physics.fx=physics.fy=0;
+ }
  carYaw=physics.yaw;velocityX=physics.vx;velocityZ=physics.vz;
  // Keep tight underground bays manageable, without a hidden top-speed cap on streets.
  if(roadLayer==='parking'){const v=Math.hypot(velocityX,velocityZ);if(v>7){velocityX*=7/v;velocityZ*=7/v;}}
  const targetYaw=carYaw,x=carPos.x+velocityX*dt,z=carPos.z+velocityZ*dt;
- let hit=driveContact(carPos.x,oldGround,carPos.z,oldYaw,x,z,targetYaw,velocityX,velocityZ,wasAir?0:throttle,wasAir?0:steering,dt);
+ const airY=wasAir?carAir.y+carAir.vy*dt-.5*VEHICLE_GRAVITY*dt*dt:null;
+ let hit=driveContact(carPos.x,oldGround,carPos.z,oldYaw,x,z,targetYaw,velocityX,velocityZ,wasAir?0:throttle,wasAir?0:steering,dt,airY);
  if(wasAir&&hit?.nav.layer!=='ground')hit=null;
  const moved=!!hit&&!hit.held;
  if(hit){
@@ -361,7 +469,7 @@ function carStep(dt){
  if(wasAir){
   const a=carAir,ground=hit?.nav.y??oldGround;
   a.ground=ground;a.time+=dt;
-  a.y+=a.vy*dt-.5*VEHICLE_GRAVITY*dt*dt;a.vy-=VEHICLE_GRAVITY*dt;
+  a.y=airY;a.vy-=VEHICLE_GRAVITY*dt;
   if(a.y<=ground){carAir=null;airCooldown=a.time>.14?.45:.06;carPos.y=ground;}
   else carPos.y=a.y;
  }else if(!airCooldown&&previousLayer==='ground'&&roadLayer==='ground'&&hit&&!hit.held&&!hit.slide&&!hit.escape){
@@ -369,12 +477,32 @@ function carStep(dt){
   if(v>=7){
    const takeoff=crestRelease(carPos.x,carPos.z,hit.nav.y,velocityX/v,velocityZ/v,v);
    if(takeoff){
-    carAir={ground:hit.nav.y,y:hit.nav.y+.010,vy:takeoff.vy,time:0};carPos.y=carAir.y;
+    carAir={ground:hit.nav.y,y:hit.nav.y+.010,vy:takeoff.vy,time:0,pose:RivasAirContact.init(carYaw)};carPos.y=carAir.y;
    }
   }
  }
  const fx=-Math.sin(carYaw),fz=-Math.cos(carYaw);
- lastCollision=!moved&&mag>.55;
+ if(!carAir&&!wasAir&&hit&&!hit.traffic&&roadLayer==='ground'&&mag>9){
+  const rx=Math.cos(carYaw),rz=-Math.sin(carYaw),side=velocityX*rx+velocityZ*rz;
+  if(Math.abs(side)>7.1){
+   const sx=Math.sign(side)*rx,sz=Math.sign(side)*rz,hl=carModel.spec.width*.49;
+   const near=yAtWheel(carPos.x+sx*hl,carPos.z+sz*hl),far=yAtWheel(carPos.x-sx*hl,carPos.z-sz*hl);
+   const shoulder=yAtWheel(carPos.x+sx*(hl+.52),carPos.z+sz*(hl+.52));
+   const bank=far-near,fall=Math.max(0,far-shoulder);
+   let roll=null;
+   if(bank>=.46&&fall>=.57){
+    const excess=near-shoulder-bank*.52/(2*hl),axle=carModel.spec.wheelbase*.47;
+    let axleBank=0;
+    for(const o of [-axle,axle]){
+     const x=carPos.x+fx*o,z=carPos.z+fz*o;
+     axleBank=Math.max(axleBank,yAtWheel(x-sx*hl,z-sz*hl)-yAtWheel(x+sx*hl,z+sz*hl));
+    }
+    roll=RivasRollover.trigger({sideSpeed:side,fall,bank,excess,axleBank,tall:carModelId==='offroad'?1:0});
+   }
+   if(roll){carRollover=roll;announce('¡Vuelco! R para reiniciar');advanceRollover(dt);return;}
+  }
+ }
+ lastCollision=!!hit?.traffic||!moved&&mag>.55;
  carSpeed=Math.hypot(velocityX,velocityZ)*Math.sign(velocityX*fx+velocityZ*fz||1);
  slipMps=Math.abs(velocityX*Math.cos(carYaw)-velocityZ*Math.sin(carYaw));
  if(roadLayer.startsWith('tunnel')||roadLayer===puebloLevels.id){
@@ -382,7 +510,7 @@ function carStep(dt){
  }else carTrack=null;
  const drifting=!carAir&&physics.drifting&&slipMps>1.45&&!lastCollision;
  markTyres(drifting,fx,fz,surface.loose===true);
- vehicleFX.tick(dt,{drift:drifting,dust:surface.loose===true,brake:throttle<0&&carSpeed>1.3||hand});
+ vehicleFX.tick(dt,{drift:drifting,burnout:physics.burnout>.10,frontDrive:carModelId==='hatch',dust:surface.loose===true,brake:throttle<0&&carSpeed>1.3||hand});
  car.position.copy(carPos);car.rotation.y=carYaw;
  verticalResponse(dt,fx,fz);
  let fovTarget=68;
@@ -417,5 +545,5 @@ function carStep(dt){
  }
  if(Math.abs(cam.fov-fovTarget)>.025){cam.fov=mixR(cam.fov,fovTarget,1-Math.exp(-dt*5.2));cam.updateProjectionMatrix();}
  firstCarCam=false;cam.lookAt(vehicleNear);
- $('#carInfo').textContent=Math.round(Math.abs(carSpeed)*3.6)+' km/h · '+carModel.spec.name+' · '+tune.motorName.toUpperCase()+' · '+(carSpeed<-.25?'R':'M'+(physics.gear+1))+(carAir?' · EN EL AIRE':roadLayer==='parking'?' · PARKING RIVAS CENTRO':carTrack?' · TÚNEL':roadLayer==='bridge'?' · PASO ELEVADO':drifting?' · DERRAPE':' · '+lastSurface);
+ $('#carInfo').textContent=Math.round(Math.abs(carSpeed)*3.6)+' km/h · '+carModel.spec.name+' · '+tune.motorName.toUpperCase()+' · '+(carSpeed<-.25?'R':'M'+(physics.gear+1))+(carAir?' · EN EL AIRE':physics.burnout>.1?' · QUEMANDO RUEDA':physics.launchGrip>.09?' · SALIDA':roadLayer==='parking'?' · PARKING RIVAS CENTRO':carTrack?' · TÚNEL':roadLayer==='bridge'?' · PASO ELEVADO':drifting?' · DERRAPE':' · '+lastSurface);
 }

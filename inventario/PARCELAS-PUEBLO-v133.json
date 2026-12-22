@@ -1,0 +1,15 @@
+{
+  "parcels": 18,
+  "supportedFootprints": 18,
+  "edges": 90,
+  "internalMeters": 322.08,
+  "outerMeters": 317.12,
+  "groundPieces": 33,
+  "area": 5777.29,
+  "additionalVolumeMasks": 74,
+  "referenceCandidates": 18,
+  "families": {
+    "Suiza": 10,
+    "Noruega": 8
+  }
+}

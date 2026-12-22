@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "desktop": 1,
+  "mobile": 2,
+  "motion": true,
+  "lights": true,
+  "onFoot": true,
+  "leave": true,
+  "solo": true,
+  "sockets": 2,
+  "errors": []
+}

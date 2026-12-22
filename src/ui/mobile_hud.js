@@ -21,7 +21,8 @@ if(touch){
   ['Rivas Centro',['mallNorth','mallDoor','lorcaFacade','hallWalk','northStairs','bambuDoor','rcParking']],
   ['Metro',['metro','metroPueblo','futura','viaductFutura','futuraLift']],
   ['Explorar',['grimeyVisit','commerce','facadeTour','portals','bellavista','bellaBridge','piruli','piruliWalk','h2o','santaMonica','school','sports','eco']],
-  ['Ajustes',['lighting','quality','sound','traffic','carMode','garage','photoBtn','aerial','citywide']]
+  ['Partida',['onlineMenu']],
+  ['Ajustes',['lighting','quality','sound','traffic','carMode','footView','garage','photoBtn','aerial','citywide']]
  ];
  for(const [label,ids] of sections){
   const detail=make('details','mobile-group'),summary=make('summary','',label),grid=make('div','mobile-grid');
@@ -78,6 +79,7 @@ if(touch){
   show(false);
  });
  resetBtn.addEventListener('click',()=>{reset();facility=null;clearGoal();jump=null;setMap(false);setAerial(false);});
+ for(const id of ['castanosJump','bohemiosJump','covibarJump','partijaJump','clarinJump'])$('#'+id).addEventListener('click',()=>show(false));
  $('#map').addEventListener('click',()=>{if(!navMode&&god&&jump&&performance.now()-jump.at<200)show(false);});
  document.body.classList.add('mobile-edition');
 }

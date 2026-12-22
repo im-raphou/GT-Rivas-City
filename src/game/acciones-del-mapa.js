@@ -78,8 +78,12 @@ mapEl.addEventListener('click', (e) => {
     announce('Ese punto queda fuera de este sector');
     return;
   }
+  goToMapPoint(x,z);
+});
+function goToMapPoint(x,z,label){
   if (navMode || !god) {
     setGoal([x, z]);
+    if(label)announce('Ruta marcada · '+label);
     return;
   }
   const point = landing(x, z, drivingCar);
@@ -97,8 +101,25 @@ mapEl.addEventListener('click', (e) => {
   cam.position.set(point[0], y + 1.72, point[1]);
   jump = { at: performance.now(), point };
   const distance = Math.hypot(point[0] - x, point[1] - z);
-  announce(distance > 0.05 ? 'Punto ocupado · aterrizaje en suelo libre' : 'Teletransporte completado');
-});
+  announce(label || (distance > 0.05 ? 'Punto ocupado · aterrizaje en suelo libre' : 'Teletransporte completado'));
+}
+const castanosMapPoint=pareadosStreetEdges.pos(0,310,0);
+const bohemiosMapPoint=fundMix(D.r[2038][0][0],D.r[2038][0][1],.46);
+const covibarMapPoint=[70.01,-1982.17]; // mapped Victoria Kent midpoint
+const partijaMapPoint=(()=>{const q=D.r.find(r=>r[3]==='Calle de Cazorla')[0];return fundMix(q[2],q[3],.48);})();
+const clarinMapPoint=fundMix(EXPANSION.r[919][0][4],EXPANSION.r[919][0][5],.5);
+for(const [id,p,label] of [['castanosJump',castanosMapPoint,'Calle de los Castaños · Los Almendros'],
+ ['bohemiosJump',bohemiosMapPoint,'Calle de los Bohemios · Los Almendros'],
+ ['covibarJump',covibarMapPoint,'Calle de Victoria Kent · Covibar'],
+ ['partijaJump',partijaMapPoint,'Calle de Cazorla · Partija'],
+ ['clarinJump',clarinMapPoint,'Avenida de Dolores Ibárruri · Clarín']]){
+ $('#'+id).addEventListener('click',()=>{
+  if(!active)return;
+  if(cityMap.active)cityMap.set(false);
+  goToMapPoint(...p,label);
+ });
+}
+
 $('#god').addEventListener('click', () => setGod(!god));
 // Exclusive, hand-checked Futura–Rivas Centro itinerary; no change to global OSM routing.
 const guidedBambu = (() => {

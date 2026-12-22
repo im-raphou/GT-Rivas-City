@@ -1,0 +1,30 @@
+{
+  "oeste": {
+    "mapFootprints": 10,
+    "parts": 45,
+    "levels": {
+      "1": 28,
+      "2": 10,
+      "3": 7
+    },
+    "mapArea": 1220.179,
+    "sourceArea": 1143.922,
+    "overlapFraction": 0.84127,
+    "outsideMapArea": 117.418,
+    "overlapBetweenParts": 0.003
+  },
+  "este": {
+    "mapFootprints": 8,
+    "parts": 29,
+    "levels": {
+      "1": 18,
+      "2": 8,
+      "3": 3
+    },
+    "mapArea": 761.021,
+    "sourceArea": 732.658,
+    "overlapFraction": 0.84524,
+    "outsideMapArea": 89.416,
+    "overlapBetweenParts": 0.0006
+  }
+}

@@ -11,8 +11,9 @@ const commerce=(()=>{
   other:['Servicios y alojamiento','#e0e0b5',/never/,'empresa local oficinas hotel servicios']
  };
  // Preserve the actual subtype as a search term without turning the field into a status assertion.
- const words={restaurant:'Restaurante',fast_food:'Comida rápida',cafe:'Cafetería',bar:'Bar',fuel:'Gasolinera',car_repair:'Taller',pharmacy:'Farmacia',dentist:'Dentista',hairdresser:'Peluquería',supermarket:'Supermercado',variety_store:'Bazar',convenience:'Alimentación',stationery:'Papelería',cinema:'Cine',sports_centre:'Polideportivo',fitness_centre:'Gimnasio',hotel:'Hotel',bakery:'Panadería',bicycle:'Bicicletas',car:'Concesionario',photo:'Fotografía',florist:'Floristería',clothes:'Moda',books:'Librería',pet:'Mascotas',bank:'Banco'};
- const all=COMMERCE.map(([id,n,key,sub,p])=>{const c=Object.keys(cats).find(k=>cats[k][2].test(sub))??(key==='shop'?'retail':'other');return{id,n,p,c,sub,tag:words[sub]||cats[c][0],q:fold([n,sub,words[sub],cats[c][0],cats[c][3]].join(' '))};});
+ const words={restaurant:'Restaurante',fast_food:'Comida rápida',cafe:'Cafetería',bar:'Bar',fuel:'Gasolinera',car_repair:'Taller',pharmacy:'Farmacia',dentist:'Dentista',hairdresser:'Peluquería',academy:'Academia',supermarket:'Supermercado',variety_store:'Bazar',convenience:'Alimentación',stationery:'Papelería',cinema:'Cine',sports_centre:'Polideportivo',fitness_centre:'Gimnasio',hotel:'Hotel',bakery:'Panadería',bicycle:'Bicicletas',car:'Concesionario',photo:'Fotografía',florist:'Floristería',clothes:'Moda',books:'Librería',pet:'Mascotas',bank:'Banco'};
+ const items=cirueloFront?[...COMMERCE,[cirueloFront.id,cirueloFront.name,"amenity","academy",cirueloFront.near]]:COMMERCE;
+ const all=items.map(([id,n,key,sub,p])=>{const c=Object.keys(cats).find(k=>cats[k][2].test(sub))??(key==='shop'?'retail':'other');return{id,n,p,c,sub,tag:words[sub]||cats[c][0],q:fold([n,sub,words[sub],cats[c][0],cats[c][3]].join(' '))};});
  const osmall=D.b.filter(b=>b[2]==='h2o'||b[2]==='mall');
  const css=document.createElement('style');css.textContent=`
  .directory{width:min(580px,calc(100vw - 20px));max-width:none;max-height:85dvh;margin:auto;padding:16px;border:1px solid #769481;border-radius:12px;background:#1a2a23;color:#f8efd9;font:500 14px system-ui;box-shadow:0 12px 55px #000b;overflow:auto;touch-action:pan-y}.directory::backdrop{background:#07120ccb}.directory form{display:grid;gap:12px}.directory h2,.directory p{margin:0}.directory h2{font-size:23px}.directory header,.directory .options{display:flex;align-items:center;justify-content:space-between;gap:10px}.directory input,.directory select,.directory button{min-height:44px;border:1px solid #698071;border-radius:6px;padding:8px 10px;background:#233b30;color:#f8efd9;font:inherit}.directory input{width:100%;font-size:16px}.directory button{cursor:pointer}.directory :focus-visible{outline:2px solid #ffd485;outline-offset:2px}.directory [data-close]{min-width:44px;font-size:23px}.directory small{color:#dbe5d6}.directory ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}.directory li button{position:relative;text-align:left;width:100%;display:grid;gap:3px;padding-left:28px}.directory li button::before{content:"";position:absolute;left:8px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--pin)}.directory a{color:#b6e4cc}.directory label{display:grid;gap:4px}.directory [aria-pressed=true]{background:#ffd485;color:#14251e}.commerce-open{touch-action:auto!important}`;
@@ -39,11 +40,11 @@ const commerce=(()=>{
  const mallExit=mall=>mall?.[2]==='h2o'?southLandmarks?.visitH2O:mall?.[2]==='mall'?municipal?.doors?.[0]?.pause:null;
  function pick(a){
   if(!a)return false;if(el.open)el.close();
-  const mall=osmall.find(b=>inside(...a.p,b[0])),target=mallExit(mall)??a.p;
+  const mall=osmall.find(b=>inside(...a.p,b[0])),shelf=a.id===cirueloFront?.id?cirueloFront.visit:null,target=shelf??mallExit(mall)??a.p;
   let p=landing(...target);
   if(!p){announce(a.n+' · no hay suelo libre próximo');return true;}
   if(navMode||!god){setGoal(p);return true;}
-  if(!mall){
+  if(!mall&&!shelf){
    const [x,z]=target,d=Math.atan2(p[1]-z,p[0]-x);
    outer:for(const r of [12,16,24,32])for(const ang of [0,.45,-.45,1.1,-1.1,2.1,-2.1,Math.PI]){
     const a=x+r*Math.cos(d+ang),b=z+r*Math.sin(d+ang);

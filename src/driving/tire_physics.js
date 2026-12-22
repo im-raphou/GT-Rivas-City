@@ -26,7 +26,7 @@ const RivasTires=(()=>{
   regente:[1.18,1.50,1.20,1.04,.94,1.20,1.07,1.10,.86,1.12,1.19,2.982,.39],
   offroad:[.92,1,.86,1.30,1,1.29,.94,1.01,1.22,.93,1.22]
  };
- function init(yaw=0){return {yaw,yawRate:0,vx:0,vz:0,turn:0,grip:1,handMix:0,load:0,fx:0,fy:0,slipF:0,slipR:0,speed:0,steer:0,gear:0,shift:0,rpm:890,drifting:false};}
+ function init(yaw=0){return {yaw,yawRate:0,vx:0,vz:0,turn:0,grip:1,handMix:0,load:0,fx:0,fy:0,slipF:0,slipR:0,speed:0,steer:0,gear:0,shift:0,rpm:890,drifting:false,burnout:0,launchGrip:0};}
  function tire(latRequest,longitudinal,capacity){
   const maxLat=Math.sqrt(Math.max(0,capacity*capacity-longitudinal*longitudinal));
   return Math.tanh(latRequest/Math.max(.15,maxLat))*maxLat;
@@ -50,6 +50,18 @@ const RivasTires=(()=>{
   const L=wheelbase,a=L*.475,b=L-a;
   // Engine, brake, aerodynamic drag, and slope in longitudinal coordinates.
   const engine=drive[input.motor]||drive[0],parking=!!input.parking,forward=Math.max(0,u),vTop=engine.top*top;
+  const launchAllowed=!parking&&!input.maneuver&&!input.loose;
+  const spin=launchAllowed&&input.hand&&throttle>.68&&mag<1.6;
+  if(spin){
+   st.burnout=mix(st.burnout,1,1-Math.exp(-dt*3.1));
+   st.launchGrip=0;st.gear=0;st.shift=0;st.turn*=Math.exp(-dt*8);
+   st.rpm=mix(st.rpm,4920,1-Math.exp(-dt*5.2));
+   st.vx*=Math.exp(-dt*14);st.vz*=Math.exp(-dt*14);st.yawRate*=Math.exp(-dt*12);
+   st.fx=st.fy=0;st.speed=Math.hypot(st.vx,st.vz);st.drifting=false;return st;
+  }
+  if(st.burnout>.06&&!input.hand&&launchAllowed&&throttle>.68&&mag<2)st.launchGrip=st.burnout*.78;
+  st.burnout=0;
+  st.launchGrip=launchAllowed&&throttle>.58?Math.max(0,st.launchGrip-dt):0;
   const roadFactor=input.loose?(loose===1?(.63+st.grip*.34):Math.min(1.02,(.63+st.grip*.34)*loose)):1;
   const gearSpeed=vTop*engine.ratios[st.gear];
   st.shift=Math.max(0,st.shift-dt);
@@ -58,9 +70,9 @@ const RivasTires=(()=>{
    else if(st.gear>0&&forward<vTop*engine.ratios[st.gear-1]*.77){st.gear--;st.shift=.10;}
   }
   const ratio=clamp(forward/(vTop*engine.ratios[st.gear]),0,1.04);
-  st.rpm=890+5900*ratio;
+  st.rpm=890+5900*ratio+2860*st.launchGrip;
   const traction=clamp(.34+st.grip*.66,.60,1.11);
-  const gearPush=(.91+.105*Math.sin(Math.PI*ratio));
+  const gearPush=(.91+.105*Math.sin(Math.PI*ratio))*(1+.31*st.launchGrip);
   const enginePush=Math.min(engine.launch*traction*launch,engine.power*power/Math.max(1,forward))*gearPush*roadFactor;
   const governed=vTop*(input.loose?(loose===1?.69+.20*st.grip:Math.min(.95,(.69+.20*st.grip)*(.5+loose*.5))):1);
   const governor=clamp((governed+.90-forward)/3.2,0,1);
@@ -78,7 +90,11 @@ const RivasTires=(()=>{
    if(u<-8.1)longitudinal=Math.max(longitudinal,-.9*(u+8.1));
   }
   // Space loads the rear brake but never commands reverse by itself.
-  longitudinal-=st.handMix*(2.15*Math.tanh(u*1.35)+.12*u);
+  const momentum=clamp((mag-3.8)/6.7,0,1)*(1-clamp(input.maneuver?1:0,0,1));
+  // Handbrake triggers slip primarily by reducing rear grip. At drift speed it
+  // should not also behave like dragging a locked second service brake.
+  const trail=1-momentum*(input.mode===1?.79:.52);
+  longitudinal-=st.handMix*trail*(2.15*Math.tanh(u*1.35)+.12*u);
   const transfer=clamp(-longitudinal*.024*weight*(1-suspension*.085),-.23,.25);
   st.load=mix(st.load,transfer,1-Math.exp(-dt*8));
   const inertia=1.34*inert,vDenom=Math.max(Math.abs(u),2.8);

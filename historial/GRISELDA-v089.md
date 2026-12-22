@@ -1,0 +1,5 @@
+# La Luna · Griselda Pascual · v0.89
+- El volumen macizo anterior omitía un anillo interior. Se restaura el patio con la geometría de [OpenStreetMap, relación 2657417](https://www.openstreetmap.org/relation/2657417), miembro interior 197906555. La huella exterior y la colisión existentes no cambian.
+- Las siete plantas se mantienen (ver v0.88). El patio, la piscina, la cubierta plana y el patrón de instalaciones se interpretan a partir de [IGN PNOA](https://pnoa.ign.es/), EPSG:25830, 453895,4469570,454040,4469730. No se incluyen las imágenes. Bandas de fachada y materiales estilizados, sin verificación de cada ventana ni de la ubicación de cada placa. [Contexto del VI Plan de Vivienda](https://emv.rivasciudad.es/noticias/casa-nueva-vida-nueva-mas-vivienda-publica/).
+- Patio residencial solo visible desde arriba: sin portales, interior, paso a través del edificio ni circulación privada.
+- Comprobación: ejecutar `pruebas/griselda-v089.cjs` en escritorio y móvil. Mantiene el chequeo de alturas v0.88 y añade rayos de escena sobre cubierta, patio y zonas de instalaciones.

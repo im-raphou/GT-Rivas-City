@@ -21,14 +21,18 @@ outsideTrees.forEach((_, i) =>
   leaves.setColorAt(i, new T.Color().setHSL(0.23 + (i % 7) * 0.012, 0.29, 0.49 + (i % 5) * 0.043))
 );
 scene.add(trunks, leaves);
+const furnitureYaw=new Map();
 function prop(points, geometry, color, offset, baseY, orientation = 0) {
   if (!points.length) return;
   const m = new T.InstancedMesh(geometry, mat(color), points.length);
   m.castShadow = true;
   m.receiveShadow = true;
-  points.forEach(([x, z], i) => {
-    let min = Infinity,
-      angle = 0;
+  points.forEach((point, i) => {
+    const [x,z]=point;
+    let angle=furnitureYaw.get(point);
+    if(angle===undefined){
+    let min = Infinity;
+    angle=0;
     for (const [q] of nearby)
       for (let j = 1; j < q.length; j++) {
         const [a, b] = q[j - 1],
@@ -44,6 +48,8 @@ function prop(points, geometry, color, offset, baseY, orientation = 0) {
           angle = -Math.atan2(dz, dx);
         }
       }
+    furnitureYaw.set(point,angle);
+    }
     tmp.rotation.set(0, angle + orientation, 0);
     tmp.position.set(
       x + offset[0] * Math.cos(angle) + offset[1] * Math.sin(angle),
@@ -69,6 +75,7 @@ const lampGlass = prop(lamps, new T.BoxGeometry(0.26, 0.08, 0.28), 0xffedce, [0,
 const labels = [
   ...D.poi,
   ...EXPANSION.poi,
+  ['PARQUE CHARLIE HEBDO', charlieHebdoPark.marker],
   ['A-3 · SALIDA 17 / RIVAS FUTURA', [1078.8, 1958.7]],
   ['M-823 · CRISTO DE RIVAS', outerBridges.cristoStart],
 ].map(([name, [x, z]]) => {
@@ -78,10 +85,10 @@ const labels = [
   $('#hud').append(el);
   return [el, new T.Vector3(x, 13 + heightAt(x, z), z)];
 });
-function pinLabels() {
+function pinLabels(camera=cam) {
   for (const [el, w] of labels) {
-    const dist = cam.position.distanceTo(w);
-    const p = w.clone().project(cam);
+    const dist = camera.position.distanceTo(w);
+    const p = w.clone().project(camera);
     el.hidden = dist > 185 || p.z < 0 || p.z > 1 || Math.abs(p.x) > 0.92 || Math.abs(p.y) > 0.7;
     if (!el.hidden) {
       el.style.left = ((p.x + 1) * innerWidth) / 2 + 'px';

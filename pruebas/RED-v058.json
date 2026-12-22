@@ -1,0 +1,603 @@
+{
+  "metodo": "Deduplicación por extremos idénticos; dobles calzadas se suman por separado. Sin inferencia de colisiones, firme visible ni conexiones funcionales. Pendiente del IGN BASE, no de la capa conducida: puentes, túneles, enlaces y correcciones locales pueden explicar alertas. Extensión aproximada por subtramo, no censal.",
+  "tramos_directos_entrada": 44313,
+  "tramos_directos_unicos": 44313,
+  "degenerados_en_entrada": 0,
+  "total_km_red_motorizada_ejes": 391.223,
+  "total_km_red_motorizada_ejes_dentro_extent_aprox": 391.223,
+  "grupos": {
+    "local": {
+      "m": 320924.26,
+      "m_eje_dentro_extent_aprox": 320924.26,
+      "ejes_con_tramo_nuevo": 2503,
+      "segmentos": 14982,
+      "muestras_pendiente": 34389,
+      "m_alerta_dem_18_pct": 635.64
+    },
+    "peatón/bici": {
+      "m": 386679.82,
+      "m_eje_dentro_extent_aprox": 386679.82,
+      "ejes_con_tramo_nuevo": 4661,
+      "segmentos": 23894,
+      "muestras_pendiente": 0
+    },
+    "pista": {
+      "m": 86574.1,
+      "m_eje_dentro_extent_aprox": 86574.1,
+      "ejes_con_tramo_nuevo": 207,
+      "segmentos": 3280,
+      "muestras_pendiente": 0
+    },
+    "principal": {
+      "m": 70298.29,
+      "m_eje_dentro_extent_aprox": 70298.29,
+      "ejes_con_tramo_nuevo": 453,
+      "segmentos": 2157,
+      "muestras_pendiente": 6928,
+      "m_alerta_dem_18_pct": 498.01
+    }
+  },
+  "alertas_dem_ejes": 68,
+  "alertas_dem_top": [
+    {
+      "grupo": "local",
+      "via": "Avenida de David Gistau",
+      "clase": "residential",
+      "dataset": "expansion",
+      "row": 351,
+      "osm": "1361926645",
+      "max_dem_pct": 41.15,
+      "x_z": [
+        -2311.81,
+        -1829.52
+      ],
+      "intervalo_m": 11.42
+    },
+    {
+      "grupo": "local",
+      "via": "(sin nombre)",
+      "clase": "unclassified",
+      "dataset": "expansion",
+      "row": 3371,
+      "osm": "767604392",
+      "max_dem_pct": 40.38,
+      "x_z": [
+        3038.94,
+        3713.63
+      ],
+      "intervalo_m": 10.41
+    },
+    {
+      "grupo": "local",
+      "via": "Calle de José Saramago",
+      "clase": "tertiary",
+      "dataset": "sector",
+      "row": 2057,
+      "osm": null,
+      "max_dem_pct": 36.88,
+      "x_z": [
+        702.32,
+        369.68
+      ],
+      "intervalo_m": 11.68
+    },
+    {
+      "grupo": "local",
+      "via": "(sin nombre)",
+      "clase": "unclassified",
+      "dataset": "expansion",
+      "row": 3150,
+      "osm": "30111169",
+      "max_dem_pct": 36.32,
+      "x_z": [
+        3381.55,
+        3662.58
+      ],
+      "intervalo_m": 8.54
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "secondary",
+      "dataset": "expansion",
+      "row": 2729,
+      "osm": "674704572",
+      "max_dem_pct": 35.56,
+      "x_z": [
+        2512.71,
+        -2878.95
+      ],
+      "intervalo_m": 6.05
+    },
+    {
+      "grupo": "local",
+      "via": "Avenida de Francisco de Quevedo",
+      "clase": "tertiary",
+      "dataset": "sector",
+      "row": 3063,
+      "osm": null,
+      "max_dem_pct": 35.5,
+      "x_z": [
+        1527.33,
+        993.26
+      ],
+      "intervalo_m": 10.44
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "secondary",
+      "dataset": "sector",
+      "row": 385,
+      "osm": null,
+      "max_dem_pct": 33.14,
+      "x_z": [
+        -393.11,
+        231.78
+      ],
+      "intervalo_m": 4.92
+    },
+    {
+      "grupo": "local",
+      "via": "(sin nombre)",
+      "clase": "service",
+      "dataset": "sector",
+      "row": 31,
+      "osm": null,
+      "max_dem_pct": 32.77,
+      "x_z": [
+        463.47,
+        779.51
+      ],
+      "intervalo_m": 6.41
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "motorway_link",
+      "dataset": "expansion",
+      "row": 254,
+      "osm": "33819174",
+      "max_dem_pct": 32.67,
+      "x_z": [
+        -1369.78,
+        -741.04
+      ],
+      "intervalo_m": 10.9
+    },
+    {
+      "grupo": "local",
+      "via": "Calle de Vicente Aranda",
+      "clase": "residential",
+      "dataset": "expansion",
+      "row": 2606,
+      "osm": "90056354",
+      "max_dem_pct": 32.24,
+      "x_z": [
+        2952.61,
+        300.71
+      ],
+      "intervalo_m": 4.58
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "secondary_link",
+      "dataset": "sector",
+      "row": 224,
+      "osm": null,
+      "max_dem_pct": 31.99,
+      "x_z": [
+        -331.55,
+        181.62
+      ],
+      "intervalo_m": 6.29
+    },
+    {
+      "grupo": "local",
+      "via": "Calle de Juan Gris",
+      "clase": "tertiary",
+      "dataset": "sector",
+      "row": 3228,
+      "osm": null,
+      "max_dem_pct": 31.51,
+      "x_z": [
+        2200.44,
+        2134.33
+      ],
+      "intervalo_m": 9.83
+    },
+    {
+      "grupo": "local",
+      "via": "(sin nombre)",
+      "clase": "tertiary",
+      "dataset": "sector",
+      "row": 568,
+      "osm": null,
+      "max_dem_pct": 31.22,
+      "x_z": [
+        -180.38,
+        36.79
+      ],
+      "intervalo_m": 4.21
+    },
+    {
+      "grupo": "local",
+      "via": "Calle de César Manrique",
+      "clase": "tertiary",
+      "dataset": "sector",
+      "row": 98,
+      "osm": null,
+      "max_dem_pct": 31.1,
+      "x_z": [
+        441.15,
+        12.88
+      ],
+      "intervalo_m": 11.79
+    },
+    {
+      "grupo": "local",
+      "via": "(sin nombre)",
+      "clase": "service",
+      "dataset": "expansion",
+      "row": 640,
+      "osm": "362889042",
+      "max_dem_pct": 30.55,
+      "x_z": [
+        -282.91,
+        -3154.63
+      ],
+      "intervalo_m": 9.54
+    },
+    {
+      "grupo": "local",
+      "via": "(sin nombre)",
+      "clase": "service",
+      "dataset": "expansion",
+      "row": 641,
+      "osm": "362889049",
+      "max_dem_pct": 30.03,
+      "x_z": [
+        196.0,
+        -3710.39
+      ],
+      "intervalo_m": 6.81
+    },
+    {
+      "grupo": "local",
+      "via": "Calle de Juan Gris",
+      "clase": "tertiary",
+      "dataset": "sector",
+      "row": 3229,
+      "osm": null,
+      "max_dem_pct": 29.53,
+      "x_z": [
+        2173.56,
+        2146.34
+      ],
+      "intervalo_m": 9.71
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "secondary",
+      "dataset": "sector",
+      "row": 105,
+      "osm": null,
+      "max_dem_pct": 29.17,
+      "x_z": [
+        -328.71,
+        180.66
+      ],
+      "intervalo_m": 11.49
+    },
+    {
+      "grupo": "local",
+      "via": "(sin nombre)",
+      "clase": "tertiary",
+      "dataset": "expansion",
+      "row": 3163,
+      "osm": "30111328",
+      "max_dem_pct": 28.61,
+      "x_z": [
+        2348.49,
+        3161.22
+      ],
+      "intervalo_m": 7.2
+    },
+    {
+      "grupo": "principal",
+      "via": "Avenida de Aurelio Álvarez",
+      "clase": "secondary",
+      "dataset": "sector",
+      "row": 3102,
+      "osm": null,
+      "max_dem_pct": 28.59,
+      "x_z": [
+        1941.78,
+        1552.97
+      ],
+      "intervalo_m": 10.49
+    },
+    {
+      "grupo": "principal",
+      "via": "Avenida de Aurelio Álvarez",
+      "clase": "secondary",
+      "dataset": "sector",
+      "row": 3104,
+      "osm": null,
+      "max_dem_pct": 28.17,
+      "x_z": [
+        1947.26,
+        1565.56
+      ],
+      "intervalo_m": 10.19
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "secondary_link",
+      "dataset": "sector",
+      "row": 69,
+      "osm": null,
+      "max_dem_pct": 28.13,
+      "x_z": [
+        -328.68,
+        182.84
+      ],
+      "intervalo_m": 9.38
+    },
+    {
+      "grupo": "local",
+      "via": "(sin nombre)",
+      "clase": "tertiary",
+      "dataset": "sector",
+      "row": 548,
+      "osm": null,
+      "max_dem_pct": 27.97,
+      "x_z": [
+        -224.75,
+        66.66
+      ],
+      "intervalo_m": 8.27
+    },
+    {
+      "grupo": "local",
+      "via": "Calle de Ciempozuelos",
+      "clase": "residential",
+      "dataset": "expansion",
+      "row": 363,
+      "osm": "1457812545",
+      "max_dem_pct": 27.61,
+      "x_z": [
+        -2353.3,
+        -1737.88
+      ],
+      "intervalo_m": 11.56
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "motorway_link",
+      "dataset": "expansion",
+      "row": 312,
+      "osm": "480076333",
+      "max_dem_pct": 27.56,
+      "x_z": [
+        -1283.82,
+        -631.62
+      ],
+      "intervalo_m": 8.0
+    },
+    {
+      "grupo": "local",
+      "via": "(sin nombre)",
+      "clase": "service",
+      "dataset": "sector",
+      "row": 24,
+      "osm": null,
+      "max_dem_pct": 27.3,
+      "x_z": [
+        482.76,
+        766.65
+      ],
+      "intervalo_m": 9.05
+    },
+    {
+      "grupo": "local",
+      "via": "(sin nombre)",
+      "clase": "tertiary",
+      "dataset": "sector",
+      "row": 569,
+      "osm": null,
+      "max_dem_pct": 27.2,
+      "x_z": [
+        -219.14,
+        68.43
+      ],
+      "intervalo_m": 3.57
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "secondary",
+      "dataset": "expansion",
+      "row": 687,
+      "osm": "1302928894",
+      "max_dem_pct": 26.63,
+      "x_z": [
+        57.74,
+        -3569.1
+      ],
+      "intervalo_m": 11.68
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "motorway_link",
+      "dataset": "expansion",
+      "row": 273,
+      "osm": "93193877",
+      "max_dem_pct": 25.25,
+      "x_z": [
+        -1518.95,
+        -560.64
+      ],
+      "intervalo_m": 9.05
+    },
+    {
+      "grupo": "local",
+      "via": "Calle de Carmen Maura",
+      "clase": "residential",
+      "dataset": "expansion",
+      "row": 2548,
+      "osm": "670690541",
+      "max_dem_pct": 24.96,
+      "x_z": [
+        2751.78,
+        -626.7
+      ],
+      "intervalo_m": 10.26
+    },
+    {
+      "grupo": "local",
+      "via": "Calle de Navalagamella",
+      "clase": "residential",
+      "dataset": "expansion",
+      "row": 331,
+      "osm": "1207688665",
+      "max_dem_pct": 24.87,
+      "x_z": [
+        -2375.68,
+        -1613.97
+      ],
+      "intervalo_m": 11.88
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "motorway_link",
+      "dataset": "expansion",
+      "row": 298,
+      "osm": "320826409",
+      "max_dem_pct": 24.85,
+      "x_z": [
+        -1243.14,
+        -639.53
+      ],
+      "intervalo_m": 9.4
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "motorway",
+      "dataset": "expansion",
+      "row": 611,
+      "osm": "93224566",
+      "max_dem_pct": 24.21,
+      "x_z": [
+        -176.13,
+        -2530.8
+      ],
+      "intervalo_m": 11.47
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "motorway_link",
+      "dataset": "expansion",
+      "row": 255,
+      "osm": "33819194",
+      "max_dem_pct": 24.16,
+      "x_z": [
+        -1588.76,
+        -731.07
+      ],
+      "intervalo_m": 11.78
+    },
+    {
+      "grupo": "local",
+      "via": "(sin nombre)",
+      "clase": "service",
+      "dataset": "expansion",
+      "row": 584,
+      "osm": "1514953667",
+      "max_dem_pct": 23.15,
+      "x_z": [
+        -2300.86,
+        2023.08
+      ],
+      "intervalo_m": 6.36
+    },
+    {
+      "grupo": "local",
+      "via": "Calle de la Industria",
+      "clase": "residential",
+      "dataset": "sector",
+      "row": 241,
+      "osm": null,
+      "max_dem_pct": 22.99,
+      "x_z": [
+        -238.98,
+        93.86
+      ],
+      "intervalo_m": 4.49
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "motorway_link",
+      "dataset": "expansion",
+      "row": 265,
+      "osm": "93193742",
+      "max_dem_pct": 22.62,
+      "x_z": [
+        -1815.4,
+        -487.25
+      ],
+      "intervalo_m": 10.76
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "secondary",
+      "dataset": "expansion",
+      "row": 603,
+      "osm": "31512013",
+      "max_dem_pct": 22.49,
+      "x_z": [
+        15.99,
+        -3576.2
+      ],
+      "intervalo_m": 10.46
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "motorway_link",
+      "dataset": "expansion",
+      "row": 313,
+      "osm": "480076334",
+      "max_dem_pct": 22.31,
+      "x_z": [
+        -1361.23,
+        -736.7
+      ],
+      "intervalo_m": 8.33
+    },
+    {
+      "grupo": "principal",
+      "via": "(sin nombre)",
+      "clase": "motorway_link",
+      "dataset": "expansion",
+      "row": 248,
+      "osm": "25332907",
+      "max_dem_pct": 22.12,
+      "x_z": [
+        -1245.21,
+        -580.93
+      ],
+      "intervalo_m": 9.97
+    }
+  ]
+}

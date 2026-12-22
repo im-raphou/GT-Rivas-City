@@ -233,15 +233,30 @@ const metroSurface=(()=>{
   }
   scene.add(root);return root;
  }
- for(const i of layers){
-  const r=routes[i], pos=i?r.cover1-45:241;
-  const dir=i?-1:1;
-  // Pueblo's modeled platforms run from u=-60 to +55 about this origin.
-  // Stop the center carriage at u=0, so both cabs stay within the platforms.
-  const puebloArc=r.closest(2288.10,2997.07);
-  fleet.push({r,dir,pos,cars:[carriage(true),carriage(false),carriage(false,true)],
-   stopArc:puebloArc+dir*18.50,dwell:0,served:false,speed:pos<r.cover0?19.5:12.5});
-
+ // Record one repeatable cycle per direction, then place three trains at
+ // equally spaced times. Spacing by position would re-bunch at a station.
+ const serviceStep=.075, trainsPerDirection=3;
+ const services=layers.map(i=>{
+  const r=routes[i],dir=i?-1:1,stopArc=r.closest(2288.10,2997.07)+dir*18.50;
+  const initial=dir===1?-layover:r.total+layover;
+  const f={r,dir,stopArc,pos:initial,speed:19.5,dwell:0,served:false};
+  const rows=[];
+  for(let n=0;n<10000;n++){
+   rows.push([f.pos,f.speed,f.dwell]);
+   if(advance(f,serviceStep))break;
+  }
+  if(rows.length===10000)throw Error('Metro service cycle failed to close');
+  // The lead trains emerge from opposite sides of the covered section soon
+  // after startup. Other trains remain separated by a third of each cycle.
+  const exit=dir>0?r.cover1:r.cover0;
+  const lead=Math.max(0,rows.findIndex(([s])=>(s-exit)*dir>=-95));
+  return {r,dir,stopArc,rows,lead,period:rows.length*serviceStep};
+ });
+ let serviceTime=0;
+ for(let j=0;j<trainsPerDirection;j++)for(const service of services){
+  const {r,dir,stopArc,rows,lead}=service;
+  fleet.push({r,dir,stopArc,service,phase:lead+j*rows.length/trainsPerDirection,
+   pos:0,speed:0,dwell:0,cars:[carriage(true),carriage(false),carriage(false,true)]});
  }
  function visibleSpan(r,s){
   if(s< -spanRadius||s>r.total+spanRadius)return null;
@@ -280,31 +295,41 @@ const metroSurface=(()=>{
   car.rotateX(P.pitch);
   return P;
  }
+ function advance(f,dt){
+  const {r,dir}=f;
+  const nearStop=Math.min(Math.abs(f.pos-r.cover0),Math.abs(f.pos-r.cover1));
+  const cruise=mixR(12.5,19.5,smoothN(Math.min(1,nearStop/85)));
+  const remaining=(f.stopArc-f.pos)*dir;
+  if(f.dwell>0){f.dwell=Math.max(0,f.dwell-dt);return false;}
+  const approach=!f.served&&remaining>=0;
+  const target=approach?Math.min(cruise,Math.max(0,Math.sqrt(2*.94*remaining)-.04)):cruise;
+  const next=f.speed+clampN(target-f.speed,-1.12*dt,.95*dt);
+  const ds=(f.speed+next)*dt*.5;
+  f.speed=next;
+  if(approach&&(ds>=remaining||(remaining<.002&&next<.05))){
+   f.pos=f.stopArc;f.speed=0;f.dwell=11;f.served=true;
+  }else{
+   const before=f.pos;
+   f.pos=stepArc(r,before,dir,ds);
+   if((f.pos-before)*dir<0){f.served=false;return true;}
+  }
+  return false;
+ }
  function update(dt,viewer){
-  dt=Math.max(0,Math.min(.075,dt||0));
+  serviceTime+=Math.max(0,Math.min(.075,dt||0));
   let near=false;
   for(const f of fleet){
-   const r=f.r,nearStop=Math.min(Math.abs(f.pos-r.cover0),Math.abs(f.pos-r.cover1));
-   const cruise=mixR(12.5,19.5,smoothN(Math.min(1,nearStop/85)));
-   const remaining=(f.stopArc-f.pos)*f.dir;
-   if(f.dwell>0){
-    f.dwell=Math.max(0,f.dwell-dt);
-   }else if(dt>0){
-    const braking=1.12, accel=.95, approach=!f.served&&remaining>=0;
-    const target=approach?Math.min(cruise,Math.max(0,Math.sqrt(2*.94*remaining)-.04)):cruise;
-    const next=f.speed+clampN(target-f.speed,-braking*dt,accel*dt);
-    const ds=(f.speed+next)*dt*.5;
-    f.speed=next;
-    if(approach&&(ds>=remaining||(remaining<.002&&next<.05))){
-     f.pos=f.stopArc;f.speed=0;f.dwell=11;f.served=true;
-    }else{
-     const old=f.pos;
-     f.pos=stepArc(r,f.pos,f.dir,ds);
-     if((f.pos-old)*f.dir<0)f.served=false;
-    }
-   }
+   const {r,dir}=f,rows=f.service.rows;
+   const t=(f.phase+serviceTime/serviceStep)%rows.length,i=Math.floor(t),alpha=t-i;
+   const a=rows[i],b=rows[(i+1)%rows.length];
+   // Discontinuity only during the hidden turnaround, never on a rail deck.
+   f.pos=Math.abs(a[0]-b[0])>r.total*.5?a[0]:mixR(a[0],b[0],alpha);
+   f.speed=mixR(a[1],b[1],alpha);
+   f.dwell=a[2]>0&&b[2]>0?mixR(a[2],b[2],alpha):a[2];
+   const lead=r.at(f.pos),far=viewer&&Math.hypot(lead.x-viewer.x,lead.z-viewer.z)>1700;
    for(let i=0;i<f.cars.length;i++){
-    const P=showCar(f.cars[i],r,f.pos-f.dir*i*18.50,f.dir);
+    if(far){f.cars[i].visible=false;continue;}
+    const P=showCar(f.cars[i],r,f.pos-dir*i*18.50,dir);
     if(P&&(!viewer||Math.hypot(P.x-viewer.x,P.z-viewer.z)<1120))near=true;
    }
   }
@@ -329,7 +354,8 @@ const metroSurface=(()=>{
   });
  }
  update(0);
- return {update,audit,sampleAt:(i,x,z)=>{const a=routes[i],s=a.closest(x,z);return {...a.at(s),arcM:s};},paths:maps.map(x=>[x.openNorth,x.openSouth]),data:maps,
+ return {update,audit,openRanges:i=>[[0,routes[i].cover0],[routes[i].cover1,routes[i].total]],
+  serviceSeconds:services.map(s=>s.period), sampleAt:(i,x,z)=>{const a=routes[i],s=a.closest(x,z);return {...a.at(s),arcM:s};},paths:maps.map(x=>[x.openNorth,x.openSouth]),data:maps,
   stat:()=>({trackPairs:2,exposedMeters:Math.round(length),coveredFuturaMeters:Math.round(routes[0].cover1-routes[0].cover0),
-   gaugeMM:gauge*1000,trains:fleet.map(f=>({arcM:f.pos,speedMS:f.speed,dwellSeconds:f.dwell,stopArcM:f.stopArc,visible:f.cars.filter(c=>c.visible).length,position:f.cars[0].position.toArray()}))})};
+   gaugeMM:gauge*1000,trains:fleet.map(f=>({direction:f.dir,arcM:f.pos,speedMS:f.speed,dwellSeconds:f.dwell,stopArcM:f.stopArc,visible:f.cars.filter(c=>c.visible).length,position:f.cars[0].position.toArray()}))})};
 })();

@@ -21,12 +21,13 @@ const naranjoGround=(()=>{
  const gardens=gardenIds.map(id=>axes[id].slice(0,-1));
  const allPaths=pathIds.map(id=>axes[id]);
  const midpoint=(a,b)=>[(a[0]+b[0])*.5,(a[1]+b[1])*.5];
+ const inBuilding=surveyFootprints(collisionBuildings),inStrip=surveyWayMask(strips),inWalk=surveyWayMask(allPaths.map(q=>[q,1.07])),inGarden=surveyFootprints(gardens);
  function allowed(p,isGarden){
   const [x,z]=p;
   return modelBounds(p)&&!curbGrid.carriageway(x,z)&&!curbGrid.rise(x,z)&&
-   !outsideCut(x,z)&&!collisionBuildings.some(q=>fundInside(x,z,q))&&
-   !strips.some(([q,w])=>edgeDist(p,q)<w)&&
-   (isGarden?!allPaths.some(q=>edgeDist(p,q)<1.07):!gardens.some(q=>fundInside(x,z,q)));
+   !outsideCut(x,z)&&!inBuilding(x,z)&&
+   !inStrip(x,z)&&
+   (isGarden?!inWalk(x,z):!inGarden(x,z));
  }
  const features=[],geom={garden:[],walk:[]};
  function triangle(k,a,b,c,stat){

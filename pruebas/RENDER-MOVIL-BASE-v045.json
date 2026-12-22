@@ -1,0 +1,26 @@
+{
+  "name": "Rivas_Sector01_v36_Movil.html",
+  "bytes": 5231061,
+  "margin": 11819,
+  "measurements": {
+    "Pablo Iglesias · frente Minerva": {
+      "calls": 1858,
+      "triangles": 1635682,
+      "width": 725,
+      "height": 335
+    },
+    "Pablo Iglesias · manzana": {
+      "calls": 1114,
+      "triangles": 2006374,
+      "width": 725,
+      "height": 335
+    },
+    "Plaza · conjunto": {
+      "calls": 1618,
+      "triangles": 2048098,
+      "width": 725,
+      "height": 335
+    }
+  },
+  "failures": []
+}

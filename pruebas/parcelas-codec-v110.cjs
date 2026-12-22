@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm');
+const source=fs.readFileSync('src/places/parcelas_almendros.js','utf8').split('const urbanPlots=')[0];
+const decode=vm.runInThisContext(source+'\ndecodeUrbanPlots');
+const exact=JSON.parse(fs.readFileSync('data/urban_plots.json'));
+const bytes=fs.readFileSync('docs/datos/urban_plots.json');
+const pack=JSON.parse(bytes);
+assert.ok(bytes.length<fs.statSync('data/urban_plots.json').size*.27);
+assert.deepEqual(decode(pack),exact);
+assert.throws(()=>decode({...pack,coordinates:pack.coordinates.slice(0,-12)}),/Parcelas incompletas|Índice de parcela inválido/);
+console.log({unpacked:fs.statSync('data/urban_plots.json').size,packed:bytes.length,edgeCount:exact.edges.length,polygonCount:exact.plots.length});

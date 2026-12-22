@@ -46,7 +46,7 @@ function stepFoot(dt){
     const x=xx+dx*travel*dt,z=zz+dz*travel*dt;
     for(const [a,b] of [[x,z],[x,zz],[xx,z]]){
       const nav=navigation(a,b,walkLayer,floor?.y??basis,.32,here);
-      if(!nav)continue;
+      if(!nav||parkedBlocks(a,nav.y,b,nav.layer))continue;
       if(footJump.airborne&&(nav.layer!==walkLayer||nav.y>footY+.28))continue;
       landed=nav;xx=a;zz=b;break;
     }

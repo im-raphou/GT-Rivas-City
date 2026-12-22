@@ -1,0 +1,29 @@
+{
+  "name": "Rivas_Sector01_v36_Movil.html",
+  "bytes": 5228248,
+  "margin": 14632,
+  "measurements": {
+    "PI-02 · pasaje": {
+      "calls": 2844,
+      "triangles": 3817207,
+      "programs": 62,
+      "width": 725,
+      "height": 335
+    },
+    "PI-02 · altura humana": {
+      "calls": 2797,
+      "triangles": 3760425,
+      "programs": 62,
+      "width": 725,
+      "height": 335
+    },
+    "PI-02 · aérea": {
+      "calls": 3934,
+      "triangles": 2822241,
+      "programs": 62,
+      "width": 725,
+      "height": 335
+    }
+  },
+  "failures": []
+}

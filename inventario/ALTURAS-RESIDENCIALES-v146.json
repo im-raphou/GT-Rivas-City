@@ -1,0 +1,904 @@
+[
+  {
+    "id": "101623435",
+    "zone": "03",
+    "area": 3024.365,
+    "coverage": 0.958215,
+    "overlap": 0.0,
+    "floors": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "significant": [
+      4,
+      3,
+      5
+    ],
+    "parts": 16,
+    "difference": 0.00419,
+    "shared": -0.0,
+    "previous": 12.9,
+    "osmFloors": 4,
+    "center": [
+      -555.5541796556415,
+      -720.9999592553582
+    ],
+    "tone": "teja",
+    "toneSamples": [
+      2332,
+      2282,
+      0.926
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "101623436",
+    "zone": "03",
+    "area": 1617.269,
+    "coverage": 0.95801,
+    "overlap": -0.0,
+    "floors": [
+      3,
+      4
+    ],
+    "significant": [
+      3,
+      4
+    ],
+    "parts": 4,
+    "difference": 0.00494,
+    "shared": 0.0,
+    "previous": 12.9,
+    "osmFloors": 4,
+    "center": [
+      -608.5033133476812,
+      -632.141208757073
+    ],
+    "tone": "teja",
+    "toneSamples": [
+      1253,
+      1218,
+      0.948
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "101623444",
+    "zone": "03",
+    "area": 1270.002,
+    "coverage": 0.996199,
+    "overlap": 0.0,
+    "floors": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "significant": [
+      2,
+      3,
+      4
+    ],
+    "parts": 18,
+    "difference": 9e-05,
+    "shared": 0.0,
+    "previous": 9.8,
+    "osmFloors": 3,
+    "center": [
+      -531.375166231819,
+      -909.752928534042
+    ],
+    "tone": "teja",
+    "toneSamples": [
+      933,
+      916,
+      0.921
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "101623446",
+    "zone": "03",
+    "area": 430.416,
+    "coverage": 0.99372,
+    "overlap": -0.0,
+    "floors": [
+      9,
+      10
+    ],
+    "significant": [
+      9,
+      10
+    ],
+    "parts": 2,
+    "difference": 0.0,
+    "shared": -0.0,
+    "previous": 28.4,
+    "osmFloors": 9,
+    "center": [
+      -521.7859151100232,
+      -957.6364135502802
+    ],
+    "tone": "teja",
+    "toneSamples": [
+      284,
+      283,
+      1.0
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "1342484090",
+    "zone": "03",
+    "area": 208.3,
+    "coverage": 0.977688,
+    "overlap": 0.0,
+    "floors": [
+      1,
+      2,
+      3
+    ],
+    "significant": [
+      2,
+      1,
+      3
+    ],
+    "parts": 3,
+    "difference": 2e-05,
+    "shared": -0.0,
+    "previous": 6.2,
+    "osmFloors": null,
+    "center": [
+      445.79535415424544,
+      -1525.899440051071
+    ],
+    "tone": "original",
+    "toneSamples": [
+      116,
+      11,
+      0
+    ],
+    "toneMethod": "prior",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "661853763",
+    "zone": "03",
+    "area": 458.115,
+    "coverage": 0.972813,
+    "overlap": 0.0,
+    "floors": [
+      7,
+      8,
+      9
+    ],
+    "significant": [
+      8,
+      9
+    ],
+    "parts": 3,
+    "difference": 0.0,
+    "shared": -0.0,
+    "previous": 25.3,
+    "osmFloors": 8,
+    "center": [
+      -558.8177633067554,
+      -774.5648098095913
+    ],
+    "tone": "teja",
+    "toneSamples": [
+      298,
+      297,
+      0.976
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "663988200",
+    "zone": "03",
+    "area": 351.991,
+    "coverage": 0.993474,
+    "overlap": -0.0,
+    "floors": [
+      1,
+      4
+    ],
+    "significant": [
+      4,
+      1
+    ],
+    "parts": 3,
+    "difference": 1e-05,
+    "shared": -0.0,
+    "previous": 12.9,
+    "osmFloors": 4,
+    "center": [
+      -558.4867175041455,
+      -891.2674289121111
+    ],
+    "tone": "teja",
+    "toneSamples": [
+      229,
+      228,
+      0.952
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "743562729",
+    "zone": "03",
+    "area": 950.141,
+    "coverage": 0.998826,
+    "overlap": 0.0,
+    "floors": [
+      1,
+      2,
+      3
+    ],
+    "significant": [
+      3,
+      2
+    ],
+    "parts": 3,
+    "difference": 0.00011,
+    "shared": 0.0,
+    "previous": 6.7,
+    "osmFloors": 2,
+    "center": [
+      -179.87532093713688,
+      -1770.9806923952033
+    ],
+    "tone": "teja",
+    "toneSamples": [
+      673,
+      640,
+      0.57
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "9226636",
+    "zone": "03",
+    "area": 1905.577,
+    "coverage": 0.96803,
+    "overlap": -0.0,
+    "floors": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "significant": [
+      4,
+      3,
+      2
+    ],
+    "parts": 8,
+    "difference": 0.00016,
+    "shared": 0.0,
+    "previous": 9.8,
+    "osmFloors": 3,
+    "center": [
+      -592.9977558869891,
+      -935.2088536291371
+    ],
+    "tone": "teja",
+    "toneSamples": [
+      1436,
+      1397,
+      0.908
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "1120352850",
+    "zone": "09",
+    "area": 1388.387,
+    "coverage": 0.976218,
+    "overlap": -0.0,
+    "floors": [
+      1,
+      2,
+      3
+    ],
+    "significant": [
+      2,
+      3
+    ],
+    "parts": 29,
+    "difference": 0.00254,
+    "shared": -0.0,
+    "previous": 9.8,
+    "osmFloors": 3,
+    "center": [
+      2531.189622918843,
+      1389.4334902384105
+    ],
+    "tone": "grafito",
+    "toneSamples": [
+      941,
+      896,
+      0.643
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "450031310",
+    "zone": "09",
+    "area": 392.667,
+    "coverage": 0.958458,
+    "overlap": -0.0,
+    "floors": [
+      5,
+      6
+    ],
+    "significant": [
+      5,
+      6
+    ],
+    "parts": 2,
+    "difference": 0.0,
+    "shared": -0.0,
+    "previous": 19.1,
+    "osmFloors": 6,
+    "center": [
+      2666.3890772684954,
+      1558.4726610267346
+    ],
+    "tone": "arena",
+    "toneSamples": [
+      251,
+      235,
+      0.677
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "451483428",
+    "zone": "09",
+    "area": 662.208,
+    "coverage": 0.963491,
+    "overlap": -0.0,
+    "floors": [
+      1,
+      2,
+      7,
+      8
+    ],
+    "significant": [
+      2,
+      1,
+      7
+    ],
+    "parts": 8,
+    "difference": 0.00492,
+    "shared": -0.0,
+    "previous": 22.2,
+    "osmFloors": 7,
+    "center": [
+      2446.533185529518,
+      1406.4162623544808
+    ],
+    "tone": "claro",
+    "toneSamples": [
+      486,
+      432,
+      0.66
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "720163239",
+    "zone": "09",
+    "area": 1292.399,
+    "coverage": 0.955577,
+    "overlap": -0.0,
+    "floors": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "significant": [
+      7,
+      6,
+      8,
+      1
+    ],
+    "parts": 19,
+    "difference": 0.00047,
+    "shared": 0.00081,
+    "previous": 25.3,
+    "osmFloors": 8,
+    "center": [
+      2401.741354644519,
+      1322.086676102041
+    ],
+    "tone": "claro",
+    "toneSamples": [
+      842,
+      762,
+      0.698
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "1082730045",
+    "zone": "10",
+    "area": 1446.528,
+    "coverage": 0.976718,
+    "overlap": -0.0,
+    "floors": [
+      1,
+      2,
+      3
+    ],
+    "significant": [
+      1,
+      2,
+      3
+    ],
+    "parts": 6,
+    "difference": 0.00133,
+    "shared": 0.00112,
+    "previous": 8.5,
+    "osmFloors": null,
+    "center": [
+      2177.837251205946,
+      2794.6155116011946
+    ],
+    "tone": "claro",
+    "toneSamples": [
+      1157,
+      1111,
+      0.846
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "411125526",
+    "zone": "10",
+    "area": 185.737,
+    "coverage": 0.983729,
+    "overlap": -0.0,
+    "floors": [
+      1,
+      2,
+      3
+    ],
+    "significant": [
+      1,
+      2,
+      3
+    ],
+    "parts": 5,
+    "difference": 0.00123,
+    "shared": 0.0,
+    "previous": 8.5,
+    "osmFloors": null,
+    "center": [
+      2610.952054841187,
+      3254.818093124403
+    ],
+    "tone": "teja",
+    "toneSamples": [
+      104,
+      101,
+      0.97
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "1215806198",
+    "zone": "11",
+    "area": 443.124,
+    "coverage": 0.958672,
+    "overlap": 0.0,
+    "floors": [
+      4,
+      5,
+      7
+    ],
+    "significant": [
+      4,
+      5
+    ],
+    "parts": 6,
+    "difference": 0.0034,
+    "shared": -0.0,
+    "previous": 22.2,
+    "osmFloors": 7,
+    "center": [
+      2432.960390329748,
+      2104.823698732168
+    ],
+    "tone": "claro",
+    "toneSamples": [
+      316,
+      304,
+      0.836
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "1215806218",
+    "zone": "11",
+    "area": 443.389,
+    "coverage": 0.957626,
+    "overlap": 0.0,
+    "floors": [
+      4,
+      5,
+      7
+    ],
+    "significant": [
+      4,
+      5
+    ],
+    "parts": 6,
+    "difference": 0.00029,
+    "shared": 0.0,
+    "previous": 22.2,
+    "osmFloors": 7,
+    "center": [
+      2449.397530479315,
+      2142.064779957828
+    ],
+    "tone": "claro",
+    "toneSamples": [
+      306,
+      290,
+      0.883
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "1215806222",
+    "zone": "11",
+    "area": 443.137,
+    "coverage": 0.957309,
+    "overlap": -0.0,
+    "floors": [
+      4,
+      5,
+      7
+    ],
+    "significant": [
+      4,
+      5
+    ],
+    "parts": 6,
+    "difference": 5e-05,
+    "shared": -0.0,
+    "previous": 22.2,
+    "osmFloors": 7,
+    "center": [
+      2465.8259312131186,
+      2179.3155851694714
+    ],
+    "tone": "claro",
+    "toneSamples": [
+      314,
+      298,
+      0.869
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "1215806231",
+    "zone": "11",
+    "area": 443.355,
+    "coverage": 0.959055,
+    "overlap": -0.0,
+    "floors": [
+      4,
+      5,
+      7
+    ],
+    "significant": [
+      4,
+      5
+    ],
+    "parts": 6,
+    "difference": 0.00605,
+    "shared": 0.0,
+    "previous": 22.2,
+    "osmFloors": 7,
+    "center": [
+      2416.5257308146192,
+      2067.5714287730066
+    ],
+    "tone": "claro",
+    "toneSamples": [
+      305,
+      289,
+      0.882
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "410942674",
+    "zone": "11",
+    "area": 3061.702,
+    "coverage": 0.960714,
+    "overlap": 0.0,
+    "floors": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "significant": [
+      3,
+      4,
+      5
+    ],
+    "parts": 12,
+    "difference": 0.01233,
+    "shared": 0.0,
+    "previous": 12.9,
+    "osmFloors": 4,
+    "center": [
+      2483.9211095296887,
+      1911.4958829763189
+    ],
+    "tone": "arena",
+    "toneSamples": [
+      2247,
+      2152,
+      0.647
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "450031303",
+    "zone": "11",
+    "area": 1348.794,
+    "coverage": 0.972798,
+    "overlap": 0.0,
+    "floors": [
+      1,
+      4
+    ],
+    "significant": [
+      4,
+      1
+    ],
+    "parts": 4,
+    "difference": 0.00019,
+    "shared": -0.0,
+    "previous": 8.5,
+    "osmFloors": null,
+    "center": [
+      2697.4724047233626,
+      1738.3482126785564
+    ],
+    "tone": "grafito",
+    "toneSamples": [
+      937,
+      860,
+      0.566
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "450031307",
+    "zone": "11",
+    "area": 1550.232,
+    "coverage": 0.992459,
+    "overlap": -0.0,
+    "floors": [
+      4,
+      5
+    ],
+    "significant": [
+      5,
+      4
+    ],
+    "parts": 5,
+    "difference": 0.0,
+    "shared": 0.0,
+    "previous": 8.5,
+    "osmFloors": null,
+    "center": [
+      2743.008442016534,
+      1615.3704858738295
+    ],
+    "tone": "arena",
+    "toneSamples": [
+      1132,
+      1095,
+      0.776
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 1
+  },
+  {
+    "id": "450031308",
+    "zone": "11",
+    "area": 317.484,
+    "coverage": 0.996775,
+    "overlap": -0.0,
+    "floors": [
+      1,
+      4,
+      5
+    ],
+    "significant": [
+      4,
+      5
+    ],
+    "parts": 3,
+    "difference": 5e-05,
+    "shared": 0.0,
+    "previous": 8.5,
+    "osmFloors": null,
+    "center": [
+      2712.899999998248,
+      1546.4949999990042
+    ],
+    "tone": "arena",
+    "toneSamples": [
+      201,
+      192,
+      0.833
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 1
+  },
+  {
+    "id": "450032791",
+    "zone": "11",
+    "area": 442.686,
+    "coverage": 0.967788,
+    "overlap": -0.0,
+    "floors": [
+      4,
+      5
+    ],
+    "significant": [
+      4,
+      5
+    ],
+    "parts": 2,
+    "difference": 0.0,
+    "shared": 0.0,
+    "previous": 8.5,
+    "osmFloors": null,
+    "center": [
+      2747.1049999992197,
+      1764.10499999948
+    ],
+    "tone": "claro",
+    "toneSamples": [
+      309,
+      288,
+      0.878
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "450032793",
+    "zone": "11",
+    "area": 443.071,
+    "coverage": 0.980751,
+    "overlap": 0.0,
+    "floors": [
+      4,
+      5
+    ],
+    "significant": [
+      4,
+      5
+    ],
+    "parts": 2,
+    "difference": 2e-05,
+    "shared": -0.0,
+    "previous": 8.5,
+    "osmFloors": null,
+    "center": [
+      2672.8799999997395,
+      1797.1199999998375
+    ],
+    "tone": "claro",
+    "toneSamples": [
+      309,
+      291,
+      0.873
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "450032795",
+    "zone": "11",
+    "area": 443.125,
+    "coverage": 0.9612,
+    "overlap": 0.0,
+    "floors": [
+      4,
+      5
+    ],
+    "significant": [
+      4,
+      5
+    ],
+    "parts": 2,
+    "difference": 5e-05,
+    "shared": 0.0,
+    "previous": 8.5,
+    "osmFloors": null,
+    "center": [
+      2597.111886212785,
+      1830.9694405299667
+    ],
+    "tone": "claro",
+    "toneSamples": [
+      308,
+      294,
+      0.881
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  },
+  {
+    "id": "450032796",
+    "zone": "11",
+    "area": 443.209,
+    "coverage": 0.965907,
+    "overlap": -0.0,
+    "floors": [
+      4,
+      5
+    ],
+    "significant": [
+      4,
+      5
+    ],
+    "parts": 2,
+    "difference": 0.0,
+    "shared": -0.0,
+    "previous": 8.5,
+    "osmFloors": null,
+    "center": [
+      2559.794432026862,
+      1847.5581140333393
+    ],
+    "tone": "claro",
+    "toneSamples": [
+      312,
+      306,
+      0.889
+    ],
+    "toneMethod": "visual",
+    "partToneOverrides": 0
+  }
+]

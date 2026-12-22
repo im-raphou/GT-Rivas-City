@@ -1,0 +1,5 @@
+{
+  bootStatus: { status: true, walk: true, car: true },
+  driving: { active: true, drive: true, hidden: true },
+  failures: []
+}

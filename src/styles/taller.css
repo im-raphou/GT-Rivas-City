@@ -135,3 +135,5 @@ body.cinema #vehicleSwitches,body.tuning #vehicleSwitches,body:has(.map.large) #
 #grimeyStage:not([hidden]){position:absolute;z-index:11;right:13px;bottom:55px;cursor:pointer;background:#192a26;color:#f3d9aa;border:1px solid #d6bd89;border-radius:4px;padding:8px 11px;font:800 11px system-ui}
 #grimeyStage[aria-pressed='true']{background:#e8c98d;color:#182a1f}
 @media (max-height:550px){#grimeyStage:not([hidden]){bottom:15vh;right:calc(4.8vw + 68px)}}
+
+#bootStatus:not([hidden]){display:block;color:#ecd9ae;margin:.8rem 0 .45rem;font-size:.88rem}.start-actions button:disabled{opacity:.55;cursor:wait}

@@ -15,7 +15,7 @@
     renderer = new T.WebGLRenderer({ canvas, antialias: !touch, powerPreference: 'high-performance' });
   } catch (e) {
     $('#help').textContent =
-      'Este navegador no permite WebGL. Abre el archivo en Chrome o Edge en el ordenador.';
+      'Este navegador no permite WebGL. Abre el archivo en Brave o Chrome en el ordenador.';
     $('#enter').disabled = true;
     return;
   }

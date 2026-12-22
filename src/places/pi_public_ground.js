@@ -10,18 +10,15 @@ const piPublicGround=(()=>{
  const turf=D.p.find(q=>q.some(p=>p[0]===-50&&p[1]===-90.54)&&q.some(p=>p[0]===-16.07&&p[1]===-170.13));
  const roofs=D.b.map(b=>b[0]).filter(q=>q.some(([x,z])=>x>-238&&x<0&&z>-180&&z<9));
  const fences=D.coreDetails.fences.map(r=>r[0]).filter(q=>q.some(([x,z])=>x>-237&&x<-50&&z>-178&&z<9));
- const bins={},stat=[],samples={},frac=clampN;
- function dist(x,z,q,stop){
-  for(let i=1;i<q.length;i++){
-   const [a,b]=q[i-1],[u,v]=q[i],dx=u-a,dz=v-b,f=frac(((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz||1),0,1);
-   if(Math.hypot(x-a-dx*f,z-b-dz*f)<stop)return true;
-  }
-  return false;
- }
+ const bins={},stat=[],samples={};
+ const inRoof=surveyFootprints(roofs);
+ const roofEdge=surveyWayMask(roofs.map(q=>[[...q,q[0]],.12]));
+ const inFence=surveyWayMask(fences.map(q=>[q,.17]));
+ const inRoad=surveyWayMask(roads.map(([q,w])=>[q,w*.5+.09]));
+ const sidewalk=surveyWayMask(D.coreDetails.sidewalks.map(([q])=>[q,.9]));
  function ok(x,z,grass){
   return !curbGrid.carriageway(x,z)&&!curbGrid.rise(x,z)&&!outsideCut(x,z)&&!parking.isCut(x,z,.19)&&!mallCourtyard.contains(x,z,.19)&&
-   !roofs.some(q=>fundInside(x,z,q)||dist(x,z,[...q,q[0]],.12))&&!fences.some(q=>dist(x,z,q,.17))&&
-   !roads.some(([q,w])=>dist(x,z,q,w*.5+.09))&&(!grass||!D.coreDetails.sidewalks.some(([q])=>dist(x,z,q,.9)));
+   !inRoof(x,z)&&!roofEdge(x,z)&&!inFence(x,z)&&!inRoad(x,z)&&(!grass||!sidewalk(x,z));
  }
  function face(k,a,b,c){
   const x=(a[0]+b[0]+c[0])/3,z=(a[1]+b[1]+c[1])/3;

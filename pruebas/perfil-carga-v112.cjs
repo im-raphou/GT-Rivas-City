@@ -1,0 +1,66 @@
+/* Sequential measurement in an isolated browser. No render loop or network.
+   Measures time to scene ready; not browser/player FPS or render completion. */
+const fs=require('node:fs'),path=require('node:path');
+const os=require('node:os');const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');const {chromium,devices}=require('playwright');
+const args=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox','--single-process'];
+const start='const urbanRoads=(()=>{';
+const end='return {ways,metres:Math.round(metres),joins,marks,skips,foundRings,triangles,drapedTriangles,apronTriangles,tiles:bins.size};';
+function measured(source){
+ const markers=[['const loadGame=()=>{','world-start',true],['const curbGrid=(()=>{','curbs-start'],
+ ['let terrainTiles=0','terrain-start'],['const gavilanesRoofAudit=','facades-start'],['const coreStreet=(()=>{','detail-start'],
+ ['const urbanPlots=(()=>{','plots-start'],['const outsideTrees =','furniture-start'],
+ ['const router = RivasWaypoints.create([','routes-start']];
+ const put=(s,k,after=false)=>{assert(source.includes(s),s);const m=";performance.mark('rivas-profile-"+k+"');\n";
+   source=source.replace(s,after?s+'\n'+m:m+s);};
+ for(const [s,k,after] of markers)put(s,k,after);
+ put(start,'roads-start');put(end,'roads-end');
+ source=source.replace(/window\.rivasStatus\s*=/, `
+  window.rivasPreflight=async()=>{
+    const surfaces=scene.children.filter(m=>m.name.startsWith('DRIVABLE '));
+    const hash=async(attr)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',attr.array)))
+     .map(v=>v.toString(16).padStart(2,'0')).join('');
+    const proof=await Promise.all(surfaces.map(async m=>[m.name,m.geometry.attributes.position.count,
+      await hash(m.geometry.attributes.position),await hash(m.geometry.attributes.normal)]));
+    return {roads:urbanRoads,proof,renderObjects:scene.children.length};
+  };
+  window.rivasStatus =`);
+ return source.replaceAll('requestAnimationFrame(frame);','/* CPU-only preflight */');
+}
+async function run(game,mobile,proof){
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rivas-bench-'));
+ const file=path.join(dir,'snapshot.html');
+ fs.writeFileSync(file,measured(fs.readFileSync(game,'utf8')));
+ let b;
+ try{
+  b=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args});
+  const p=await b.newPage(mobile?{...devices['iPhone 13'],viewport:{width:844,height:390},screen:{width:844,height:390}}:{viewport:{width:1280,height:840}});
+  const failures=[];p.on('pageerror',e=>failures.push(String(e)));p.on('console',m=>{if(m.type()==='error')failures.push(m.text());});
+  await p.goto(pathToFileURL(file).href,{timeout:130000,waitUntil:'domcontentloaded'});
+  await p.waitForFunction(()=>performance.getEntriesByName('rivas-ready').length>0,undefined,{timeout:130000});
+  const result=await p.evaluate(()=>Object.fromEntries(performance.getEntriesByType('mark')
+    .filter(x=>x.name.startsWith('rivas-profile-')||x.name==='rivas-ready').map(x=>[x.name,x.startTime])));
+  const r={game:path.basename(path.dirname(path.resolve(game))),edition:mobile?'mobile':'desktop',
+   readyMS:Math.round(result['rivas-ready']),roadsMS:Math.round(result['rivas-profile-roads-end']-result['rivas-profile-roads-start']),marks:result};
+  if(proof)r.geometry=await p.evaluate(()=>rivasPreflight());
+  assert.deepEqual(failures,[]);
+  return r;
+ }finally{if(b)await b.close();fs.rmSync(dir,{recursive:true,force:true});}
+}
+(async()=>{
+ const baseline=process.argv[2],current=process.argv[3],loops=Number(process.env.PROFILE_RUNS||2);
+ if(!baseline||!current||!Number.isInteger(loops)||loops<1)throw Error('Usage: perfil-carga-v112.cjs base.html candidate.html');
+ const mobile=process.env.QA_MOBILE==='1';
+ for(let i=0;i<loops;i++){
+  const files=i%2?[current,baseline]:[baseline,current];
+  let left=await run(files[0],mobile,i===0);
+  let right=await run(files[1],mobile,i===0);
+  if(i===0){
+   assert.deepEqual(left.geometry,right.geometry,'Road meshes or urbanRoads counters changed');
+   const {roads,proof,renderObjects}=left.geometry;
+   console.log(JSON.stringify({exactRoadGeometry:true,tiles:proof.length,roads,renderObjects}));
+   delete left.geometry;delete right.geometry;
+  }
+  console.log(JSON.stringify(left));console.log(JSON.stringify(right));
+ }
+})().catch(err=>{console.error(err);process.exit(1)});

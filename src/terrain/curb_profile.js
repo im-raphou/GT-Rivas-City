@@ -19,6 +19,9 @@ const curbGrid=(()=>{
   for(let i=1;i<q.length;i++){const a=q[i-1],b=q[i],v=seg(a,b,w*.5);if(v[4]>.03)index(map,a,b,w*.52,v);}
  }
  for(const [q,s,t] of explicit)add([q,s,t==='yes'?2.30:1.55,false]);
+ add([suizaSurvey.walk,'paving_stones',suizaSurvey.width,'suiza-draped']);
+ for(const q of covibarEntornoData.curbs)add([q,'paving_stones',1.64,'covibar-draped']);
+ for(const q of covibarNorthStreetData.curbs)add([q,'paving_stones',1.64,'covibar-norte-draped']);
  const inferredCross=[];
  for(const [q,w,t] of D.r){
   if(!supported.has(t)&&t!=='service')continue;
@@ -62,6 +65,7 @@ const curbGrid=(()=>{
   return b;
  }
  function carriageway(x,z,dx=0,dz=0){
+  if(bohemiosAprons.has(x,z))return true;
   const L=Math.hypot(dx,dz);
   return (roads.get(key(x,z))||[]).some(t=>hit(t,x,z)<t[5]-.24&&
    (L<.001||Math.abs((dx*t[2]+dz*t[3])/(L*Math.sqrt(t[4])))<.74));

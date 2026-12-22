@@ -1,0 +1,90 @@
+[
+  {
+    "id": "101623428",
+    "area": 4069.9,
+    "totalPixels": 6084,
+    "validPixels": 5884,
+    "tileRatio": 0.9298,
+    "accepted": true
+  },
+  {
+    "id": "101623433",
+    "area": 1413.28,
+    "totalPixels": 2099,
+    "validPixels": 2046,
+    "tileRatio": 0.7097,
+    "accepted": false
+  },
+  {
+    "id": "101623437",
+    "area": 2457.32,
+    "totalPixels": 3627,
+    "validPixels": 3547,
+    "tileRatio": 0.918,
+    "accepted": true
+  },
+  {
+    "id": "101623443",
+    "area": 544.87,
+    "totalPixels": 781,
+    "validPixels": 758,
+    "tileRatio": 0.9565,
+    "accepted": true
+  },
+  {
+    "id": "101623449",
+    "area": 277.83,
+    "totalPixels": 321,
+    "validPixels": 317,
+    "tileRatio": 0.9748,
+    "accepted": true
+  },
+  {
+    "id": "594718511",
+    "area": 382.16,
+    "totalPixels": 526,
+    "validPixels": 504,
+    "tileRatio": 0.9603,
+    "accepted": true
+  },
+  {
+    "id": "594718512",
+    "area": 385.59,
+    "totalPixels": 528,
+    "validPixels": 508,
+    "tileRatio": 0.9449,
+    "accepted": true
+  },
+  {
+    "id": "594718513",
+    "area": 420.3,
+    "totalPixels": 578,
+    "validPixels": 568,
+    "tileRatio": 0.8768,
+    "accepted": true
+  },
+  {
+    "id": "594718514",
+    "area": 385.14,
+    "totalPixels": 530,
+    "validPixels": 510,
+    "tileRatio": 0.9255,
+    "accepted": true
+  },
+  {
+    "id": "594718515",
+    "area": 181.06,
+    "totalPixels": 213,
+    "validPixels": 208,
+    "tileRatio": 0.9567,
+    "accepted": true
+  },
+  {
+    "id": "661855722",
+    "area": 132.58,
+    "totalPixels": 128,
+    "validPixels": 128,
+    "tileRatio": 0.9688,
+    "accepted": true
+  }
+]

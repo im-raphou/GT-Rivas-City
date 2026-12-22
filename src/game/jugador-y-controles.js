@@ -21,6 +21,7 @@ const keys = new Set();
 function reset() {
   RivasInterior.flush();
   document.body.classList.remove('indoors');
+  carPlaced=false;
   setDriving(false);
   walkLayer = 'ground';
   cam.position.set(spawn[0], heightAt(...spawn) + 1.72, spawn[1]);
@@ -34,7 +35,7 @@ reset();
 function fit() {
   renderKey = '';
   renderer.setSize(innerWidth, innerHeight, false);
-  for (const camera of [cam, fly, photo, RivasInterior.cam]) {
+  for (const camera of [cam, fly, photo, walkerView.view, RivasInterior.cam]) {
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
   }

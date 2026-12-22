@@ -50,9 +50,43 @@ const coreTrees=(()=>{
   }
  }
 
- const estimates=D.coreSurvey?.treeCandidates||[];
+ const estimates=[...(D.coreSurvey?.treeCandidates||[]),...zarzuelaGround.trees,...choperaIsland.trees,...antaresExterior.trees,...encuentroPark.trees,...sanMarcos.trees,...enebroParking.trees,...lunaBoulevard.trees,...europaGround.trees,...miguelFairground.trees,...futuraEastCourt.trees.filter(t=>!D.t.some(p=>projected(p,t)<2.8)),...futuraRetailCourt.trees.filter(t=>!D.t.some(p=>projected(p,t)<2.8)),...charlieHebdoPark.trees,...gavilanesGround.trees,...higueraCorridor.trees,...alamosSportCourts.trees];
+ // Distinct crown centres in the same IGN PNOA frame as the Monte Ciruelo
+ // square. Only model vegetation outside visible paths/paving and roads.
+ const monteCiruelo=(()=>{
+  if(!cirueloParking)return {accepted:[],rejected:[],safe:()=>false};
+  const {img,rings}=cirueloParking;
+  const samples=[
+   [495,136,3.8],[372,242,3.4],[459,231,3.0],[489,243,3.7],[536,231,4.0],
+   [565,248,3.5],[588,274,4.1],[566,302,4.0],[531,280,3.4],[435,302,3.4],
+   [381,392,2.1],[360,416,2.4],[338,445,2.9],[305,459,2.6],[267,480,3.1],
+   [230,505,2.8],[193,530,2.8],[174,558,2.8],[289,582,3.6],[333,586,3.6],
+   [632,492,3.6],[652,528,5.0],[650,587,4.6],[680,626,5.2],[712,663,4.8],
+   [645,877,4.3],[617,921,4.8],[570,958,4.8],[521,993,4.5],
+  ];
+  const box=surveyBounds(samples.map(([u,v])=>img(u,v))),ways=[];
+  const near=([x,z])=>x>=box[0]-10&&x<=box[2]+10&&z>=box[1]-10&&z<=box[3]+10;
+  for(const [q,w] of D.r)for(let i=1;i<q.length;i++){
+   const seg=q.slice(i-1,i+1);
+   if(surveyOverlap([box[0]-10,box[1]-10,box[2]+10,box[3]+10],surveyBounds(seg)))ways.push([seg,w*.5+.67]);
+  }
+  const axes=surveyWayMask(ways),existing=[...D.t,...EXPANSION.t,...estimates,...D.coreDetails.treeInfo.map(([q])=>q)].filter(near);
+  const localBlocks=D.b.map(b=>b[0]).filter(q=>surveyOverlap(box,surveyBounds(q))),walls=surveyFootprints(localBlocks);
+  const pavement=[...rings,...cirueloWalk.polys,...encuentroPark.surfaces.map(([,q])=>q)];
+  const safe=(x,z)=>!axes(x,z)&&!walls(x,z)&&!localBlocks.some(q=>nearEdge(x,z,q))&&
+   !curbGrid.carriageway(x,z)&&!curbGrid.rise(x,z)&&!outsideCut(x,z)&&!pavement.some(q=>fundInside(x,z,q))&&
+   !existing.some(p=>projected(p,[x,z])<3);
+  const accepted=[],rejected=[];
+  for(const [u,v,r] of samples){
+   const [x,z]=img(u,v);
+   if(safe(x,z)&&!accepted.some(p=>projected(p,[x,z])<Math.max(3,r*.94)))accepted.push([x,z,r]);
+   else rejected.push([u,v]);
+  }
+  return {accepted,rejected,safe,existing:existing.length};
+ })();
+ estimates.push(...monteCiruelo.accepted);
  for(let i=0;i<estimates.length;i++){
-  const [x,z,r]=estimates[i],g=heightAt(x,z),j=random(x*.13+z*2.7),d=random(i*.39);
+  const [x,z,r,lift=0]=estimates[i],g=heightAt(x,z)+lift,j=random(x*.13+z*2.7),d=random(i*.39);
   const c=[0x4c643e,0x557446,0x668552,0x546746][i%4];
   if(j<.16){const h=r*2.2+1.25;trunk(x,z,g,h,.93,0x695a41);
    for(let k=0;k<4;k++){const a=k*Math.PI/2+d;mesh(1,c,x+Math.sin(a)*r*.45,g+h-.10+r*.08*(k%2),z+Math.cos(a)*r*.43,r*.63,r*.29,r*.82,a);}
@@ -69,5 +103,5 @@ const coreTrees=(()=>{
   a.forEach(([x,y,z,sx,sy,sz,ry,color],i)=>{tmp.position.set(x,y,z);tmp.rotation.set(0,ry,0);tmp.scale.set(sx,sy,sz);tmp.updateMatrix();m.setMatrixAt(i,tmp.matrix);m.setColorAt(i,new T.Color(color));});
   m.castShadow=true;m.receiveShadow=true;scene.add(m);
  }
- return {isCore:p=>treeIndex.has(p.join(',')),count:treeIndex.size,estimates:estimates.length,styles:['copa ancha','pino aparasolado','columnar','ornamental']};
+ return {isCore:p=>treeIndex.has(p.join(',')),count:treeIndex.size,estimates:estimates.length,monteCiruelo,styles:['copa ancha','pino aparasolado','columnar','ornamental']};
 })();

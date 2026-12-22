@@ -1,0 +1,79 @@
+{
+  "paving": [
+    {
+      "osm": "197955807",
+      "metres": 96.92,
+      "panels": 188,
+      "masked": 2
+    },
+    {
+      "osm": "197955811",
+      "metres": 25.91,
+      "panels": 51,
+      "masked": 2
+    },
+    {
+      "osm": "1102984367",
+      "metres": 39.81,
+      "panels": 77,
+      "masked": 9
+    },
+    {
+      "osm": "1102984377",
+      "metres": 101.33,
+      "panels": 198,
+      "masked": 0
+    },
+    {
+      "osm": "1110827305",
+      "metres": 35.89,
+      "panels": 70,
+      "masked": 0
+    },
+    {
+      "osm": "1347823600",
+      "metres": 38.24,
+      "panels": 77,
+      "masked": 0
+    }
+  ],
+  "fixture": {
+    "id": "12468845263",
+    "kind": "recicla",
+    "x": -248.71,
+    "z": -79.4,
+    "angle": 0
+  },
+  "paths": [
+    {
+      "id": "1102984367",
+      "found": true,
+      "tested": 25,
+      "clear": 25,
+      "road": 0
+    },
+    {
+      "id": "197955811",
+      "found": true,
+      "tested": 14,
+      "clear": 14,
+      "road": 0
+    },
+    {
+      "id": "1102984377",
+      "found": true,
+      "tested": 53,
+      "clear": 53,
+      "road": 0
+    },
+    {
+      "id": "197955807",
+      "found": true,
+      "tested": 53,
+      "clear": 53,
+      "road": 0
+    }
+  ],
+  "errors": [],
+  "network": []
+}

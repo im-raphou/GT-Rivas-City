@@ -44,13 +44,23 @@ function isWater(x, z) {
     if (x >= a && x <= b && z >= c && z <= d && inside(x, z, q)) return true;
   return false;
 }
-function clear(x, z) {
+function clear(x, z, carCanMount=false) {
   if (x < left || x > right || z < top || z > bottom || isWater(x, z)) return false;
   if (extraGroundObstacles.some(blocked => blocked(x, z))) return false;
   const around = blockIndex.get(Math.floor(x / cell) + ':' + Math.floor(z / cell)) || [];
   for (const k of around) {
     if (x < k.l - 0.49 || x > k.r + 0.49 || z < k.t - 0.49 || z > k.b + 0.49) continue;
+    if (carCanMount&&k.mountableHeight>0) continue;
     if (inside(x, z, k.q) || nearEdge(x, z, k.q)) return false;
   }
   return true;
+}
+
+function wheelCurbHeight(x,z){
+ let rise=curbGrid.rise(x,z);
+ const around=blockIndex.get(Math.floor(x/cell)+':'+Math.floor(z/cell))||[];
+ for(const k of around){
+  if(k.mountableHeight>rise&&x>=k.l&&x<=k.r&&z>=k.t&&z<=k.b&&inside(x,z,k.q))rise=k.mountableHeight;
+ }
+ return rise;
 }

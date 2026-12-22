@@ -1,0 +1,29 @@
+{
+  "name": "GT_Rivas_v046_Movil.html",
+  "bytes": 5229737,
+  "margin": 13143,
+  "measurements": {
+    "PI-02 · pasaje": {
+      "calls": 2814,
+      "triangles": 3793726,
+      "programs": 53,
+      "width": 725,
+      "height": 335
+    },
+    "PI-02 · altura humana": {
+      "calls": 2767,
+      "triangles": 3736944,
+      "programs": 53,
+      "width": 725,
+      "height": 335
+    },
+    "PI-02 · aérea": {
+      "calls": 3902,
+      "triangles": 2799738,
+      "programs": 53,
+      "width": 725,
+      "height": 335
+    }
+  },
+  "failures": []
+}

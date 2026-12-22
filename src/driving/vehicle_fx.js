@@ -33,7 +33,7 @@ const vehicleFX=(()=>{
   light.visible=drivingCar&&signal&&!aerial;
   const fx=-Math.sin(carYaw),fz=-Math.cos(carYaw),rx=Math.cos(carYaw),rz=-Math.sin(carYaw);
   for(let i=0;i<contact.length;i++){
-   const p=contact[i],w=model.wheels[i]?.userData;p.visible=drivingCar&&!!w;
+   const p=contact[i],w=model.wheels[i]?.userData;p.visible=drivingCar&&!carRollover&&!!w;
    if(p.visible){
     const x=carPos.x+rx*w.x-fx*w.z,z=carPos.z+rz*w.x-fz*w.z,y=yAtWheel(x,z);
     if(Math.abs(y-carPos.y)>.54){p.visible=false;continue;}
@@ -44,10 +44,10 @@ const vehicleFX=(()=>{
    light.position.set(carPos.x+fx*1.72,carPos.y+.83,carPos.z+fz*1.72);
    light.target.position.set(carPos.x+fx*26,carPos.y+.02,carPos.z+fz*26);
   }
-  const drift=drivingCar&&!!info.drift;
-  budget+=dt*(drift?Math.min(34,7+slipMps*6):0);
+  const drift=drivingCar&&!!info.drift,burn=drivingCar&&!!info.burnout;
+  budget+=dt*(burn?26:drift?Math.min(34,7+slipMps*6):0);
   while(budget>=1){
-   budget--;const side=cursor%2===0?-1:1, xr=side*.73,zr=-model.spec.wheelbase*.46;
+   budget--;const side=cursor%2===0?-1:1, xr=side*.73,zr=(burn&&info.frontDrive?1:-1)*model.spec.wheelbase*.46;
    puff[cursor]={x:carPos.x+fx*zr+xr*rx,y:carPos.y+.16,z:carPos.z+fz*zr+xr*rz,
     t:0,d:.7+Math.random()*.6,vx:velocityX*.18+.8*(Math.random()-.5),vz:velocityZ*.18+.8*(Math.random()-.5),dust:info.dust};
    cursor=(cursor+1)%count;emitting++;

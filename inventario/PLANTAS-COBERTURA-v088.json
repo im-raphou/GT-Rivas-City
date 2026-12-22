@@ -1,0 +1,91 @@
+{
+  "fuente": "DGC INSPIRE BU 28123, BuildingPart",
+  "partesValidas": 92772,
+  "umbralCobertura": 0.93,
+  "maximoOtraPlanta": 0.055,
+  "sectores": {
+    "01": {
+      "mapa": 447,
+      "plantas_dominantes": 290,
+      "baja": 279,
+      "coincide_con_base_sin_ajustes": 265,
+      "tres_o_mas": 11
+    },
+    "02": {
+      "mapa": 1038,
+      "plantas_dominantes": 368,
+      "tres_o_mas": 31,
+      "coincide_con_base_sin_ajustes": 357,
+      "baja": 337
+    },
+    "03": {
+      "mapa": 1787,
+      "plantas_dominantes": 405,
+      "tres_o_mas": 62,
+      "coincide_con_base_sin_ajustes": 331,
+      "baja": 343,
+      "geometria_corregida": 3
+    },
+    "04": {
+      "mapa": 889,
+      "plantas_dominantes": 68,
+      "tres_o_mas": 5,
+      "coincide_con_base_sin_ajustes": 55,
+      "geometria_corregida": 2,
+      "baja": 63
+    },
+    "05": {
+      "mapa": 2054,
+      "plantas_dominantes": 89,
+      "baja": 88,
+      "coincide_con_base_sin_ajustes": 55,
+      "tres_o_mas": 1,
+      "geometria_corregida": 1
+    },
+    "06": {
+      "mapa": 1910,
+      "plantas_dominantes": 508,
+      "tres_o_mas": 48,
+      "coincide_con_base_sin_ajustes": 440,
+      "baja": 460
+    },
+    "07": {
+      "mapa": 3135,
+      "plantas_dominantes": 110,
+      "tres_o_mas": 9,
+      "coincide_con_base_sin_ajustes": 83,
+      "baja": 101,
+      "geometria_corregida": 4
+    },
+    "08": {
+      "mapa": 451,
+      "plantas_dominantes": 280,
+      "baja": 271,
+      "coincide_con_base_sin_ajustes": 264,
+      "tres_o_mas": 9
+    },
+    "09": {
+      "mapa": 1068,
+      "plantas_dominantes": 189,
+      "baja": 177,
+      "coincide_con_base_sin_ajustes": 157,
+      "tres_o_mas": 12
+    },
+    "10": {
+      "mapa": 1491,
+      "plantas_dominantes": 84,
+      "baja": 68,
+      "coincide_con_base_sin_ajustes": 26,
+      "tres_o_mas": 16,
+      "geometria_corregida": 16
+    },
+    "11": {
+      "mapa": 1223,
+      "plantas_dominantes": 15,
+      "baja": 10,
+      "coincide_con_base_sin_ajustes": 11,
+      "tres_o_mas": 5,
+      "geometria_corregida": 2
+    }
+  }
+}

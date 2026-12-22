@@ -1,0 +1,6 @@
+# 0.79 · Primer pase del Casco Antiguo
+- Exterior de San Marcos (modo suelo, sin interior). Se conserva el polígono y la colisión existentes (OSM 368076271; DGC BU 28123, 6044202VK5664S). El modelo sustituye la caja residencial.
+- Torre lateral con chapitel, molduras, ventanas de campanario, portal y tejas; geometría original. Referencia: [catálogo municipal nº 002](https://www.rivasciudad.es/wp-content/uploads/2019/12/PGOU-2-ORDENACION-MEMORIA-CATALOGO.pdf#page=23). Cotas y detalle de cubierta interpretados, no levantamiento. El punto UTM impreso en el avance no coincide con la huella; se utilizó el polígono oficial y la ortofoto, no el punto del documento.
+- Paño central pavimentado en la plaza del 19 de Abril y copas deducidas de PNOA. Se mantiene la cota/navegación existentes; no se modeló la escalera ni la fachada consistorial de esta plaza.
+- [IGN PNOA, recorte EPSG:25830](https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:25830&BBOX=455890,4464190,456020,4464310&WIDTH=1040&HEIGHT=960&FORMAT=image%2Fjpeg), consulta visual; no se redistribuye la foto.
+- Regresión: pruebas/san-marcos-v079.cjs, Chromium de escritorio y emulación iPhone horizontal, malla, colisión original, altura y caminabilidad del paño. Sin cambios en carreteras ni servicio de metro.

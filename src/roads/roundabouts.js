@@ -27,7 +27,7 @@ const cityRoundabouts=(()=>{
   }add(q,w,n);
  }
  for(const [q,w,c] of D.r)if(drivable.has(c))add(q,w,1);
- const lanes=[],curbs=[],coping=[],median=[],green=[],gravel=[],red=[],paint=[],shrubs=[];
+ const lanes=[],curbs=[],coping=[],median=[],green=[],gravel=[],red=[],paint=[],shrubs=[],northSoil=[],northPlant=[],northStone=[];
  // Inferred visually from the included PNOA orthophoto, not a planting survey.
  const planted=[[146.7,-64.9],[86.1,-1133.6],[221.3,-968.8],[-210,-912.7],[379.3,-889.7],[1103.6,1769],[2182.9,470.7]];
  const paverRed=[[1414.2,2239.3]], stone=[[1018.1,1769.6]];
@@ -56,6 +56,7 @@ const cityRoundabouts=(()=>{
   const inner=cycle.map(p=>{const d=projected(r.c,p);return fundMix(r.c,p,Math.max(.15,(d-half+.18)/d));});
   const outer=cycle.map(p=>{const d=projected(r.c,p);return fundMix(r.c,p,Math.max(.15,(d+half)/d));});
   const lift=isSmall?.096:.205, isGreen=matches(planted,r.c);
+  const isCovibarNorth=projected(r.c,[111.181,-2103.032])<3;
   const fill=isGreen?green:matches(paverRed,r.c)?red:matches(stone,r.c)?gravel:median;
   const lip=p=>fundMix(p,r.c,Math.min(.13,.25/projected(p,r.c)));
 
@@ -73,10 +74,11 @@ const cityRoundabouts=(()=>{
    quadTo(curbs,ya,yb,Yb,Ya);
    quadTo(coping,Ya,Yb,surf(lb,lift+.018),surf(la,lift+.018));
    const pin=(p,t)=>surf(fundMix(r.c,p,t),lift);
-   fill.push(...centerH,...pin(lb,1/insideSteps),...pin(la,1/insideSteps));
+   const section=k=>!isCovibarNorth?fill:k/insideSteps<.23?northStone:k/insideSteps<.58?northPlant:northSoil;
+   section(0).push(...centerH,...pin(lb,1/insideSteps),...pin(la,1/insideSteps));
    for(let k=1;k<insideSteps;k++){
     const t=k/insideSteps,u=(k+1)/insideSteps;
-    quadTo(fill,pin(lb,t),pin(la,t),pin(la,u),pin(lb,u));
+    quadTo(section(k),pin(lb,t),pin(la,t),pin(la,u),pin(lb,u));
    }
   }
   const crossings=near(...r.c).filter(o=>Math.abs(projected(o.p,r.c)-r.r)<2.7&&o.w>=5).map(o=>o.p);
@@ -90,6 +92,7 @@ const cityRoundabouts=(()=>{
     quadTo(paint,a,b,c,d);
    }
   }
+  if(isCovibarNorth)shrubs.push([r.c,1.15,.85,.58]);
   if(isGreen&&!isSmall){
    const seed=(i,t)=>.5+.5*Math.sin(i*12.193+t*21.841+r.c[0]*2.83+r.c[1]*9.56);
    const count=Math.floor(r.r/2)+3;
@@ -100,7 +103,7 @@ const cityRoundabouts=(()=>{
   }
   if(!isSmall){
    // The raised island is physical for cars.
-   blocks.push({q:inner,l:min(inner.map(a=>a[0])),r:max(inner.map(a=>a[0])),t:min(inner.map(a=>a[1])),b:max(inner.map(a=>a[1])),kind:'roundIsland'});
+   blocks.push({q:inner,l:min(inner.map(a=>a[0])),r:max(inner.map(a=>a[0])),t:min(inner.map(a=>a[1])),b:max(inner.map(a=>a[1])),kind:'roundIsland',mountableHeight:isGreen?0:lift});
   }
  }
  function fabric(color,kind){
@@ -118,7 +121,7 @@ const cityRoundabouts=(()=>{
   m.customProgramCacheKey=()=> 'rivas-round-30-'+kind;
   return m;
  }
- for(const [positions,material] of [[lanes,fabric(0x555b64,'asphalt')],[curbs,mat(0xa7a391)],[coping,mat(0xbab5a8)],[median,fabric(0xb4aea0,'paving')],[red,fabric(0x977662,'paving')],[green,fabric(0x7d8554,'grass')],[gravel,fabric(0xa79e88,'gravel')],[paint,mat(0xdfdccc)]]){
+ for(const [positions,material] of [[lanes,fabric(0x555b64,'asphalt')],[curbs,mat(0xa7a391)],[coping,mat(0xbab5a8)],[median,fabric(0xb4aea0,'paving')],[red,fabric(0x977662,'paving')],[green,fabric(0x7d8554,'grass')],[gravel,fabric(0xa79e88,'gravel')],[paint,mat(0xdfdccc)],[northSoil,fabric(0x9a806d,'gravel')],[northPlant,fabric(0x79845a,'grass')],[northStone,fabric(0xc5c1a8,'gravel')]]){
   if(positions.length)fromTriangles(positions,material).castShadow=false;
  }
  if(shrubs.length){

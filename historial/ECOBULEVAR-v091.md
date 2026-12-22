@@ -1,0 +1,7 @@
+# La Luna · Ecobulevar · v0.91
+Cuatro islas entre las calles de las Madres de la Plaza de Mayo y Manuela Malasaña. Se distinguen las zonas de paseo, los parterres discontinuos y las superficies de juego/pavimento. Se ha dibujado el contorno visible, no el equipamiento exacto ni el inventario de especies.
+- Fuente: [ortofoto IGN PNOA](https://pnoa.ign.es/), EPSG:25830, caja 453360,4468760,454650,4470150. La imagen no forma parte del juego. [Contexto municipal del ecobulevar](https://www.rivasciudad.es/noticias/urbanismo-y-vivienda/2016/12/07/229-nuevas-viviendas-de-proteccion-publica/862600043448/).
+- Las superficies se proyectan sobre los triángulos del terreno y se recortan fuera de los viales, carril bici existente y huellas. Los árboles son aproximaciones de las copas visibles; se filtran duplicados próximos a los datos del juego.
+- No se cambia el trazado de calles, la rasante física, las colisiones ni el carril bici. Se mantienen los patios y las cubiertas de las versiones anteriores.
+- Prueba reproducible: `pruebas/ecobulevar-v091.cjs` en escritorio y perfil móvil horizontal.
+- Resultado: 8.636,69 m² de base pavimentada; 3.541,55 m² de parterres sobre dicha base (no se suman como superficie nueva); 342,11 m² de plaza y 144,25 m² de superficie lúdica diferenciada; 31 copas estimadas. 2.850 muestras de superficie y 1.238 de eje de calzada sin solapes detectados; pruebas previas de patios siguen pasando.

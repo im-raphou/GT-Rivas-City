@@ -1,0 +1,189 @@
+{
+  "metodologia": "Un identificador de edificio del modelo cuenta una vez; las cubiertas se separan; la huella de mayor área asigna el sector. Los sectores son de producción, no fronteras administrativas.",
+  "modeloEdificios": 15493,
+  "modeloCubiertas": 327,
+  "modeloPiezas": 15833,
+  "catastro": null,
+  "sectores": [
+    {
+      "id": "01",
+      "sector": "Plaza · Ayuntamiento · Lorca",
+      "ancla": [
+        0,
+        0
+      ],
+      "color": "#e07859",
+      "edificiosModelo": 447,
+      "cubiertasModelo": 52,
+      "registrosCatastro": null,
+      "mapaTiendas": 47,
+      "bancosFuente": 45,
+      "arbolesFuente": 37
+    },
+    {
+      "id": "02",
+      "sector": "Los Artos · César Manrique · Cerro",
+      "ancla": [
+        500,
+        -40
+      ],
+      "color": "#edb75d",
+      "edificiosModelo": 1038,
+      "cubiertasModelo": 139,
+      "registrosCatastro": null,
+      "mapaTiendas": 18,
+      "bancosFuente": 0,
+      "arbolesFuente": 0
+    },
+    {
+      "id": "03",
+      "sector": "Covibar · Urbanizaciones",
+      "ancla": [
+        75,
+        -1230
+      ],
+      "color": "#63bbaa",
+      "edificiosModelo": 1787,
+      "cubiertasModelo": 13,
+      "registrosCatastro": null,
+      "mapaTiendas": 5,
+      "bancosFuente": 0,
+      "arbolesFuente": 0
+    },
+    {
+      "id": "04",
+      "sector": "La Luna · norte",
+      "ancla": [
+        965,
+        -2690
+      ],
+      "color": "#76a3d8",
+      "edificiosModelo": 889,
+      "cubiertasModelo": 0,
+      "registrosCatastro": null,
+      "mapaTiendas": 0,
+      "bancosFuente": 0,
+      "arbolesFuente": 0
+    },
+    {
+      "id": "05",
+      "sector": "La Partija · Santa Marta",
+      "ancla": [
+        1335,
+        -1520
+      ],
+      "color": "#8dc6ea",
+      "edificiosModelo": 2054,
+      "cubiertasModelo": 5,
+      "registrosCatastro": null,
+      "mapaTiendas": 3,
+      "bancosFuente": 0,
+      "arbolesFuente": 0
+    },
+    {
+      "id": "06",
+      "sector": "Santa Mónica · El Tejar",
+      "ancla": [
+        990,
+        -690
+      ],
+      "color": "#d099b3",
+      "edificiosModelo": 1910,
+      "cubiertasModelo": 24,
+      "registrosCatastro": null,
+      "mapaTiendas": 8,
+      "bancosFuente": 0,
+      "arbolesFuente": 0
+    },
+    {
+      "id": "07",
+      "sector": "Las Canteras · Los Montecillos",
+      "ancla": [
+        2210,
+        260
+      ],
+      "color": "#9b95d9",
+      "edificiosModelo": 3135,
+      "cubiertasModelo": 4,
+      "registrosCatastro": null,
+      "mapaTiendas": 13,
+      "bancosFuente": 0,
+      "arbolesFuente": 0
+    },
+    {
+      "id": "08",
+      "sector": "Bellavista · Santa Ana · polígonos oeste",
+      "ancla": [
+        50,
+        830
+      ],
+      "color": "#8ebf70",
+      "edificiosModelo": 451,
+      "cubiertasModelo": 57,
+      "registrosCatastro": null,
+      "mapaTiendas": 23,
+      "bancosFuente": 0,
+      "arbolesFuente": 0
+    },
+    {
+      "id": "09",
+      "sector": "Rivas Futura · H2O",
+      "ancla": [
+        1860,
+        1580
+      ],
+      "color": "#b7ab69",
+      "edificiosModelo": 1068,
+      "cubiertasModelo": 33,
+      "registrosCatastro": null,
+      "mapaTiendas": 94,
+      "bancosFuente": 0,
+      "arbolesFuente": 0
+    },
+    {
+      "id": "10",
+      "sector": "Pueblo · Casco Antiguo",
+      "ancla": [
+        2530,
+        3179
+      ],
+      "color": "#73bc89",
+      "edificiosModelo": 1491,
+      "cubiertasModelo": 0,
+      "registrosCatastro": null,
+      "mapaTiendas": 0,
+      "bancosFuente": 0,
+      "arbolesFuente": 0
+    },
+    {
+      "id": "11",
+      "sector": "Miguel Ríos · Levante · Lagos",
+      "ancla": [
+        3100,
+        2250
+      ],
+      "color": "#80a2a3",
+      "edificiosModelo": 1223,
+      "cubiertasModelo": 0,
+      "registrosCatastro": null,
+      "mapaTiendas": 0,
+      "bancosFuente": 0,
+      "arbolesFuente": 0
+    },
+    {
+      "id": "12",
+      "sector": "Periferia fuera del mapa jugable",
+      "ancla": [
+        0,
+        0
+      ],
+      "color": "#687980",
+      "edificiosModelo": 0,
+      "cubiertasModelo": 0,
+      "registrosCatastro": null,
+      "mapaTiendas": 0,
+      "bancosFuente": 0,
+      "arbolesFuente": 0
+    }
+  ]
+}

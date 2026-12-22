@@ -1,0 +1,7 @@
+# Puente de Juan Gris sobre la L9
+
+La aproximación oeste del juego seguía el fondo de la trinchera del metro en vez de continuar sobre él. Se corrigió el nivel manteniendo eje, tablero estructural de 29,50 m, anchura, vías y puentes vecinos. Se amplió en 14 m solamente la longitud del empalme occidental, amarrado al perfil del camino fuera del corte. Los cambios de nivel físico se separan de los pequeños márgenes visuales. Se añadió continuidad en el acabado de asfalto, se oculta la pintura central duplicada bajo el tablero y se modelan las caras de contención de los empalmes.
+
+Fuentes: [PNOA ortofoto](https://pnoa.ign.es/pnoa-imagen/ortofotos-pnoa-maxima-actualidad) y [IGN MDS05](https://pnoa.ign.es/pnoa-lidar/modelo-digital-de-superficies), servido por WCS mds05, EPSG:25830 BBOX 455585,4465110,455745,4465250. Las muestras centrales y de carril dan 570 m en la mayor parte del tablero (malla de 5 m, resolución vertical del archivo de un metro; alguna celda en el borde da 569 m). El perfil se ajusta al modelo superficial y a las cotas del firme del juego antes de la trinchera; no es una nivelación de precisión ni una medida separada del LiDAR clase 17. El archivo JSON guarda las muestras derivadas y el WCS no se redistribuye.
+
+Prueba en Chromium de escritorio y móvil emulado: sondas cada ~0,35 m, dos vueltas con física del vehículo a unos 38 km/h y comprobación de las dos transiciones sin tocar bordillo ni saltar. Mantiene el servidor online, archivos de metro y tren; también se ejecutó el replay de servicio de la L9 en el cliente.

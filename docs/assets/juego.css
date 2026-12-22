@@ -347,6 +347,14 @@ body {
   max-width: min(570px, calc(100vw - 235px));
   flex-wrap: wrap;
 }
+/* Extra destinations only in the open map, not over the driving view. */
+.map .map-sites{display:none}
+.map.large .map-sites{display:flex;flex-wrap:wrap;gap:.28rem;position:absolute;z-index:2;
+ bottom:2.55rem;left:.65rem;max-width:calc(100% - 1.3rem)}
+.map .map-site{padding:.49rem .58rem;border-radius:.42rem;background:#203129ed;
+ color:#ffe2a3;border:1px solid #d5b87bad;font-weight:800;
+ font-size:clamp(.65rem,2vmin,.85rem);letter-spacing:.035em;cursor:pointer}
+.map .map-site:focus-visible{outline:2px solid #fff3d4;outline-offset:3px}
 #carInfo {
   display: none;
   position: absolute;
@@ -689,3 +697,16 @@ body.cinema #vehicleSwitches,body.tuning #vehicleSwitches,body:has(.map.large) #
 #grimeyStage:not([hidden]){position:absolute;z-index:11;right:13px;bottom:55px;cursor:pointer;background:#192a26;color:#f3d9aa;border:1px solid #d6bd89;border-radius:4px;padding:8px 11px;font:800 11px system-ui}
 #grimeyStage[aria-pressed='true']{background:#e8c98d;color:#182a1f}
 @media (max-height:550px){#grimeyStage:not([hidden]){bottom:15vh;right:calc(4.8vw + 68px)}}
+
+#bootStatus:not([hidden]){display:block;color:#ecd9ae;margin:.8rem 0 .45rem;font-size:.88rem}.start-actions button:disabled{opacity:.55;cursor:wait}
+#onlineState:not([hidden]){display:flex;align-items:center;gap:7px;position:absolute;z-index:5;left:18px;top:122px;padding:4px 5px 4px 10px;background:#142828ee;border:1px solid #6be4d35c;border-radius:20px;color:#b1fff3;font:700 12px system-ui;pointer-events:auto}
+.online-dot{width:7px;height:7px;border-radius:50%;background:#76f3e7}
+#onlineLeave{min-width:34px;min-height:32px;border:0;border-radius:50%;background:#285049;color:#d1fff6;font-size:19px;cursor:pointer}
+#enterOnline{background:#a3f7de;color:#10271f;border:1px solid #a3f7de}
+#enterOnline:disabled{opacity:.52}
+#onlineStartStatus:not([hidden]){display:block;color:#a3f7de;font:650 13px system-ui;margin:9px 0}
+#onlineMenu[aria-pressed="true"]{color:#a3f7de}
+@media(max-width:850px) and (orientation:landscape){
+ .mobile-edition #onlineState:not([hidden]){top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px}
+ .mobile-edition #onlineLeave{min-height:31px;min-width:31px}
+}

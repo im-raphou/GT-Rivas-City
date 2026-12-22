@@ -1,0 +1,6 @@
+# 0.84 · Adosados de Calle del Enebro
+- La primera pasada de cubiertas usa cinco ejes de cumbrera dibujados sobre el [recorte de ortofoto del IGN PNOA](https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:25830&BBOX=455335,4468750,455585,4468945&WIDTH=1400&HEIGHT=1092&FORMAT=image%2Fjpeg), ajustados a las huellas existentes. Teja recreada con un material del juego; la ortofoto de referencia no se incluye.
+- La altura de cumbrera y los aleros son estimaciones, no medidas de levantamiento. No se representan antenas, paneles ni mobiliario privado. Las cubiertas vecinas que no encajan con los ejes conservan su forma anterior.
+- El corte de cada triángulo en la cumbrera conserva los entrantes y evita extender el tejado sobre parcelas contiguas. Los volúmenes bajos de Catastro, el perímetro de colisión, el aparcamiento y la red de calles conservan su geometría anterior.
+- Resultado: 23 huellas con cubierta nueva, de cinco bandas. Las nueve candidatas restantes no superaron el encaje de la cumbrera en el volumen principal y no se modificaron.
+- Validación: `pruebas/enebro-cubiertas-v084.cjs` en Chromium de escritorio y emulación móvil en horizontal, más prueba del servidor.

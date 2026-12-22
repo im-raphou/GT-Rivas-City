@@ -50,7 +50,14 @@ const futuraViaduct=(()=>{
   const surface=approach?Math.max(y,ground):y;
   return mixR(ground,surface,k)+(raised(u,v)?.145*k:0);
  }
- function at(route,d,side=0){const u=clampN(d+start,start,end),[x,z]=P(u,side);return {x,z,dx,dz,y:height(u,side),side,covered:false};}
+ // The mesh keeps its anti-flicker clearance. Physical navigation instead
+ // meets the exact adjoining ground height, fading only that offset at each end.
+ function travelHeight(u,v){
+  const [x,z]=P(u,v),edgeOffset=.073-curbGrid.rise(x,z);
+  const tie=1-smoothN(Math.min(u-start,end-u)/7);
+  return height(u,v)-edgeOffset*tie;
+ }
+ function at(route,d,side=0){const u=clampN(d+start,start,end),[x,z]=P(u,side);return {x,z,dx,dz,y:travelHeight(u,side),side,covered:false};}
  function entry(x,z,layer,currentY,radius,from){
   const own=layer===r.id;
   if(!own&&layer!=='ground')return null;
@@ -62,7 +69,7 @@ const futuraViaduct=(()=>{
   }
   if(outside||v<northEdge(u)+radius+.08||v>vMax-radius-.08)return null;
   if(radius>=.55&&!((v>nL(u)+radius+.035&&v<nR(u)-radius-.035)||(v>sL(u)+radius+.035&&v<sR(u)-radius-.035)))return null;
-  const y=height(u,v),onEnd=(u<=start+9.5||u>=end-9.5);
+  const y=travelHeight(clampN(u,start,end),v),onEnd=(u<=start+9.5||u>=end-9.5);
   // Only from either end. A player already below mid-span cannot snap to the roadway.
   if(!own&&(!onEnd||Math.abs(y-currentY)>1.00))return null;
   return {layer:r.id,y,hit:{s:u-start,side:v,r,dist:Math.abs(v)}};
@@ -154,16 +161,19 @@ const futuraViaduct=(()=>{
   paintLine(c+.07,v+.008,c-.26,v,.026);paintLine(c+.07,v+.008,c+.24,v-.115,.026);
   paintLine(c+.24,v-.115,c+.271,v,.026);paintLine(c+.20,v-.13,c+.31,v-.13,.024);
  }
- const colors={road:0x454954,green:0x677852,grey:0xbab9ad,bike:0x517644,coping:0xc2bdb1,paint:0xe4e5d7,face:0x858780,underside:0x6a6d66,rail:0x76877c,lamp:0x848e88,shrub:0x597447};
+ const colors={road:urbanAsphaltColor,green:0x677852,grey:0xbab9ad,bike:0x517644,coping:0xc2bdb1,paint:0xe4e5d7,face:0x858780,underside:0x6a6d66,rail:0x76877c,lamp:0x848e88,shrub:0x597447};
  const paver=new T.MeshStandardMaterial({color:colors.grey,roughness:.92,side:T.DoubleSide});
  paver.onBeforeCompile=s=>{
   s.vertexShader='varying vec2 FV;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nFV=vec2(dot(position.xz,vec2(.9124,-.4093)),dot(position.xz,vec2(.4093,.9124)));');
   s.fragmentShader='varying vec2 FV;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec2 p=FV/vec2(.265,.185); p.x+=.5*mod(floor(p.y),2.); vec2 db=abs(fract(p)-.5); diffuseColor.rgb*=1.-(1.-smoothstep(.10,.55,max(length(dFdx(p)),length(dFdy(p)))))*.24*smoothstep(.419,.492,max(db.x,db.y));');
  };
  paver.customProgramCacheKey=()=> 'futura-pavers';
+ const deckAsphalt=new T.MeshStandardMaterial({color:colors.road,roughness:.94,side:T.DoubleSide});
+ deckAsphalt.onBeforeCompile=makeRoadFinish('asphalt');
+ deckAsphalt.customProgramCacheKey=()=> 'rivas-deck-shared-asphalt';
  for(const [key,arr] of Object.entries(g)){
   const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(arr,3));geom.computeVertexNormals();
-  const o=new T.Mesh(geom,key==='grey'?paver:new T.MeshStandardMaterial({color:colors[key],roughness:.94,side:T.DoubleSide}));
+  const o=new T.Mesh(geom,key==='grey'?paver:key==='road'?deckAsphalt:new T.MeshStandardMaterial({color:colors[key],roughness:.94,side:T.DoubleSide}));
   o.name='Aurelio Álvarez: '+key;o.castShadow=key==='face'||key==='underside';o.receiveShadow=true;scene.add(o);
  }
  for(const key of ['rail','lamp','shrub']){
@@ -176,7 +186,7 @@ const futuraViaduct=(()=>{
    const y0=[],checks=[];
    for(const u of [start+.5,start+8,0,8,17,26,L-2,L+8,end-1]){
     const v=sample.a?center(sample.a,u)+(k===0?-1.56:1.56):lanePath(sample.path,u);
-    const [x,z]=P(u,v),y=height(u,v),s=navigation(x,z,r.id,y,sample.radius,P(u-.2,v));
+    const [x,z]=P(u,v),y=travelHeight(u,v),s=navigation(x,z,r.id,y,sample.radius,P(u-.2,v));
     checks.push(!!s&&s.layer===r.id&&Math.abs(s.y-y)<.02);y0.push(y);
    }
    examples.push({name:sample.key+(sample.n?':'+k:''),checks,y0});

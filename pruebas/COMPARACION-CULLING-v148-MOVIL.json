@@ -1,0 +1,145 @@
+{
+  "identicalMeshesExceptGrouping": true,
+  "colliders": "cc9df887f88854d26827aceb7fc6b229ebed5cea9707778c5f5c81654ef30bab",
+  "batches": {
+    "5198676": {
+      "instances": 49704,
+      "batches": 111,
+      "diameterBefore": 4724.727636786197,
+      "diameterMaxAfter": 353.85002128184556
+    },
+    "11643035": {
+      "instances": 8284,
+      "batches": 111,
+      "diameterBefore": 4725.050193958512,
+      "diameterMaxAfter": 354.52232484230336
+    }
+  },
+  "cameras": {
+    "plaza": {
+      "main": {
+        "callsBefore": 1425,
+        "callsAfter": 1497,
+        "trianglesBefore": 3371631,
+        "trianglesAfter": 2949183,
+        "facadeTrianglesBefore": 838656,
+        "facadeTrianglesAfter": 416208
+      },
+      "shadow": {
+        "callsBefore": 2439,
+        "callsAfter": 2501,
+        "trianglesBefore": 1545413,
+        "trianglesAfter": 1100645,
+        "facadeTrianglesBefore": 935796,
+        "facadeTrianglesAfter": 491028
+      },
+      "image": {
+        "pixels": 242875,
+        "different": 0,
+        "ratio": 0.0,
+        "maxChannelDifference": 0,
+        "meanAbsChannelDifference": 0.0
+      }
+    },
+    "partija": {
+      "main": {
+        "callsBefore": 226,
+        "callsAfter": 224,
+        "trianglesBefore": 1284354,
+        "trianglesAfter": 588498,
+        "facadeTrianglesBefore": 695856,
+        "facadeTrianglesAfter": 0
+      },
+      "shadow": {
+        "callsBefore": 33,
+        "callsAfter": 35,
+        "trianglesBefore": 916611,
+        "trianglesAfter": 223947,
+        "facadeTrianglesBefore": 733932,
+        "facadeTrianglesAfter": 41268
+      },
+      "image": {
+        "pixels": 242875,
+        "different": 0,
+        "ratio": 0.0,
+        "maxChannelDifference": 0,
+        "meanAbsChannelDifference": 0.0
+      }
+    },
+    "levante": {
+      "main": {
+        "callsBefore": 474,
+        "callsAfter": 510,
+        "trianglesBefore": 2247654,
+        "trianglesAfter": 1671966,
+        "facadeTrianglesBefore": 744612,
+        "facadeTrianglesAfter": 168924
+      },
+      "shadow": {
+        "callsBefore": 76,
+        "callsAfter": 92,
+        "trianglesBefore": 835249,
+        "trianglesAfter": 235153,
+        "facadeTrianglesBefore": 745020,
+        "facadeTrianglesAfter": 144924
+      },
+      "image": {
+        "pixels": 242875,
+        "different": 0,
+        "ratio": 0.0,
+        "maxChannelDifference": 0,
+        "meanAbsChannelDifference": 0.0
+      }
+    },
+    "aire": {
+      "main": {
+        "callsBefore": 1843,
+        "callsAfter": 1861,
+        "trianglesBefore": 2292132,
+        "trianglesAfter": 1678164,
+        "facadeTrianglesBefore": 907416,
+        "facadeTrianglesAfter": 293448
+      },
+      "shadow": {
+        "callsBefore": 2660,
+        "callsAfter": 2720,
+        "trianglesBefore": 1536886,
+        "trianglesAfter": 1091782,
+        "facadeTrianglesBefore": 935796,
+        "facadeTrianglesAfter": 490692
+      },
+      "image": {
+        "pixels": 242875,
+        "different": 0,
+        "ratio": 0.0,
+        "maxChannelDifference": 0,
+        "meanAbsChannelDifference": 0.0
+      }
+    },
+    "lateral": {
+      "main": {
+        "callsBefore": 3149,
+        "callsAfter": 3155,
+        "trianglesBefore": 2071813,
+        "trianglesAfter": 1393801,
+        "facadeTrianglesBefore": 870240,
+        "facadeTrianglesAfter": 192228
+      },
+      "shadow": {
+        "callsBefore": 1570,
+        "callsAfter": 1634,
+        "trianglesBefore": 1501900,
+        "trianglesAfter": 1080184,
+        "facadeTrianglesBefore": 935004,
+        "facadeTrianglesAfter": 513288
+      },
+      "image": {
+        "pixels": 242875,
+        "different": 0,
+        "ratio": 0.0,
+        "maxChannelDifference": 0,
+        "meanAbsChannelDifference": 0.0
+      }
+    }
+  }
+}

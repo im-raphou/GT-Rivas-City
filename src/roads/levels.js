@@ -245,8 +245,8 @@ function navigation(x,z,layer,currentY,radius=.0,from=null){
   if(Math.abs(y-currentY)<1.12)return {layer:r.id,y,hit};
  }
  if(outsideCut(x,z)){const y=espiralRingHeight(x,z);if(y!==null&&Math.abs(currentY-y)<.92)return {layer:'ground',y,hit:null};return null;}
- if(!clear(x,z)||zigurat.blocked(x,z))return null;
- const h=espiralRingHeight(x,z)??(radius<.55?southLandmarks?.walkingY?.(x,z):null)??(heightAt(x,z)+curbGrid.rise(x,z));
+ if(!clear(x,z,radius>=.55)||zigurat.blocked(x,z))return null;
+ const h=espiralRingHeight(x,z)??(radius<.55?southLandmarks?.walkingY?.(x,z):null)??(heightAt(x,z)+(radius>=.55?wheelCurbHeight(x,z):curbGrid.rise(x,z)));
  if(Math.abs(h-currentY)>1.30)return null;
  return {layer:'ground',y:h,hit:null};
 }

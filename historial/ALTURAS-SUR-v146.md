@@ -1,0 +1,20 @@
+# Volúmenes diferenciados · Urbanizaciones, Futura, Pueblo y Levante (v0.146)
+## Método
+- DGC INSPIRE Buildings/28123-RIVAS VACIAMADRID, BuildingPart, versión local de agosto 2026; OSM huellas base existentes; IGN PNOA ortofotografía consultada mediante WMS (EPSG:25830, 2 px/m), sin distribuir fotos o texturas.
+- Cada candidato es una única huella del modelo sin especialización previa. Alturas nominales (2,95 m por planta +0,31) según el número de plantas sobre rasante de las partes DGC, no una medición directa de fachada, tejado o cornisa. Intersección de las partes del Catastro con la huella OSM: ≥95,5% directo, solape máximo 0,3%; mínimo dos alturas significativas (12 m² o 3,5% de huella), comprobación geométrica de redondeos y continuidad. Pequeños márgenes sin coincidencia directa asignados a parte vecina, no son mediciones. Se conserva la huella y colisión de origen.
+- Siete marcos de fuente 03w,03e,03n,09,10w,10e,11, revisados visualmente contra sus huellas. Los dos edificios al lado de equipamientos no se identifican aquí como residenciales o accesibles. Se preserva cualquier acceso y clasificación original.
+- Tono aproximado de tejado por color predominante observado. Variación por partes solo si la muestra independiente es concluyente. No se suponen pendientes exactas ni se copian imágenes. No se han alterado entradas, calles, carril bici, aceras, árboles ni circulación.
+- La capa nueva se mantiene separada de v0.144; `residentialSouthData` y `residentialSouthMass`. Se mantiene el código de malla común, la misma división en tiles y materiales.
+- Calles orientativas: Dolores Ibárruri/Plaza de Clarín y Jazmín; José Manuel Caballero Bonald y 1º de Mayo; Margarita Salas y Marcial Lalanda; Antonio López/Catalina San Martín, Manuel Azaña, Levante y Frida Kahlo.
+- Las 25 cubiertas adicionales del conjunto repetido de Caballero Bonald se reconocen en el mismo marco de ortofoto: se asigna tono grafito, sin elevarlas ni copiar sus alturas vecinas. Otras cinco cubiertas adyacentes a Catalina San Martín y Antonio López se ajustan a claro, arena o grafito. En cada caso se exige cara de tejado visible y se conserva la geometría.
+- Los marcos WMS exactos y sus referencias OSM están enumerados en `inventario/PNOA-MARCOS-v146.json`. Las fotos fuente quedan fuera del ZIP. Para regenerarlos, usar el servicio IGN https://www.ign.es/wms-inspire/pnoa-ma, capa OI.OrthoimageCoverage, WMS 1.1.1, SRS EPSG:25830, tamaños doble de escala en metros.
+
+Una candidata (1215806228) mantiene el tono anterior: un rayo en un triángulo diminuto no alcanzó su cubierta esperada. No se modifica esa geometría a ciegas.
+
+## Resultados
+- 27 huellas escalonadas con 185 volúmenes según DGC: 9 sector03, 4 sector09, 2 sector10, 12 sector11. Superficie de huella 25407.410 m², plantas entre 1 y 10; cobertura directa mínima 95.5577%, ponderada 97.0488%. Ningún solape superior a 1 m² con otros contornos no-canopy en la prueba `tools/cartografia/solapes_sur_146.py`.
+- 30 cubiertas adicionales con tonos aproximados (25 en la familia de Caballero Bonald y cinco vecinas de otros conjuntos). Total 57 huellas con alguna mejora, no 57 nuevos edificios exactos.
+- Ambas versiones: 3644/3644 rayos de volúmenes y 852/852 rayos de tonos; cero ocultaciones, fallos de material, alturas bajo terreno o colisiones inesperadas en los puntos muestreados. 780 tramos de pared compartidos omitidos y 1369 externos expuestos.
+- Hash de colisiones idéntico: cc9df887f88854d26827aceb7fc6b229ebed5cea9707778c5f5c81654ef30bab. Regresiones completas v0.144 (20.790 rayos) y v0.145 (Partija, incluido recorrido) idénticas a los informes previos; la última incorporación de tono no toca geometría.
+- Generación de partes y tonos reproducida con hashes exactos.
+- Perfil CPU a ready, cuatro Chromium seriales alternados AB/BA: v145 24.565/23.064 s; v146 23.228/23.048 s; medianas 23.815→23.138. Fase masas 1069/914→644/904 ms. Es una muestra pequeña; no atribuimos una mejora de velocidad a añadir detalle. Triángulos de muros/tejados de expansión 255.162→258.518 (+3.356, +1,32% de esa categoría), mismas 75 mallas de cada tipo. No es FPS ni medida en Vector.

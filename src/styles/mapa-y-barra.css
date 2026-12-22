@@ -129,3 +129,11 @@
   max-width: min(570px, calc(100vw - 235px));
   flex-wrap: wrap;
 }
+/* Extra destinations only in the open map, not over the driving view. */
+.map .map-sites{display:none}
+.map.large .map-sites{display:flex;flex-wrap:wrap;gap:.28rem;position:absolute;z-index:2;
+ bottom:2.55rem;left:.65rem;max-width:calc(100% - 1.3rem)}
+.map .map-site{padding:.49rem .58rem;border-radius:.42rem;background:#203129ed;
+ color:#ffe2a3;border:1px solid #d5b87bad;font-weight:800;
+ font-size:clamp(.65rem,2vmin,.85rem);letter-spacing:.035em;cursor:pointer}
+.map .map-site:focus-visible{outline:2px solid #fff3d4;outline-offset:3px}

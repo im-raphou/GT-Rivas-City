@@ -29,6 +29,7 @@ wallsMaterial.onBeforeCompile=shader=>{
  bool cov=fam==3.;
  bool covMid=fam==4.;
  bool covLine=fam==5.;
+ bool rowHouse=fam>=6.;
  float pitch=cov?2.54:covMid?2.8:covLine?3.7:Z<.5?mix(2.42,3.10,step(1.5,fam)):Z<1.5?mix(2.51,3.06,step(1.5,fam)):Z<2.5?6.6:Z<3.5?3.4:Z<4.5?4.6:Z<5.5?2.2:Z<6.5?3.:Z<7.5?2.9:4.7;
  float cols=max(1.,floor(L/pitch+.30));
  float xf=x/max(.01,L)*cols, yf=max(0.,y/max(.01,H-.27)*floors);
@@ -42,7 +43,18 @@ wallsMaterial.onBeforeCompile=shader=>{
   float mortar=smoothstep(.44,.49,max(abs(fract(b.x)-.5),abs(fract(b.y)-.5)));
   brick=(randF(floor(b)+seed)*.15-mortar*.14)*micro;
  }
- if(Z<.5){
+ if(rowHouse){
+  float visible=step(fam,7.);
+  float styleVariation=step(.49,randF(vec2(seed,bay.x)));
+  vec4 glazed=mix(vec4(.22,.37,.77,.82),vec4(.27,.34,.72,.81),styleVariation);
+  glass=visible*rr(f,glazed,aa);
+  frame=visible*rr(f,glazed+vec4(-.05,-.055,.052,.045),aa);
+  sill=visible*rr(f,vec4(.16,.27,.84,.33),aa);
+  float shutters=step(.63,randF(vec2(seed,bay.x)));
+  glass*=1.-.72*shutters*band(f.y,.63,.82,aa);
+  panel=.17*band(y,.05,.51,.05)+.12*band(y,H-.31,H-.12,.04);
+  door=0.; // entrances were not verified and are not represented
+ }else if(Z<.5){
   float asym=randF(vec2(seed,bay.x));
   glass=rr(f,vec4(.22+asym*.10,.33,.74+asym*.06,.82),aa);
   frame=rr(f,vec4(.17+asym*.10,.29,.80+asym*.06,.86),aa);
@@ -202,9 +214,91 @@ const covibarFamily=(()=>{
  }
  return {ids,results,elapsed:performance.now()-start};
 })();
+/* Roof silhouettes traced from IGN PNOA (local reference in historial).
+   Relative relief is deliberately modest: imagery alone does not give heights.
+   Only w668837467, using the existing facade geometry buffer and base height. */
+let cirueloRoofAudit=null;
+function monteCirueloRoof(q,y){
+ const [E,N,a,b,c,d]=CITYWIDE.georef,det=a*d-b*c;
+ const img=(u,v)=>{const U=453443+u/6-E,V=4468131-v/6-N;return [(U*d-V*c)/det,(V*a-U*b)/det];};
+ const mapped=[
+  ['terracota',[[535,435],[552,440],[545,463],[528,459]],.64],
+  ['terracota',[[503,568],[523,574],[515,603],[495,598]],.72],
+  ['terracota',[[216,655],[242,661],[235,686],[209,680]],.51],
+  ['terracota',[[341,691],[368,697],[363,711],[337,705]],.62],
+  ['terracota',[[461,720],[489,726],[484,744],[456,738]],.66],
+  ['terracota',[[608,723],[620,726],[617,741],[605,738]],.50],
+  ['terracota',[[601,743],[627,750],[622,765],[596,759]],.65],
+  ['terracota',[[309,843],[327,848],[321,869],[303,864]],.74],
+  ['terracota',[[281,978],[305,985],[302,995],[278,990]],.50],
+  ['patio',[[337,716],[352,719],[349,731],[334,728]],.43],
+  ['patio',[[472,700],[489,704],[486,715],[469,712]],.43],
+  ['patio',[[291,900],[307,903],[298,938],[282,934]],.48],
+ ];
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const push=(p,h,c)=>roofs.push(p[0],h,p[1],c.r,c.g,c.b);
+ const paint=(z,h,c)=>{
+  for(const ids of T.ShapeUtils.triangulateShape(z.map(p=>new T.Vector2(...p)),[])){
+   const t=ids.map(i=>z[i]);if(cross(...t)>0)t.reverse();
+   for(const p of t)push(p,h,c);
+  }
+ };
+ const flank=(q,y0,y1,c)=>{
+  for(const [i,p] of q.entries()){
+   const r=q[(i+1)%q.length];
+   for(const [a,y] of [[p,y0],[r,y0],[r,y1],[p,y0],[r,y1],[p,y1]])push(a,y,c);
+  }
+ };
+ paint(q,y,rgba(0xb7ad94));
+ let skipped=0;const parts=[];
+ for(const [kind,v,rise] of mapped){
+  const ring=v.map(p=>img(...p)),mid=[0,1].map(k=>ring.reduce((s,p)=>s+p[k]/ring.length,0));
+  const probes=[...ring,mid,...ring.map((p,i)=>p.map((x,k)=>(x+ring[(i+1)%ring.length][k])*.5))];
+  if(!probes.every(p=>inside(...p,q))){skipped++;continue;}
+  if(kind==='terracota'){
+   flank(ring,y,y+rise,rgba(0x9a8b77));paint(ring,y+rise,rgba(0x8c6255));
+  }else{
+   const inner=ring.map(p=>p.map((x,k)=>mid[k]+(x-mid[k])*.71));
+   flank(ring,y,y+rise,rgba(0xb6aca0));flank(inner,y+.035,y+rise,rgba(0x8b7e6a));
+   paint(inner,y+.035,rgba(0x595951));
+   for(const [i,p] of ring.entries()){
+    const n=(i+1)%ring.length;
+    paint([p,ring[n],inner[n],inner[i]],y+rise,rgba(0xc8beac));
+   }
+  }
+  parts.push({kind,ring,mid,rise});
+ }
+ return {q,y,parts,skipped,ref:'IGN PNOA'};
+}
 const naranjoPilot=new Set(['668837467','668838841']), naranjoAudit=[];
+function zarzuelaRoof(q,edges,profile,topY,rc,dir,k,h,wallColor){
+  const rY=p=>topY+zarzuelaHouses.ridgeY(profile,p);
+  for(const side of [-1,1]){
+   const polygon=zarzuelaHouses.clip(q,profile,side);
+   for(const tri of T.ShapeUtils.triangulateShape(polygon.map(p=>new T.Vector2(...p)),[])){
+    const [a,b,c]=tri.map(i=>polygon[i]),area=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+    if(Math.abs(area)<1e-5)continue;
+    if(area>0)tri.reverse();
+    for(const i of tri){const p=polygon[i];roofs.push(p[0],rY(p),p[1],rc.r,rc.g,rc.b);}
+    profile.triangles++;
+   }
+  }
+  for(const e of edges){
+   if(e.L<.055)continue;
+   const v=profile.cross(e.a)-profile.mid,w=profile.cross(e.b)-profile.mid,steps=v*w<0?[0,v/(v-w),1]:[0,1];
+   const cfg={...k,L:e.L,front:16,h,floors:k.floors};
+   for(let j=1;j<steps.length;j++){
+    const u=steps[j-1]*e.L,t=steps[j]*e.L,p=localPt(e,u),q=localPt(e,t);
+    const a=[p[0],topY-.015,p[1],u,k.cy],b=[q[0],topY-.015,q[1],t,k.cy],
+          c=[p[0],rY(p),p[1],u,k.cy],d=[q[0],rY(q),q[1],t,k.cy],normal=[e.nx,e.nz],color=rgba(wallColor);
+    if(dir>0){wallTri(a,d,b,normal,color,cfg);wallTri(a,c,d,normal,color,cfg);}
+    else{wallTri(a,b,d,normal,color,cfg);wallTri(a,d,c,normal,color,cfg);}
+   }
+  }
+}
+const casasRomanasAudit=new Map(),almendrosAudit=[],almendrosColliders=new Set();
 const drawnBuildings=D.b.flatMap(row=>{
- const [poly,h,k,id,profile,floors]=row, tier=D.roofTiers?.[id];
+ const [poly,h,k,id,profile,floors]=row, tier=casasRomanasSurvey[id]?.tiers||D.roofTiers?.[id]||gavilanesTierFit[id]?.map(([f,p])=>[p,f])||almendrosBodies[id]?.[1].map(([f,p])=>[p||poly,f]);
  return tier?tier.map(([q,f])=>[q,h,k,id,profile,floors,row[6],f,poly]):[row];
 });
 for(let idx=0;idx<drawnBuildings.length;idx++){
@@ -212,8 +306,11 @@ for(let idx=0;idx<drawnBuildings.length;idx++){
  let target=sections.get(key);if(!target){target={walls:[],roofs:[]};sections.set(key,target);}
  rows=target.walls;roofs=target.roofs;
  const [q,oldH,kind,id,profile,sourceLevels,roofShape,cadOverride,refQ]=rec, aerialDatum=D.coreFacade?.[id],cadFloors=cadOverride||aerialDatum?.[0]||0;
- const h=cadFloors?cadFloors*(profile==='house'?2.78:2.99)+.47:oldH;
- const style=Math.max(0,profiles.indexOf(profile==='house'&&cadFloors>2?'apartments':profile)),seed=Number(id)%10007;
+ const zr=zarzuelaHouses.ids.get(id);
+ const casas=casasRomanasSurvey[id];
+ const ghTier=gavilanesTierFit[id],alm=almendrosBodies[id];
+ const h=alm?cadOverride*2.78+.40:ghTier?oldH+(cadOverride-sourceLevels)*2.78:zr?.levels?zr.levels*2.83+.47:cadFloors?cadFloors*(profile==='house'?2.78:2.99)+.47:oldH;
+ const style=Math.max(0,profiles.indexOf(!alm&&!casas&&profile==='house'&&cadFloors>2?'apartments':profile)),seed=Number(id)%10007;
  if(id==='669085033'||id==='669292048'||id==='669085034')continue;
  if(['669085032','669292047','669292050','669292064'].includes(id))continue;
  if(['669292049','669292051','669292052','669292053','669292054'].includes(id))continue;
@@ -228,7 +325,7 @@ for(let idx=0;idx<drawnBuildings.length;idx++){
   blocks.push({q,l:k.l,r:k.r,t:k.t,b:k.b,kind:'culture'});
   continue;
  }
- const k=datumOf(q);if(refQ)k.cy=datumOf(refQ).cy;k.h=h;k.style=style;k.floors=Math.max(1,Math.min(14,cadFloors||sourceLevels||Math.round(h/(style===2?4.8:3.0))));
+ const k=datumOf(q);if(refQ)k.cy=datumOf(refQ).cy;k.h=h;k.style=style;k.floors=Math.max(1,Math.min(14,zr?.levels||cadFloors||sourceLevels||Math.round(h/(style===2?4.8:3.0))));
  k.seed=seed*.1;
  const dir=Math.sign(q.reduce((tot,[x,z],i)=>{const [u,v]=q[(i+1)%q.length];return tot+x*v-z*u;},0))||1;
  const edges=q.map((a,i)=>{const b=q[(i+1)%q.length],L=projected(a,b),dx=(b[0]-a[0])/(L||1),dz=(b[1]-a[1])/(L||1);return {a,b,L,dx,dz,nx:dz*dir,nz:-dx*dir,i};});
@@ -248,11 +345,55 @@ for(let idx=0;idx<drawnBuildings.length;idx++){
  const cov=covibarFamily.ids.has(id),lineal=covibarLineal.ids.get(id);
  const naranjo=naranjoPilot.has(id)&&!refQ&&!cadFloors&&profile==='apartments'&&sourceLevels===6&&h===19.1;
  if(naranjo)naranjoAudit.push({id,q,h,corners:q.length,floors:k.floors,base:k.cy});
- const wallColor=lineal?lineal.color:naranjo?(id==='668837467'?0xae745f:0xa9715b):cov?0xaf6b50:inCore&&plausible?plausible[fam][shade%3]:colors[shade];
+ const almNorth=alm?.[0].startsWith('bohemios'), almMain=alm?.[0].endsWith('-principal'), almEast=alm?.[0].includes('-higuera-');
+ // Three parallel/orthogonal streets are not one facade orientation.
+ const southeastPalette={
+  'sureste-alamos-principal':{wall:0xbaaa96,roof:[0xbfb5aa,0xa59988,0xb6aca1]},
+  'sureste-azahar-principal':{wall:0xc2b6a0,roof:[0xc1b8ab,0xaa9e91,0xaea49a]},
+  'sureste-fresno-principal':{wall:0xb8a58d,roof:[0xb1aba3,0x97928b,0xb8aa98]},
+ }[alm?.[0]];
+ const almAxis=alm?.[2]||(almNorth?(alm[0]==='bohemios-oeste'?[-.878,.475]:[.868,-.495]):almEast?[-.569,-.822]:[-.447,-.894]);
+ const gh=(!refQ||ghTier)&&!zr&&!casas&&style===0&&gavilanesRoofFamilies[id]?.[3]===sourceLevels?gavilanesRoofFamilies[id]:null;
+ const pairRoof=style===0&&!refQ&&!zr&&!casas&&!gh?pareadoRoofProfile(id,q):null;
+ const wallColor=pairRoof?.wall??southeastPalette?.wall??(alm?(almMain?(almEast?0xbba58e:0xc0ad96):almNorth?0xb7ac9a:0xbbad9b):gh?(gh[2]==='warm'?0xb79580:0xc2b39f):casas?casas.wall:zr?zr.wall:lineal?lineal.color:naranjo?(id==='668837467'?0xae745f:0xa9715b):cov?0xaf6b50:inCore&&plausible?plausible[fam][shade%3]:colors[shade]);
  const topY=k.cy+h, roofHue=style<=1?(hashF(seed+86)<.55?0x946854:0x8b8580):style===2?0xa9a5a0:0xa9a29a;
- const rc=rgba(aerialDatum?.[1]??roofHue,.90+hashF(seed+88)*.19);
+ const rc=rgba(casas?.roof??zr?.roof??aerialDatum?.[1]??roofHue,.90+hashF(seed+88)*.19);
  const pitched=style===0&&roofShape!=='flat'&&!refQ&&q.length===4&&aerialDatum?.[2]&&edges.every(e=>e.L>=3);
- if(pitched){
+ if(id==='668837467'&&!refQ){cirueloRoofAudit=monteCirueloRoof(q,topY);}
+ else if(pairRoof){pairRoof.render(roofs);pareadosSurAudit.push(pairRoof);}
+ else if(alm){
+  const tones=southeastPalette?.roof??(almMain?(almEast?[0xc5b9a7,0xa79784,0xb7a995]:[0xc8beac,0xb2a28f,0xbeb3a4]):almNorth?[0xb3a99a,0x948b80,0xa99f8d]:[0xc4b49f,0xada08f,0xb3a797]);
+  const roof=almMain?gavilanesCover([alm[0],almAxis,'sand'],q,topY,seed,roofs,T,refQ,k.floors,tones):flatAlmendrosCover(q,topY,seed,roofs,tones[seed%3]);
+  almendrosAudit.push({id,q,original:refQ,h,base:k.cy,y:topY,levels:k.floors,style,group:alm[0],axis:almAxis,faces:roof.faces});
+ }else if(gh){
+  gavilanesRoofAudit.push({id,h,original:refQ||q,...gavilanesCover(gh,q,topY,seed,roofs,T,refQ||q,k.floors)});
+ }else if(zr?.upper){
+  // The mapped OSM envelope still provides the two-storey base and the
+  // collision. The clipped cadastral area only adds the upper volume.
+  for(const tri of T.ShapeUtils.triangulateShape(q.map(p=>new T.Vector2(...p)),[])){
+   const [a,b,c]=tri.map(i=>q[i]);
+   if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])>0)tri.reverse();
+   for(const i of tri){const [x,z]=q[i];roofs.push(x,topY,z,rc.r,rc.g,rc.b);}
+   zr.triangles++;
+  }
+  const u=zr.upper,udir=Math.sign(u.reduce((s,[x,z],i)=>{const [a,b]=u[(i+1)%u.length];return s+x*b-z*a;},0))||1;
+  const ue=u.map((a,i)=>{const b=u[(i+1)%u.length],L=projected(a,b),dx=(b[0]-a[0])/(L||1),dz=(b[1]-a[1])/(L||1);return {a,b,L,dx,dz,nx:dz*udir,nz:-dx*udir};});
+  const heights=u.map(zr.cross),lo=Math.min(...heights),hi=Math.max(...heights),top=topY+2.83;
+  const profile={...zr,lo,hi,mid:(lo+hi)*.5,rise:Math.max(.35,Math.min(1.15,(hi-lo)*.157)),triangles:0};
+  for(const e of ue){
+   if(e.L<.055)continue;
+   const C=rgba(wallColor),n=[e.nx,e.nz],a=[e.a[0],topY-.018,e.a[1],0,topY],
+       b=[e.b[0],topY-.018,e.b[1],e.L,topY],c=[e.a[0],top,e.a[1],0,topY],d=[e.b[0],top,e.b[1],e.L,topY];
+   const front=e.L>2.65&&Math.abs(e.nx*zr.nx+e.nz*zr.nz)>.64;
+   const cfg={...k,L:e.L,h:2.83,floors:1,front:front?(zr.which==='east'?14:12):16};
+   if(udir>0){wallTri(a,d,b,n,C,cfg);wallTri(a,c,d,n,C,cfg);}
+   else{wallTri(a,b,d,n,C,cfg);wallTri(a,d,c,n,C,cfg);}
+  }
+  zarzuelaRoof(u,ue,profile,top,rc,udir,{...k,cy:topY},2.83,wallColor);
+  zr.upperTriangles=profile.triangles;
+ }else if(zr){
+  zarzuelaRoof(q,edges,zr,topY,rc,dir,k,h,wallColor);
+ }else if(pitched){
   const k=edges.reduce((w,e)=>e.L>w.L?e:w,edges[0]).i,Q=[q[k],q[(k+1)%4],q[(k+2)%4],q[(k+3)%4]];
   const mid=(a,b,t)=>[mixR(a[0],b[0],t),mixR(a[1],b[1],t)];
   const rib0=mid(mid(Q[0],Q[3],.5),mid(Q[1],Q[2],.5),.18),rib1=mid(mid(Q[0],Q[3],.5),mid(Q[1],Q[2],.5),.82);
@@ -270,11 +411,29 @@ for(let idx=0;idx<drawnBuildings.length;idx++){
  for(const e of edges){
   if(e.L<.055)continue;
   const front=Number(e===frontEdge), c=rgba(wallColor,.94+hashF(seed+e.i*3)*.10);
+  if(pairRoof){
+   const S=pairRoof.cuts(e.a,e.b),axis=pairRoof.axis;
+   const facade=e.L>2.55&&Math.abs(e.nx*axis[0]+e.nz*axis[1])<.56;
+   const f={...k,L:e.L,front:front+2*(facade?(pairRoof.tone==='terracotta'?7:6):8),
+       h:Math.max(1.7,pairRoof.y-k.cy),floors:pairRoof.levels||k.floors};
+   for(let j=1;j<S.length;j++){
+    const u=S[j-1],v=S[j],A=[e.a[0]+(e.b[0]-e.a[0])*u,e.a[1]+(e.b[1]-e.a[1])*u],
+       B=[e.a[0]+(e.b[0]-e.a[0])*v,e.a[1]+(e.b[1]-e.a[1])*v];
+    const a=[A[0],foot,A[1],u*e.L,k.cy], b=[B[0],foot,B[1],v*e.L,k.cy];
+    const d=[A[0],pairRoof.h(A),A[1],u*e.L,k.cy], x=[B[0],pairRoof.h(B),B[1],v*e.L,k.cy];
+    if(dir>0){wallTri(a,x,b,[e.nx,e.nz],c,f);wallTri(a,d,x,[e.nx,e.nz],c,f);}
+    else{wallTri(a,b,x,[e.nx,e.nz],c,f);wallTri(a,x,d,[e.nx,e.nz],c,f);}
+   }
+   continue;
+  }
   const edgeTop=topY;
   const yb=style===5?edgeTop-.29:foot;
   const a=[e.a[0],yb,e.a[1],0,k.cy], b=[e.b[0],yb,e.b[1],e.L,k.cy];
   const d=[e.a[0],edgeTop,e.a[1],0,k.cy], f=[e.b[0],edgeTop,e.b[1],e.L,k.cy];
-  const cfg={...k,L:e.L,front:front+(lineal?5:naranjo?4:cov?3:fam)*2,h:edgeTop-k.cy,floors:k.floors};
+  const exposed=zr&&e.L>3.0&&Math.abs(e.nx*zr.nx+e.nz*zr.nz)>.64;
+  if(zr&&exposed)zr.visible++;
+  if(zr&&!exposed)zr.shared++;
+  const cfg={...k,L:e.L,front:front+(alm?(almMain&&e.L>3&&Math.abs(e.nx*almAxis[0]+e.nz*almAxis[1])>.68?6:8):gh?(e.L>3&&Math.abs(e.nx*gh[1][0]+e.nz*gh[1][1])>.68?(gh[2]==='warm'?7:6):8):zr?(exposed?(zr.which!=='east'?6:7):8):lineal?5:naranjo?4:cov?3:fam)*2,h:edgeTop-k.cy,floors:k.floors};
   if(dir>0){wallTri(a,f,b,[e.nx,e.nz],c,cfg);wallTri(a,d,f,[e.nx,e.nz],c,cfg);}
   else{wallTri(a,b,f,[e.nx,e.nz],c,cfg);wallTri(a,f,d,[e.nx,e.nz],c,cfg);}
   if(style===5&&e.L>3)canopyLegs(e,k);
@@ -308,7 +467,22 @@ for(let idx=0;idx<drawnBuildings.length;idx++){
    }
   }
  }
- if(style!==5)blocks.push({q,l:k.l,r:k.r,t:k.t,b:k.b});
+ if(alm){
+  if(!almendrosColliders.has(id)){
+   const o=datumOf(refQ);blocks.push({q:refQ,l:o.l,r:o.r,t:o.t,b:o.b});
+   almendrosColliders.add(id);
+  }
+ }else if(ghTier){
+  if(!gavilanesColliderAdded.has(id)){
+   const o=datumOf(refQ);blocks.push({q:refQ,l:o.l,r:o.r,t:o.t,b:o.b});
+   gavilanesColliderAdded.add(id);
+  }
+ }else if(casas){
+  const first=!casasRomanasAudit.has(id);
+  if(first){const outline=datumOf(refQ);blocks.push({q:refQ,l:outline.l,r:outline.r,t:outline.t,b:outline.b});
+   casasRomanasAudit.set(id,{q:refQ,tiers:[],fallback:oldH});}
+  casasRomanasAudit.get(id).tiers.push({floor:cadFloors,h,vertices:q.length});
+ }else if(style!==5)blocks.push({q,l:k.l,r:k.r,t:k.t,b:k.b});
  if(kind&&['hall','mall','mcd'].includes(kind))featured[kind]={e:frontEdge,edges,...k};
 
 }
@@ -368,10 +542,34 @@ const boxLight=0xc6beb0,brickC=0xa36652;
 /*BELLAVISTA_SITE*/
 /*PARKING_MESH*/
 /*MALL_PATIO_MESH*/
-for(const [color,arr] of extras){
- const m=new T.InstancedMesh(new T.BoxGeometry(1,1,1),mat(color),arr.length), o=new T.Object3D();
- arr.forEach(([x,y,z,w,h,d,a],i)=>{
-  o.position.set(x,y,z);o.rotation.set(0,a,0);o.scale.set(w,h,d);o.updateMatrix();m.setMatrixAt(i,o.matrix);
- });
- m.castShadow=true;m.receiveShadow=true;scene.add(m);
+// Static facade details: keep every instance and use standard frustum culling
+// on spatial batches instead of submitting a district-wide batch for one visible box.
+// Coordinates are world-space, so tile membership never clips the actual geometry.
+{
+ const tileSize=240, geometry=new T.BoxGeometry(1,1,1), o=new T.Object3D();
+ for(const [color,arr] of extras){
+  let partitions=null;
+  if(arr.length>=4096){
+   let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity;
+   for(const [x,,z] of arr){minX=Math.min(minX,x);maxX=Math.max(maxX,x);minZ=Math.min(minZ,z);maxZ=Math.max(maxZ,z);}
+   if(Math.max(maxX-minX,maxZ-minZ)>500){
+    partitions=new Map();
+    for(const row of arr){
+     const key=Math.floor(row[0]/tileSize)+':'+Math.floor(row[2]/tileSize);
+     let bucket=partitions.get(key);if(!bucket)partitions.set(key,bucket=[]);
+     bucket.push(row);
+    }
+   }
+  }
+  for(const [key,bucket] of partitions||[['all',arr]]){
+   const m=new T.InstancedMesh(geometry,mat(color),bucket.length);
+   m.name='FACADE DETAIL '+color+' '+key;
+   bucket.forEach(([x,y,z,w,h,d,a],i)=>{
+    o.position.set(x,y,z);o.rotation.set(0,a,0);o.scale.set(w,h,d);o.updateMatrix();m.setMatrixAt(i,o.matrix);
+   });
+   m.castShadow=true;m.receiveShadow=true;
+   // Three computes this from every transformed box, including overhanging balconies.
+   m.computeBoundingSphere();scene.add(m);
+  }
+ }
 }

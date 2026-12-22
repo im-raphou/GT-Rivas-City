@@ -3,6 +3,8 @@
     "src/roads/traffic_a3.js"
   ],
   "AMBIENT": [
+    "src/driving/npc_models.js",
+    "src/driving/senda-electrodo.js",
     "src/driving/ambient_traffic.js"
   ],
   "AUDIO": [
@@ -21,13 +23,37 @@
     "src/ui/commerce_ui.js"
   ],
   "COMMERCIAL_FACES": [
-    "src/places/commercial_faces.js"
+    "src/places/commercial_faces.js",
+    "src/places/monte_ciruelo.js"
   ],
   "CORE_STREET": [
+    "src/terrain/survey_queries.js",
     "src/places/core_street.js",
     "src/places/pi02_passage_material.js",
     "src/places/pi_public_ground.js",
     "src/places/naranjo_ground.js",
+    "src/places/zarzuela_ground.js",
+    "src/places/chopera_island.js",
+    "src/places/encuentro_park.js",
+    "src/places/monte_ciruelo_ground.js",
+    "src/places/enebro_parking.js",
+    "src/places/decathlon_apron.js",
+    "src/places/futura_retail_court.js",
+    "src/places/futura_east_court.js",
+    "src/places/ecobulevar_luna.js",
+    "src/places/europa_ground.js",
+    "src/places/miguel_fairground.js",
+    "src/places/charlie_hebdo_park.js",
+    "src/places/gavilanes_ground.js",
+    "src/places/higuera_corredor_data.js",
+    "src/places/higuera_corredor.js",
+    "src/places/garden_edges105.js",
+    "src/places/alamos_sport_courts.js",
+    "src/places/pareados_street_edges.js",
+    "src/places/parcelas_almendros.js",
+    "src/roads/teja_finish.js",
+    "src/roads/luna_corredor_data.js",
+    "src/roads/luna_corredor.js",
     "src/places/grimey_factory.js",
     "src/places/grimey_yard.js"
   ],
@@ -51,19 +77,53 @@
     "src/terrain/cristo_relief.js"
   ],
   "CURB_PROFILE": [
+    "src/roads/bohemios_aprons.js",
+    "src/roads/suiza_walk_data.js",
+    "src/game/covibar_entorno_data.js",
+    "src/game/covibar_north_street_data.js",
+    "src/game/partija_entorno_data.js",
+    "src/game/clarin_entorno_data.js",
     "src/terrain/curb_profile.js"
   ],
   "ENTRY17": [
     "src/roads/entry17.js"
   ],
   "EXPANSION_BUILDINGS": [
-    "src/places/expanded_buildings.js"
+    "src/places/plantas_bajas_data.js",
+    "src/places/plantas_altas_data.js",
+    "src/places/volumenes_escalonados_data.js",
+    "src/places/enebro_roofs_data.js",
+    "src/places/enebro_roofs.js",
+    "src/places/luna_griselda.js",
+    "src/places/patios_luna_data.js",
+    "src/places/patios_luna.js",
+    "src/places/levante_cubiertas_data.js",
+    "src/places/levante_cubiertas.js",
+    "src/places/pueblo_casas_data.js",
+    "src/places/covibar_norte_data.js",
+    "src/places/covibar_complejos_data.js",
+    "src/places/alturas_residenciales_data.js",
+    "src/places/alturas_sur_data.js",
+    "src/places/clarin_cubiertas_data.js",
+    "src/places/expanded_buildings.js",
+    "src/places/antares_exterior.js",
+    "src/places/san_marcos.js",
+    "src/places/casa_consistorial.js"
   ],
   "EXPANSION_TERRAIN": [
     "src/terrain/expanded_terrain.js"
   ],
   "FACADES": [
     "src/places/covibar_lineal.js",
+    "src/places/casas_romanas_data.js",
+    "src/places/zarzuela_tiers.js",
+    "src/places/zarzuela_houses.js",
+    "src/places/gavilanes_cubiertas_data.js",
+    "src/places/gavilanes_cubiertas.js",
+    "src/places/gavilanes_niveles_data.js",
+    "src/places/almendros_cuerpos_data.js",
+    "src/places/pareados_sur_data.js",
+    "src/places/pareados_sur.js",
     "src/places/facades.js"
   ],
   "FUTURA_SITE": [
@@ -106,6 +166,7 @@
     "src/places/mcd_street.js"
   ],
   "METRO_BRIDGES": [
+    "src/roads/asphalt_finish.js",
     "src/roads/metro_bridges.js"
   ],
   "METRO_SITE": [
@@ -192,6 +253,8 @@
     "src/driving/vehicle_finish.js",
     "src/driving/vehicle_models.js",
     "src/driving/vehicle_fx.js",
+    "src/driving/air_contact.js",
+    "src/driving/rollover.js",
     "src/driving/vehicle.js"
   ],
   "WAYPOINTS": [

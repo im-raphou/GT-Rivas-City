@@ -1,14 +1,5 @@
 const AmbientTraffic=(()=>{
- const circuits=TRAFFIC||[],colors=[0x239193,0xb7b8b0,0x344337,0x4c6b89,0xcc6c45,0x8e3839,0xc0ad8e,0x5d5c61];
- const materials=new Map(),vehicles=[];
- const surfaceShadow=document.createElement('canvas');surfaceShadow.width=surfaceShadow.height=64;
- const sg=surfaceShadow.getContext('2d'),grad=sg.createRadialGradient(32,32,1,32,32,31);
- grad.addColorStop(0,'rgba(22,25,24,.35)');grad.addColorStop(.60,'rgba(23,25,24,.19)');grad.addColorStop(1,'rgba(22,25,24,0)');sg.fillStyle=grad;sg.fillRect(0,0,64,64);
- const shadowTex=new T.CanvasTexture(surfaceShadow),shadowMat=new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
- const glass=new T.MeshStandardMaterial({color:0x42565b,roughness:.36,metalness:.13});
- const lampFront=new T.MeshStandardMaterial({color:0xe5e8df,emissive:0xffe6c6,emissiveIntensity:0});
- const lampBack=new T.MeshStandardMaterial({color:0xa33132,emissive:0xd43f36,emissiveIntensity:0});
- const wheels=new T.CylinderGeometry(.30,.30,.15,9),rubber=mat(0x252928),trim=mat(0x333739),white=mat(0xe5e3d8);
+ const circuits=TRAFFIC||[],vehicles=[];
  let enabled=true,lastNight=null;
  const wrap=(u,t)=>((u%t)+t)%t;
  function curve(c,d){
@@ -42,54 +33,119 @@ const AmbientTraffic=(()=>{
   }
  }
  function streetTarget(v){
-  const c=v.c,i=streetSegment(c,v.s);let top=c.limit[i]*v.bias;
-  for(let j=1;j<=c.limit.length;j++){const k=(i+j)%c.limit.length,d=wrap(c.s[k]-v.s,c.total);if(d>45)break;top=Math.min(top,Math.sqrt((c.limit[k]*v.bias)**2+2*2.35*d));}
+  const c=v.c,i=streetSegment(c,v.s),bias=v.bias*v.spec.pace;let top=c.limit[i]*bias;
+  for(let j=1;j<=c.limit.length;j++){const k=(i+j)%c.limit.length,d=wrap(c.s[k]-v.s,c.total);if(d>45)break;top=Math.min(top,Math.sqrt((c.limit[k]*bias)**2+2*2.35*d));}
   for(const [at,cap] of c.turns){const f=wrap(at-v.s,c.total);if(f<45||f>c.total-2.5)top=Math.min(top,Math.sqrt(cap*cap+2*2.35*Math.max(0,(f>c.total-2.5?0:f)-1.5)));}
   return top;
+ }
+ function setupElectrodo(c){
+  if(c.name!=='PLAZA')return null;
+  const [begin,end,raw]=electrodoBranch,from=c.s[begin],to=c.s[end];
+  if(!c.points[begin]?.every((x,i)=>x===raw[0][i])||!c.points[end]?.every((x,i)=>x===raw.at(-1)[i]))return null;
+  // Extend geometry at both ends for continuous heading without extending the detour.
+  const path={points:[...c.points.slice(begin-3,begin),...raw,...c.points.slice(end+1,end+4)],s:[0]};
+  for(let i=1;i<path.points.length;i++)path.s.push(path.s.at(-1)+projected(path.points[i-1],path.points[i]));
+  path.total=path.s.at(-1);prepareStreet(path);
+  return {path,start:path.s[3],finish:path.s[2+raw.length],from,to,reserved:null,used:0};
+ }
+ function branchPose(b,s){
+  const u=Math.max(b.start,Math.min(b.finish,s)),p=position(b.path,u);
+  const a=u-b.start,z=b.finish-u,f=Math.min(1,Math.min(a,z)/3);
+  if(f>=1)return p;
+  const q=position(b.main,a<z?b.from+a:b.to-z),t=f*f*(3-2*f);
+  const dx=mixR(q.dx,p.dx,t),dz=mixR(q.dz,p.dz,t),n=Math.hypot(dx,dz)||1;
+  const x=mixR(q.x,p.x,t),w=mixR(q.z,p.z,t);
+  return {x,z:w,dx:dx/n,dz:dz/n,y:heightAt(x,w)};
+ }
+ function closeInLane(p,other,radius=2.65){
+  return Math.abs(p.y-other.y)<1.9&&(p.x-other.x)**2+(p.z-other.z)**2<radius*radius;
+ }
+ function mainBlocked(c,b,actor){
+  for(let i=8;i<=37;i+=2.6)if(closeInLane(position(c,b.from+i),actor,2.1)){
+   // A vehicle straddling a fork blocks both routes; don't send the pilot into it.
+   for(let j=0;j<=41;j+=2.6)if(closeInLane(branchPose(b,b.start+j),actor,3.8))return false;
+   return true;
+  }
+  return false;
+ }
+ function nearestMain(v,cars){
+  const c=v.c;let ahead=null,d=c.total;
+  for(const a of cars)if(a!==v&&a.c===c&&a.branchS==null){
+   const f=wrap(a.s-v.s,c.total);
+   if(f<d){d=f;ahead=a;}
+  }
+  return [ahead,d];
+ }
+ function mergeClear(c,b,activeCars,actor){
+  if(activeCars.some(a=>a.c===c&&a.branchS==null&&(wrap(b.to-a.s,c.total)<29||wrap(a.s-b.to,c.total)<17)))return false;
+  for(let i=-11;i<14;i+=2.5)if(closeInLane(position(c,b.to+i),actor,3.5))return false;
+  return true;
+ }
+ function branchMotion(v,activeCars,player,h){
+  const b=v.c.detour,u=v.branchS,p=v.p,c=v.c,dist=b.finish-u;
+  const hold=b.finish-9.2;
+  if(!b.reserved&&dist<21&&mergeClear(c,b,activeCars,player))b.reserved=v;
+  let cap=b.reserved===v?6.3:Math.min(6.3,Math.sqrt(Math.max(0,(hold-u)*4.5)));
+  for(const [at,vmax] of b.path.turns){
+   const delta=at-u;
+   if(delta<22&&delta> -2.3)cap=Math.min(cap,Math.sqrt(vmax*vmax+3.9*Math.max(0,delta-1.6)));
+  }
+  let stop=Infinity;
+  for(let i=2;i<=Math.min(24,dist+1);i+=1.3)if(closeInLane(branchPose(b,u+i),player,2.45)){stop=i;break;}
+  if(stop<Infinity)cap=Math.min(cap,follow(stop,0,v.v,5.25,0,2.65));
+  cap=incidentPace(v,cap,h);
+  const next=pace(v.v,cap,h,v.spec.accel,v.spec.brake);
+  const ds=Math.max(0,Math.min((v.v+next)*.5*h,b.reserved===v?Infinity:hold-u,stop-4.1));
+  v.nextS=v.s;v.nextV=Math.min(next,ds/h);
+  if(u+ds>=b.finish){
+   v.nextS=wrap(b.to+u+ds-b.finish,c.total);v.nextBranch=null;v.finishing=true;
+  }else v.nextBranch=u+ds;
  }
  function streetMotion(dt,activeCars,player){
   const n=Math.max(1,Math.ceil(dt/.05)),h=dt/n;
   for(let k=0;k<n;k++){
    for(const v of activeCars){
-    const c=v.c,p=v.p,a=v.ahead,gap=wrap(a.s-v.s,c.total);let target=Math.min(streetTarget(v),follow(gap,a.v,v.v,6.65,1.35,2.4));
+    const c=v.c,p=v.p,b=c.detour,spec=v.spec;
+    v.nextBranch=v.branchS??null;
+    if(v.branchS!=null){branchMotion(v,activeCars,player,h);continue;}
+    const [a,gap]=b?nearestMain(v,activeCars):[v.ahead,wrap(v.ahead.s-v.s,c.total)];
+    let target=Math.min(streetTarget(v),a?follow(gap,a.v,v.v,6.65+(spec.L+a.spec.L-7.76)*.42,spec.gap,2.4):Infinity);
     const dx=player.x-p.x,dz=player.z-p.z,forward=dx*p.dx+dz*p.dz,side=Math.abs(-dx*p.dz+dz*p.dx);
     if(Math.abs(player.y-p.y)<2.05&&forward>0&&forward<35&&side<2.35){const approach=position(c,v.s+forward);if(Math.hypot(player.x-approach.x,player.z-approach.z)<2.9)target=Math.min(target,follow(forward,0,v.v,5.25,0,2.65));}
-    const next=pace(v.v,target,h,1.75,4.55),plan=(v.v+next)*.5*h,ds=Math.min(plan,Math.max(0,gap-5.3+a.v*h));
+    let line=Infinity;
+    if(b?.reserved&&b.reserved!==v){
+     const dist=wrap(b.to-v.s,c.total);
+     if(dist<50){line=Math.max(0,dist-9.2);target=Math.min(target,Math.sqrt(4.5*line));}
+    }
+    target=incidentPace(v,target,h);
+    const next=pace(v.v,target,h,spec.accel,spec.brake),plan=(v.v+next)*.5*h;
+    const ds=Math.min(plan,line,a?Math.max(0,gap-(5.3+(spec.L+a.spec.L-7.76)*.42)+a.v*h):Infinity);
     v.nextS=wrap(v.s+ds,c.total);v.nextV=h>0&&ds<plan?Math.min(next,ds/h):next;
+    if(v.pilot&&ds>0&&b){
+     const left=wrap(b.from-v.s,c.total);
+     if(left<=ds&&mainBlocked(c,b,player)){
+      v.nextS=b.from;v.nextBranch=b.start+ds-left;b.used++;
+     }
+    }
    }
-   for(const v of activeCars){v.s=v.nextS;v.v=v.nextV;v.p=position(v.c,v.s);}
+   for(const v of activeCars){
+    v.braking=v.nextV<v.v-.45*h||v.incident>0;v.s=v.nextS;v.v=v.nextV;v.branchS=v.nextBranch;
+    v.p=v.branchS!=null?branchPose(v.c.detour,v.branchS):position(v.c,v.s);
+    if(v.finishing){v.c.detour.reserved=null;v.finishing=false;}
+   }
   }
  }
- function makeBody(i){
-  const g=new T.Group(),pick=colors[i%colors.length];let body=materials.get(pick);
-  if(!body){body=new T.MeshStandardMaterial({color:pick,roughness:.36,metalness:.20});materials.set(pick,body);}
-  const van=i%7===5,low=i%5===3;const L=van?4.65:low?4.09:3.87,h=van?1.69:low?1.25:1.41;
-  function box(w,h,d,x,y,z,m){const obj=new T.Mesh(new T.BoxGeometry(w,h,d),m);obj.position.set(x,y,z);obj.receiveShadow=true;g.add(obj);return obj;}
-  box(1.71,.55,L,0,.61,0,body);
-  box(1.77,.14,L*.985,0,.36,0,trim);
-  box(1.49,.38,L*(van?.60:.48),0,h-.23,.22,glass);
-  box(1.47,.085,L*(van?.61:.47),0,h-.02,.22,body);
-  box(1.55,.19,L*.218,0,.84,-L*.38,body);
-  if(van){box(1.48,.65,L*.37,0,1.30,L*.25,body);}
-  for(const x of [-.67,.67]){
-   box(.30,.12,.038,x,.73,-L*.501,lampFront);box(.33,.10,.036,x,.68,L*.502,lampBack);
-  }
-  box(.36,.09,.024,0,.54,L*.508,white);
-  for(const x of [-.81,.81])for(const z of [-L*.31,L*.30]){
-   const w=new T.Mesh(wheels,rubber);w.rotation.z=Math.PI/2;w.position.set(x,.31,z);g.add(w);
-  }
-  const shade=new T.Mesh(new T.PlaneGeometry(2.85,L+1.05),shadowMat);shade.rotation.x=-Math.PI/2;shade.position.y=.024;g.add(shade);
-  g.visible=false;scene.add(g);return g;
- }
+ const makeBody=npcModel.create;
  for(let r=0;r<circuits.length;r++){
   const c=circuits[r];c.s=[0];for(let i=1;i<c.points.length;i++)c.s.push(c.s.at(-1)+projected(c.points[i-1],c.points[i]));
   c.total=c.s.at(-1);prepareStreet(c);const ring=[];
+  c.detour=setupElectrodo(c);if(c.detour)c.detour.main=c;
   const xs=c.points.map(p=>p[0]),zs=c.points.map(p=>p[1]);c.box=[Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs)];
   const count=Number.isInteger(c.count)?Math.max(3,Math.min(12,c.count)):6+r%2;
   for(let i=0;i<count;i++){
    const distance=c.total*(i+(r===0?.34:.24))/(count+.13);
    const p=position(c,distance),body=makeBody(r*8+i);
-   const v={c,s:distance,v:0,bias:[.79,.88,.92,.84,.96,.89,.93][(i+r)%7],p,body};
+   const v={c,s:distance,v:0,bias:[.79,.88,.92,.84,.96,.89,.93][(i+r)%7],p,body,spec:body.userData.npc,braking:false,pilot:i===0&&!!c.detour,branchS:null};
    vehicles.push(v);ring.push(v);
   }
   for(let i=0;i<ring.length;i++)ring[i].ahead=ring[(i+1)%ring.length];
@@ -104,7 +160,7 @@ const AmbientTraffic=(()=>{
  function update(dt,view,player,options={}){
   if(!enabled)return false;
   const live=options.live!==false,shown=options.night;
-  if(shown!==lastNight){lampFront.emissiveIntensity=shown?.73:0;lampBack.emissiveIntensity=shown?.6:0;lastNight=shown;}
+  if(shown!==lastNight){npcModel.lights(shown);lastNight=shown;}
   let drawn=motorwayUpdate(dt,view,player,live);
   const circleLimit=(touch?165:290)**2;
   const city=vehicles.filter(v=>!v.motor&&nearDistrict(v.c,view.position.x,view.position.z));
@@ -113,7 +169,7 @@ const AmbientTraffic=(()=>{
   for(const v of city){
    const p=v.p,res=(p.x-view.position.x)**2+(p.z-view.position.z)**2<=circleLimit;
    v.body.visible=res;
-   if(res){v.body.position.set(p.x,p.y,p.z);v.body.rotation.y=forwardYaw(p.dx,p.dz);drawn||=live&&v.v>.085;}
+   if(res){npcModel.braking(v.body,v.braking);v.body.position.set(p.x,p.y,p.z);v.body.rotation.y=forwardYaw(p.dx,p.dz);drawn||=live&&v.v>.085;}
   }
   return drawn;
  }
@@ -123,21 +179,32 @@ const AmbientTraffic=(()=>{
   const u=[-Math.sin(heading),-Math.cos(heading)],v=[-u[1],u[0]];
   let best={depth:0,x:0,z:0};
   for(const a of vehicles){
-   const p=a.p;if(!a.body.visible||Math.abs(y-p.y)>1.65||Math.abs(x-p.x)>5||Math.abs(z-p.z)>5)continue;
+   const p=a.p,s=a.spec;
+   if(!a.body.visible||y-p.y>s.H+.22||p.y-y>1.65||Math.abs(x-p.x)>5||Math.abs(z-p.z)>5)continue;
    const d=[x-p.x,z-p.z],f=[p.dx,p.dz],h=[-f[1],f[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
    let gap=99,dx=0,dz=0;
    for(const axis of [u,v,f,h]){
-    const q=dot(d,axis),depth=1.69*Math.abs(dot(f,axis))+.78*Math.abs(dot(h,axis))+1.36*Math.abs(dot(u,axis))+.73*Math.abs(dot(v,axis))-Math.abs(q);
+    const q=dot(d,axis),depth=(s.L*.436)*Math.abs(dot(f,axis))+(s.W*.446)*Math.abs(dot(h,axis))+1.36*Math.abs(dot(u,axis))+.73*Math.abs(dot(v,axis))-Math.abs(q);
     if(depth<gap){gap=depth;const k=q<0?-1:1;dx=axis[0]*k;dz=axis[1]*k;}
     if(gap<=0)break;
    }
-   if(gap>best.depth)best={depth:gap,x:dx,z:dz};
+   if(gap>best.depth)best={depth:gap,x:dx,z:dz,vehicle:a};
   }
   return best;
+ }
+ function impact(car,inward){
+  if(!car||inward<.7||car.incident>0)return;
+  car.incident=.34+.32*Math.min(inward/13,1);
+  car.v*=Math.max(.24,1-inward*.052);
+ }
+ function incidentPace(car,target,dt){
+  if(!car.incident)return target;
+  car.incident=Math.max(0,car.incident-dt);
+  return target*(1-Math.min(.85,car.incident*2.7));
  }
  function blocksPoint(x,y,z){
   return contact(x,y,z,0).depth>.001;
  }
 
- return {toggle,status,update,blocksPoint,contact};
+ return {toggle,status,update,blocksPoint,contact,impact};
 })();

@@ -1,0 +1,121 @@
+[
+  {
+    "id": "19332969",
+    "area": 5627.573,
+    "coverage": 0.902892,
+    "overlap": 0.0,
+    "floors": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8
+    ],
+    "parts": 64,
+    "difference": 0.00103,
+    "shared": 0.00151
+  },
+  {
+    "id": "1262898964",
+    "area": 480.213,
+    "coverage": 0.978195,
+    "overlap": 0.0,
+    "floors": [
+      1,
+      4,
+      5,
+      6,
+      7
+    ],
+    "parts": 10,
+    "difference": 0.00023,
+    "shared": 0.00044
+  },
+  {
+    "id": "1262898965",
+    "area": 469.188,
+    "coverage": 0.992427,
+    "overlap": 0.0,
+    "floors": [
+      1,
+      4,
+      5,
+      6,
+      7
+    ],
+    "parts": 8,
+    "difference": 0.00043,
+    "shared": 0.00029
+  },
+  {
+    "id": "1262898966",
+    "area": 273.397,
+    "coverage": 0.992032,
+    "overlap": -0.0,
+    "floors": [
+      5,
+      6,
+      7
+    ],
+    "parts": 17,
+    "difference": 7e-05,
+    "shared": 0.00085
+  },
+  {
+    "id": "1262898967",
+    "area": 462.491,
+    "coverage": 0.985821,
+    "overlap": 0.0,
+    "floors": [
+      5,
+      6,
+      7
+    ],
+    "parts": 5,
+    "difference": 4e-05,
+    "shared": 0.0
+  },
+  {
+    "id": "1426690401",
+    "area": 454.478,
+    "coverage": 0.999533,
+    "overlap": -0.0,
+    "floors": [
+      5,
+      6,
+      7
+    ],
+    "parts": 14,
+    "difference": 0.0005,
+    "shared": 1e-05
+  },
+  {
+    "id": "1426690402",
+    "area": 289.026,
+    "coverage": 0.999611,
+    "overlap": 0.0,
+    "floors": [
+      5,
+      6,
+      7
+    ],
+    "parts": 16,
+    "difference": 0.0015,
+    "shared": 6e-05
+  },
+  {
+    "id": "1426690404",
+    "area": 168.618,
+    "coverage": 0.977599,
+    "overlap": 0.0,
+    "floors": [
+      1,
+      5,
+      6
+    ],
+    "parts": 4,
+    "difference": 2e-05,
+    "shared": 0.0
+  }
+]

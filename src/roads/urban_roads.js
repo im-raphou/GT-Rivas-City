@@ -56,7 +56,7 @@ const urbanRoads=(()=>{
  // The rendered terrain uses a different triangulation from heightAt. At Regenta, Clarín and the avenue by Rivas Centro,
  // project the paved polygons onto the actual visible triangles, keeping 2.6 cm
  // clearance. The DEM, terrain triangles, road edges and physics stay unchanged.
- const drapeBoxes=[[-755,-832,-552,-625],[-530,-754,-421,-638],[-176,-164,-13,28]], grid=10, groundCells=new Map();
+ const drapeBoxes=[[-755,-832,-552,-625],[-530,-754,-421,-638],[-176,-164,-13,28],[592,-1015,730,-805],[2378,2738,2600,3020],[-162,-1672,207,-1312],[-135,-2260,366,-1770],[1310,-2030,1665,-1720],[-675,-1015,-466,-540]], grid=10, groundCells=new Map();
  const cross=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
  const box=(ps)=>[Math.min(...ps.map(p=>p[0])),Math.min(...ps.map(p=>p[1])),Math.max(...ps.map(p=>p[0])),Math.max(...ps.map(p=>p[1]))];
  const intersects=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
@@ -90,10 +90,12 @@ const urbanRoads=(()=>{
  }
  let drapedTriangles=0;
  function roadTriangle(c,verts,y){
-  const ps=verts.map(([x,_,z])=>[x,z]),bounds=box(ps);
-  if(!drapeBoxes.some(([l,t,r,b])=>bounds[0]>=l&&bounds[1]>=t&&bounds[2]<=r&&bounds[3]<=b)){
-   add(c,...verts);return;
-  }
+  const [a,b,d]=verts,l=Math.min(a[0],b[0],d[0]),r=Math.max(a[0],b[0],d[0]),
+    t=Math.min(a[2],b[2],d[2]),h=Math.max(a[2],b[2],d[2]);
+  let drape=false;
+  for(const [x,z,u,v] of drapeBoxes)if(l>=x&&r<=u&&t>=z&&h<=v){drape=true;break;}
+  if(!drape){add(c,a,b,d);return;}
+  const ps=[[a[0],a[2]],[b[0],b[2]],[d[0],d[2]]],bounds=[l,t,r,h];
   const touched=new Set();at(bounds,k=>{for(const t of groundCells.get(k)||[])if(intersects(bounds,t.bounds))touched.add(t);});
   let covered=0,result=[];
   for(const t of touched){
@@ -128,13 +130,26 @@ const urbanRoads=(()=>{
   const m=[-(a[1]+b[1])*s*h/den,(a[0]+b[0])*s*h/den],L=Math.hypot(...m),f=Math.min(1,h*1.72/(L||1));
   return [A[0]+m[0]*f,A[1]+m[1]*f];
  }
- function overlaps(a,b,m){
-  return rounds.some(r=>Math.abs(projected([r.x,r.z],m)-r.centreline)<.42 &&
-   Math.abs(projected([r.x,r.z],a)-r.centreline)<1.9&&Math.abs(projected([r.x,r.z],b)-r.centreline)<1.9);
+ // Test endpoint eligibility once per source edge, not every paved slice.
+ // Preserve the exact radius tests and their tolerances, including mask counts.
+ const ringRows=rounds.map(r=>({centre:[r.x,r.z],radius:r.centreline}));
+ function edgeRings(a,b){
+  const out=[];
+  for(const rr of ringRows){
+   const {centre:[x,z],radius}=rr,max=radius+1.9;
+   if(Math.abs(x-a[0])>=max||Math.abs(z-a[1])>=max||
+      Math.abs(projected(rr.centre,a)-radius)>=1.9)continue;
+   if(Math.abs(projected(rr.centre,b)-radius)<1.9)out.push(rr);
+  }
+  return out;
  }
+ function overlaps(candidates,m){
+  return candidates.some(r=>Math.abs(projected(r.centre,m)-r.radius)<.42);
+ }
+
  for(const segs of rows)for(let i=0;i<segs.length;i++){
   const d=segs[i];if(!d)continue;
-  const {a,b,L,w}=d,dir=direction(a,b),c=color(d),dl=w*.5,h=dl-.045;
+  const {a,b,L,w}=d,c=color(d),h=w*.5-.045,nearRings=edgeRings(a,b);
   const sa=segs[i-1]?.a,sb=segs[i+1]?.b;
   const A0=edgeAt(a,b,sa,h,1),B0=edgeAt(a,b,sa,h,-1),
         A1=edgeAt(b,a,sb,h,-1),B1=edgeAt(b,a,sb,h,1);
@@ -145,7 +160,8 @@ const urbanRoads=(()=>{
   const y=.023+(c==='service'?.001:c==='asphalt'?.003:.004);
   for(let j=0;j<n;j++){
    const t=j/n,v=(j+1)/n,md=(t+v)*.50,mid=f(md,.50);
-   if(backstop(...mid)||(d.osm&&outerBridges.mask(...mid,d.osm))||overlaps(a,b,mid)){skips++;if(overlaps(a,b,mid))foundRings++;continue;}
+   const ringMask=overlaps(nearRings,mid);
+   if(backstop(...mid)||(d.osm&&outerBridges.mask(...mid,d.osm))||ringMask){skips++;if(ringMask)foundRings++;continue;}
    metres+=L/n;
    for(let k=0;k<crossN;k++){
     const l=k/crossN,r=(k+1)/crossN,mc=f(md,(l+r)*.5);
@@ -160,7 +176,7 @@ const urbanRoads=(()=>{
    const u=j/both,dw=.073/w;
    for(let s=offA;s+1.6<L-offB;s+=7.0){
     const t=s/L,v=(s+Math.min(2.5,L-s-offB))/L,md=(t+v)*.5,mid=f(md,u);
-    if(backstop(...mid)||(d.osm&&outerBridges.mask(...mid,d.osm))||overlaps(a,b,mid))continue;
+    if(backstop(...mid)||(d.osm&&outerBridges.mask(...mid,d.osm))||overlaps(nearRings,mid))continue;
     quad('paint',f(t,u-dw),f(v,u-dw),f(v,u+dw),f(t,u+dw),.041);marks++;
    }
   }
@@ -182,21 +198,22 @@ const urbanRoads=(()=>{
   const c=arms.some(o=>color(o.data)==='asphalt')?'asphalt':color(arms[0].data),C=point(p,.025);
   for(let i=0;i<outer.length;i++)roadTriangle(c,[C,point(outer[i],.025),point(outer[(i+1)%outer.length],.025)],.025);joins++;
  }
- const colors={asphalt:0x555b64,service:0x686b6e,gravel:0xa69b82,pavers:0x90897f,concrete:0x797e7a,paint:0xd9d8c6},materials=new Map();
+ // Tuck the surveyed local aprons over the matching draped centreline
+ // finish. No edges are added to the navigation graph.
+ let apronTriangles=0;
+ for(const {q} of bohemiosAprons.polygons) {
+  for(const idx of T.ShapeUtils.triangulateShape(q.map(p=>new T.Vector2(...p)),[])){
+   const v=idx.map(i=>q[i]);
+   if(cross(...v)>0)[v[1],v[2]]=[v[2],v[1]];
+   roadTriangle('asphalt',v.map(p=>point(p,.049)),.049);apronTriangles++;
+  }
+ }
+ const colors={asphalt:urbanAsphaltColor,service:0x686b6e,gravel:0xa69b82,pavers:0x90897f,concrete:0x797e7a,paint:0xd9d8c6},materials=new Map();
  function material(kind){
   if(materials.has(kind))return materials.get(kind);
   const m=mat(colors[kind]).clone();
   if(kind!=='paint'){
-   m.onBeforeCompile=shader=>{
-    shader.vertexShader='varying vec2 asphaltPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nasphaltPos=position.xz;');
-    shader.fragmentShader='varying vec2 asphaltPos;\nfloat roadHash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }\n'+shader.fragmentShader
-     .replace('#include <color_fragment>',`#include <color_fragment>
-      float aa=1.-smoothstep(.2,.8,max(length(dFdx(asphaltPos))*16.,length(dFdy(asphaltPos))*16.));
-      float gr=mix(roadHash(floor(asphaltPos*26.)),roadHash(floor(asphaltPos*115.)),.33)-.5;
-      float shade=sin(asphaltPos.x*.083+asphaltPos.y*.029)*sin(asphaltPos.y*.104-asphaltPos.x*.032);
-      diffuseColor.rgb*=1.+aa*gr*.35+.032*shade;
-      ${kind==='pavers'?'vec2 grout=abs(fract(asphaltPos/vec2(.34,.21))-.5);diffuseColor.rgb*=1.-aa*.22*smoothstep(.42,.49,max(grout.x,grout.y));':''}`);
-   };
+   m.onBeforeCompile=makeRoadFinish(kind);
    m.customProgramCacheKey=()=> 'rivas-solid-road-'+kind;
   }
   const roadShader=m.onBeforeCompile;
@@ -212,6 +229,20 @@ const urbanRoads=(()=>{
       if(texture2D(streetParkingMask,vec2(uvPark.x,1.-uvPark.y)).r>.50) discard;
      }`);
   };
+  if(kind==='paint'){
+   const withParking=m.onBeforeCompile;
+   m.onBeforeCompile=shader=>{
+    withParking(shader);
+    shader.uniforms.juanPaintAxis={value:new T.Vector4(...metroBridges.juanMask)};
+    shader.uniforms.juanPaintLength={value:metroBridges.juanLength};
+    shader.fragmentShader='uniform vec4 juanPaintAxis; uniform float juanPaintLength;\n'+shader.fragmentShader
+     .replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
+      vec2 jgp=streetXZ-juanPaintAxis.xy;
+      float juanAlong=dot(jgp,juanPaintAxis.zw);
+      float juanSide=dot(jgp,vec2(-juanPaintAxis.w,juanPaintAxis.z));
+      if(juanAlong>0.&&juanAlong<juanPaintLength&&abs(juanSide)<.45)discard;`);
+   };
+  }
   m.customProgramCacheKey=()=> 'rivas-solid-road-west-portal-'+kind;
   materials.set(kind,m);return m;
  }
@@ -219,5 +250,5 @@ const urbanRoads=(()=>{
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.computeVertexNormals();g.computeBoundingSphere();
   const mesh=new T.Mesh(g,material(c));mesh.name='DRIVABLE '+c;mesh.receiveShadow=true;scene.add(mesh);
  }
- return {ways,metres:Math.round(metres),joins,marks,skips,foundRings,triangles,drapedTriangles,tiles:bins.size};
+ return {ways,metres:Math.round(metres),joins,marks,skips,foundRings,triangles,drapedTriangles,apronTriangles,tiles:bins.size};
 })();

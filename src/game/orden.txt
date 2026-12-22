@@ -2,6 +2,14 @@ arranque-webgl.js
 ensamblado-mundo.js
 mobiliario-y-etiquetas.js
 colisiones-espaciales.js
+pavimento-pueblo.js
+suiza_finish.js
+covibar_entorno.js
+clarin_paint_baked.js
+clarin_road_markings.js
+covibar_aparcamiento_data.js
+covibar_aparcamiento.js
+figura-del-jugador.js
 jugador-y-controles.js
 mando.js
 mapa-y-navegacion.js
@@ -12,6 +20,8 @@ interfaz-y-atajos.js
 minimapa.js
 hud-y-taller.js
 salto-a-pie.js
+partida-online.js
+peatones-de-barrio.js
 bucle-renderizado.js
 accesos-interurbanos.js
 diagnostico-y-arranque.js

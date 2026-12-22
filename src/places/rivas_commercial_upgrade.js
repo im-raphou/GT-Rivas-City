@@ -13,7 +13,7 @@ const rivasCommercial=(()=>{
  };
  const done={};
  const material={
-  decathlon:[0x929e9d,0xaab4b1,0x657472],leroy:[0x909a96,0xa8afaa,0x666d64],
+  decathlon:[0xd1d4d0,0xe3e3da,0x919a9b],leroy:[0x909a96,0xa8afaa,0x666d64],
   park:[0x939d9c,0xaeb4ad,0x687473],factory:[0xc0c6c1,0xd3d5ca,0x869390],nike:[0x3c474b,0x626e71,0x424e53]
  };
  const v=(p,y)=>[p[0],y,p[1]];
@@ -102,22 +102,27 @@ const rivasCommercial=(()=>{
    // across the store instead of hanging the sign on the side of another unit.
    const e=join(es[1],es[3]),doorQ=q[3];
    const u=(doorQ[0]-e.a[0])*e.dx+(doorQ[1]-e.a[1])*e.dz, g=getLocal(e,u);loc=localPt(e,u,21);
-   for(const [i,t] of [2,3].entries()){
-    const k=es[t];
-    for(let n=0;n<Math.ceil(k.L/3.2);n++){
-     const w=k.L/Math.ceil(k.L/3.2),u=w*(n+.5);
-     edgeBox([0x9a5145,0xa35446,0x95584b,0xa8594d][(i+n)%4],k,u,g+4.3,.089,w-.019,8.05,.132);
-    }
+   // Portal, no continuous red wrap: pale sheet-metal units flank a terracotta
+   // lintel and three shopfront bays. Actual door remains on the original edge.
+   edgeBox(0x9b4537,e,u,g+6.60,.48,25.9,5.25,.84);
+   for(let j=-5;j<=5;j++)edgeBox(0x753a32,e,u+j*2.15,g+6.60,.913,.038,5.17,.024);
+   for(let j=-1;j<=1;j++)edgeBox(0x773c34,e,u,g+6.54+j*1.30,.92,25.84,.041,.021);
+   edgeBox(0x286399,e,u+.99,g+7.13,1.037,20.6,3.54,.21);
+   const cv=document.createElement('canvas');cv.width=1024;cv.height=180;const cx=cv.getContext('2d');
+   cx.fillStyle='#f8fbff';cx.font='bold 119px Arial,sans-serif';cx.textAlign='center';cx.fillText('DECATHLON',510,126,963);
+   cx.font='35px Arial,sans-serif';cx.textAlign='right';cx.fillText('Rivas',976,162);
+   mural(cv,e,u+.99,g+7.11,1.15,20.08,3.29);
+   for(const [i,du] of [-7.93,0,7.93].entries()){
+    edgeBox(0x4d5659,e,u+du,g+1.98,.150,7.65,4.0,.29);
+    pane(e,u+du,g+1.49,.33,6.65,2.77,0x465e67,i===1);
+    edgeBox(0x585f60,e,u+du,g+3.46,.466,6.66,.645,.24);
+    for(let k=0;k<4;k++)edgeBox(0x404a4d,e,u+du,g+3.25+k*.127,.593,6.60,.022,.021);
    }
-   plate(e,u,g+7.61,18.3,3.05,0x1767ac,'DECATHLON');
-   pane(e,u,g+1.79,.188,9.25,3.45,0x3b555e,true);
-   pane(e,u-8.33,g+1.72,.182,5.64,3.31,0x486873);pane(e,u+8.29,g+1.72,.185,5.64,3.30,0x486873);
-   canopy(e,u,g+4.00,21.8,1.23,2.52);
-   apron(e,u-29,u+25,6.70,0xb7b6ac,.115);
-   apron(e,u-29,u+25,.25,0x9c9b8e,.124,6.89);
-   apron(e,u-29,u+25,5.75,0x5d6361,.074,7.15);
-   for(let j=0;j<7;j++)apron(e,u-13+j*3.1,u-12.65+j*3.1,3.8,0xd1d4c6,.133,8.35);
-   for(let n=0;n<7;n++)for(const r of [-14,-30,-49])chute(q,e,16+n*16,top,6.20,r,1.63);
+   for(const du of [-12.28,-4.01,4.01,12.28])edgeBox(0x777e81,e,u+du,g+1.98,.283,.43,3.95,.72);
+   for(const q of [-1,1])edgeBox(0xb4bab8,e,u+q*28.1,g+6.18,.11,27.0,2.23,.20);
+   loc=localPt(e,u,16.9);
+   // Ventilation housings are matched to visible PNOA roof housings.
+   for(const [u,n] of [[121.62,-64.71],[120.86,-43.14],[120.81,-19.42],[84,-9.15],[39.35,-6.68]])chute(q,e,u,top,5.70,n,4.2);
   }else if(d.kind==='leroy'){
    const e=join(es[1],es[2]),u=e.L*.47,g=getLocal(e,u);loc=localPt(e,u,29);
    for(let i=0;i<5;i++){
@@ -201,7 +206,7 @@ const rivasCommercial=(()=>{
    cx.lineTo(145,133);cx.bezierCurveTo(69,147,58,125,36,102);cx.fill();
    mural(cv,e,u,g+4.72,.369,Math.min(e.L*.81,9.25),1.53);
   }
-  done[id]={name:d.name,h:d.h,look:loc};
+  done[id]={name:d.name,h:d.h,look:loc,...d.kind==='decathlon'?{footprint:q,portal:q[3]}:{}};
  }
  return done;
 })();

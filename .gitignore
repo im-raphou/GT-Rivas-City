@@ -8,3 +8,5 @@ qa_*.log
 
 # Salidas locales del compilador
 Rivas_Sector01_v*.html
+
+servidor/node_modules/

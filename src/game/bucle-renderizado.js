@@ -96,6 +96,7 @@ function frame(now) {
   }
   scene.fog.density = aerial ? (night ? 0.0013 : mode===3?.00112:.00076) : night ? 0.0023 : mode===3?.00173:.0015;
   const insideNow = RivasInterior.active;
+  const footCam=walkerView.camera(dt, active&&!drivingCar&&!insideNow&&!garage.on, cameraMode||aerial);
   const view = garage.on
     ? garage.camera()
     : cameraMode
@@ -104,7 +105,7 @@ function frame(now) {
         ? RivasInterior.cam
         : aerial
           ? fly
-          : cam;
+          : footCam;
   const shadowX = Math.round((aerial || cameraMode ? view.position.x : playerXZ()[0]) / 340) * 340;
   const shadowZ = Math.round((aerial || cameraMode ? view.position.z : playerXZ()[1]) / 340) * 340;
   if (!insideNow && (shadowX !== sun.target.position.x || shadowZ !== sun.target.position.z)) {
@@ -123,12 +124,15 @@ function frame(now) {
   const trafficMoves =
     !insideNow && AmbientTraffic.update(dt, view, actor, { live: active && !mapLarge && !cameraMode, night });
   const pedestriansMove = !insideNow && coreStreet.plazaPaving?.tickPedestrians(active && !mapLarge ? dt : 0, view.position);
+  const districtMoves=!insideNow&&districtWalkers.tick(active&&!mapLarge&&!cameraMode?dt:0,view.position,{x:actor.x,y:actor.y,z:actor.z,vehicle:drivingCar});
   const trainMoves = !insideNow && metroSurface?.update(active && !mapLarge ? dt : 0, view.position);
   const fx = vehicleFX.status;
+  const multiplayerStamp=RivasOnline.update(dt,view,insideNow);
   const stamp = [
     RivasInterior.serial,
+    multiplayerStamp,
     grimeyYard?.event,
-    animateWater || trafficMoves || trainMoves || pedestriansMove ? (now / 32) | 0 : 0,
+    animateWater || trafficMoves || trainMoves || pedestriansMove || districtMoves ? (now / 32) | 0 : 0,
     view.position.x,
     view.position.y,
     view.position.z,
@@ -136,7 +140,7 @@ function frame(now) {
     view.rotation.y,
     view.rotation.z,
     mode,
-    drivingCar,
+    drivingCar,walkerView.enabled,
     carPos.x,
     carPos.z,
     carYaw,
@@ -155,7 +159,7 @@ function frame(now) {
   }
   if (tick++ % 5 === 0) {
     minimap();
-    pinLabels();
+    pinLabels(footCam);
   }
   requestAnimationFrame(frame);
 }

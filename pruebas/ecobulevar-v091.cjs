@@ -1,0 +1,114 @@
+const fs=require('node:fs'),path=require('node:path');
+const {chromium,devices}=require('playwright');
+const {pathToFileURL}=require('node:url');
+(async()=>{
+ const n=path.resolve('QA_AEREAS_'+Date.now()+'_'+Math.random().toString(36).slice(2)+'.html');
+ const source=fs.readFileSync(process.env.QA_GAME||'Rivas_Sector01_v36.html','utf8');
+ fs.writeFileSync(n,source.replace('requestAnimationFrame(frame);','/* manual QA render */').replace(/window\.rivasStatus\s*=/,`
+
+
+ window.qaJuan=()=>{
+  scene.updateMatrixWorld(true);
+  const c=expansionBuildings, sets=scene.children.filter(m=>m.name==='Expansion · roofs');
+  for(const s of sets)s.geometry.computeBoundingBox();
+  const colliders=new Map();for(const b of blocks)colliders.set(b.q,(colliders.get(b.q)||0)+1);
+  let samples=0,miss=0,wrongCollider=0,badFloor=0,below=0;
+  let min=100,max=0;
+  const ray=new T.Raycaster();
+  for(const {id,q,oldH,newH,storeys,roofY} of c.surveyedMass){
+   wrongCollider+=+(colliders.get(q)!==1);badFloor+=+(surveyedHighFloors[id]!==storeys);
+   min=Math.min(min,storeys);max=Math.max(max,storeys);
+   const inset=id==='2657417'?[c.griselda.inner]:[],all=[...q,...inset.flat()];
+   for(const t of T.ShapeUtils.triangulateShape(q.map(([x,z])=>new T.Vector2(x,z)),inset.map(a=>a.map(([x,z])=>new T.Vector2(x,z))))){
+    const x=t.reduce((a,i)=>a+all[i][0],0)/3,z=t.reduce((a,i)=>a+all[i][1],0)/3;
+    ray.set(new T.Vector3(x,roofY+25,z),new T.Vector3(0,-1,0));samples++;
+    const hit=ray.intersectObjects(sets.filter(ob=>{const b=ob.geometry.boundingBox;return x>=b.min.x&&x<=b.max.x&&z>=b.min.z&&z<=b.max.z;}),false)[0]?.point?.y;
+    if(!Number.isFinite(hit)||Math.abs(hit-roofY)>.013&&(id!=='2657417'||Math.abs(hit-roofY-.27)>.013))miss++;
+    if(heightAt(x,z)>roofY-.20)below++;
+   }
+  }
+  const g=c.griselda;let patioSamples=0,badPatio=0,panelHits=0;
+  for(let x=421.3;x<472;x+=1.02)for(let z=-2355.3;z<-2288;z+=1.02){
+   if(!g.pointIn([x,z],g.inner))continue;
+   ray.set(new T.Vector3(x,g.roofY+10,z),new T.Vector3(0,-1,0));patioSamples++;
+   const hit=ray.intersectObjects(sets.filter(ob=>{const b=ob.geometry.boundingBox;return x>=b.min.x&&x<=b.max.x&&z>=b.min.z&&z<=b.max.z;}),false)[0]?.point?.y;
+   if(!Number.isFinite(hit)||Math.abs(hit-g.patio)>.056)badPatio++;
+  }
+  for(const {p,y} of g.panels){
+   const x=p.reduce((a,[x])=>a+x,0)/4,z=p.reduce((a,[x,z])=>a+z,0)/4;
+   ray.set(new T.Vector3(x,y+5,z),new T.Vector3(0,-1,0));
+   if(Math.abs((ray.intersectObjects(sets,false)[0]?.point?.y??0)-y)<.013)panelHits++;
+  }
+  let voids=0,roofs=0,holeSamples=0,water=0,roofFailures=0,holesAtRoof=0,waterFailures=0,colliderFailures=0,groundFailures=0;
+  const subsets=(x,z)=>sets.filter(ob=>{const b=ob.geometry.boundingBox;return x>=b.min.x&&x<=b.max.x&&z>=b.min.z&&z<=b.max.z;});
+  const rayFloor=(p,y)=>{const [x,z]=p;ray.set(new T.Vector3(x,y+20,z),new T.Vector3(0,-1,0));return ray.intersectObjects(subsets(x,z),false)[0]?.point?.y;};
+  for(const entry of c.lunaVoids){
+   const {q,rings,roofY,seen}=entry, all=[...q,...rings.flat()];
+   colliderFailures+=+(colliders.get(q)!==1);
+   const v=r=>r.map(([x,z])=>new T.Vector2(x,z));
+   const interp=(pts,w=[1/3,1/3,1/3])=>[0,1].map(j=>pts.reduce((a,p,i)=>a+p[j]*w[i],0));
+   for(const t of T.ShapeUtils.triangulateShape(v(q),rings.map(v))){
+    const p=interp(t.map(i=>all[i]));
+    roofs++;if(Math.abs((rayFloor(p,roofY)??999)-roofY)>.013)roofFailures++;
+   }
+   for(const {r,base,water:shape} of seen){
+    voids++;
+    for(const t of T.ShapeUtils.triangulateShape(v(r),[])){
+     for(const w of [[1/3,1/3,1/3],[.58,.22,.20],[.16,.65,.19],[.18,.18,.64]]){
+      const p=interp(t.map(i=>r[i]),w),hit=rayFloor(p,roofY);
+      holeSamples++;if(Number.isFinite(hit)&&hit>roofY-.20)holesAtRoof++;
+      if(base!==null&&heightAt(...p)>base-.035)groundFailures++;
+     }
+    }
+    if(shape){
+     water++;
+     for(const t of T.ShapeUtils.triangulateShape(v(shape),[])){
+      const p=interp(t.map(i=>shape[i])),hit=rayFloor(p,roofY);
+      if(Math.abs((hit??999)-base+.031)>.013)waterFailures++;
+     }
+    }
+   }
+  }
+  const lua=lunaBoulevard,mats=Object.values(lua.meshes);
+  let bouSamples=0,bouFailed=0,bouNotVisible=0,roadSamples=0,roadOverlay=0,trafficBlock=0;
+  for(const [k,ps] of Object.entries(lua.samples))for(let i=0;i<ps.length;i+=Math.max(1,Math.floor(ps.length/800))){
+   const [x,y,z]=ps[i];bouSamples++;if(!lua.clear([x,z])||y<heightAt(x,z)-.06)bouFailed++;
+   ray.set(new T.Vector3(x,y+5,z),new T.Vector3(0,-1,0));
+   const hit=ray.intersectObjects(mats,false)[0]?.point?.y;
+   if(!Number.isFinite(hit)||hit<y-.018)bouNotVisible++;
+  }
+  for(const [q] of lua.carRoutes)for(let i=1;i<q.length;i++){
+   const [a,b]=[q[i-1],q[i]],L=projected(a,b),N=Math.ceil(L/1);
+   for(let j=0;j<N;j++){
+    const u=j/N,x=a[0]+u*(b[0]-a[0]),z=a[1]+u*(b[1]-a[1]);
+    if(x<lua.bounds[0]-9||x>lua.bounds[2]+9||z<lua.bounds[1]-9||z>lua.bounds[3]+9)continue;
+    roadSamples++;ray.set(new T.Vector3(x,heightAt(x,z)+6,z),new T.Vector3(0,-1,0));
+    if(ray.intersectObjects(mats,false).length)roadOverlay++;
+    if(blocks.some(b=>b.kind==='expansionBuilding'&&x>b.l&&x<b.r&&z>b.t&&z<b.b&&fundInside(x,z,b.q)))trafficBlock++;
+   }
+  }
+  return {bouSquares:lua.stats,bouTrees:lua.trees.length,bouSamples,bouFailed,bouNotVisible,roadSamples,roadOverlay,trafficBlock,newBlocks:c.lunaVoids.length,voids,roofs,holeSamples,water,roofFailures,holesAtRoof,waterFailures,colliderFailures,groundFailures,patioSamples,badPatio,panelHits,panels:g.panels.length,patioM2:g.patioM2,facades:g.facades.length,expected:Object.keys(surveyedHighFloors).length,observed:c.surveyedMass.length,samples,miss,badFloor,wrongCollider,below,min,max,pitched:c.pitched.length,stepped:c.stepped.length};
+ };
+ window.qaJuanShot=()=>{
+  active=false;drivingCar=false;aerial=false;document.body.classList.add('cinema');lighting(1);
+  const x=window.qaApron?448:485,z=window.qaApron?-2321:-2408,y=heightAt(x,z);
+  scene.fog.density=.00075;cam.fov=42;cam.updateProjectionMatrix();cam.position.set(x-110,y+244,z+133);cam.lookAt(x,y+0,z);
+  sun.target.position.set(x,y,z);sun.position.set(x-135,y+150,z+65);sun.target.updateMatrixWorld();sun.updateMatrixWorld();renderer.shadowMap.needsUpdate=true;
+  sky.position.copy(cam.position);renderer.render(scene,cam);
+  return renderer.domElement.toDataURL('image/jpeg',.91).split(',')[1];
+ };
+ window.rivasStatus=`));
+ const opts=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox','--single-process'];
+ const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM||undefined,args:opts}),p=await b.newPage(process.env.QA_MOBILE?{...devices['iPhone 13'],viewport:{width:844,height:390},screen:{width:844,height:390}}:{viewport:{width:1280,height:840}});
+ const errors=[];const network=[];p.on('pageerror', e=>{errors.push(String(e));console.error(e)});p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+ p.on('request',req=>{if(req.url().startsWith('http'))network.push(req.url());});
+ try{
+  await p.goto(pathToFileURL(n).href,{timeout:85000,waitUntil:'domcontentloaded'});
+  await p.waitForFunction(()=>typeof qaJuan==='function',undefined,{timeout:85000});
+  const out=process.env.QA_BASELINE?null:await p.evaluate(()=>qaJuan());console.log(JSON.stringify(out));
+  if(out&&(out.bouTrees<16||out.bouSquares.pavement<8000||out.bouSquares.green<1700||out.bouSamples<1700||out.bouFailed||out.bouNotVisible||out.roadSamples<240||out.roadOverlay||out.trafficBlock||out.newBlocks!==11||out.voids!==17||out.water!==7||out.roofs<180||out.holeSamples<100||out.roofFailures||out.holesAtRoof||out.waterFailures||out.colliderFailures||out.groundFailures||out.patioSamples<2000||out.badPatio||out.panels<8||out.panelHits!==out.panels||out.facades<7||out.expected!==28||out.observed!==out.expected||out.samples<60||out.miss||out.badFloor||out.wrongCollider||out.below||out.min!==3||out.max!==8||out.pitched!==23||out.stepped!==77))throw Error('Mass regression');
+  if(process.env.QA_APRON)fs.writeFileSync(process.env.QA_APRON,Buffer.from(await p.evaluate(()=>{window.qaApron=true;const j=qaJuanShot();window.qaApron=false;return j}), 'base64'));
+  if(process.env.QA_PHOTO)fs.writeFileSync(process.env.QA_PHOTO,Buffer.from(await p.evaluate(()=>qaJuanShot()),'base64'));
+  if(errors.length||network.length)throw Error(JSON.stringify({errors,network}));
+ }finally{await b.close();fs.unlinkSync(n);}
+})().catch(err=>{console.error(err);process.exit(1)});

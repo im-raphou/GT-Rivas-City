@@ -1,0 +1,19 @@
+{
+  "parcels": 170,
+  "supportedFootprints": 170,
+  "edges": 674,
+  "internalMeters": 2858.69,
+  "outerMeters": 2557.14,
+  "groundPieces": 293,
+  "area": 38910.11,
+  "referenceCandidates": 224,
+  "families": {
+    "noroeste": 0,
+    "oeste": 33,
+    "suroeste": 44,
+    "norte": 48,
+    "este": 38,
+    "teja oeste": 0,
+    "teja este": 7
+  }
+}

@@ -293,3 +293,9 @@
 .mobile-edition #routeHud{top:calc(var(--mt) + 52px)}
 
 #footHop{display:none}.mobile-edition:not(.driving) .pad #footHop{display:block;position:fixed;right:4.8vw;bottom:15vh;font-size:10px;font-weight:900;min-width:55px}
+.mobile-edition .mobile-map-slot .map .map-sites{
+ display:flex;position:static;gap:.32rem;margin:.35rem 0 0
+}
+.mobile-edition .mobile-map-slot .map .map-site{
+ flex:1 1 auto;padding:.52rem .45rem;font-size:10px;text-align:left
+}

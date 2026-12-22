@@ -66,7 +66,7 @@ function minimap() {
   garage.marker(g, X, Z);
   drawRoute(g);
   if (mapLarge) {
-    const loc = [['Plaza de la Constitución', spawn], ...D.poi, ...(clarinSteps.axis.length ? [['Escalinata de Clarín', clarinSteps.axis[0]]] : [])],
+    const loc = [['Castaños · chalés',castanosMapPoint],['Bohemios · chalés',bohemiosMapPoint],['Plaza de la Constitución', spawn], ...D.poi, ...(clarinSteps.axis.length ? [['Escalinata de Clarín', clarinSteps.axis[0]]] : [])],
       boxes = cycleMapLabelClearance();
     g.font = '800 14px system-ui';
     for (const [label, [px, pz]] of loc) {
@@ -120,6 +120,14 @@ function minimap() {
     g.arc(X(x), Z(z), 10 + 22 * t, 0, 2 * Math.PI);
     g.stroke();
   }
+  if(carPlaced&&!drivingCar){
+    const x=X(carPos.x),z=Z(carPos.z);
+    g.save();g.fillStyle='#132325';g.strokeStyle='#91eef4';g.lineWidth=2;
+    g.beginPath();g.roundRect(x-9,z-8,18,16,4);g.fill();g.stroke();
+    if(mapLarge){g.font='800 14px system-ui';g.fillStyle='#a7f5fa';g.fillText('Tu coche',x+13,z+5);}
+    g.restore();
+  }
+  RivasOnline.paintMap(g);
   const loc = drivingCar ? carPos : cam.position,
     heading = drivingCar ? carYaw : yaw;
   const x = X(loc.x),

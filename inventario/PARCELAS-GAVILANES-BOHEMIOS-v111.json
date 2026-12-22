@@ -1,0 +1,18 @@
+{
+  "parcels": 52,
+  "supportedFootprints": 95,
+  "edges": 308,
+  "internalMeters": 1298.41,
+  "outerMeters": 996.91,
+  "groundPieces": 102,
+  "area": 16033.26,
+  "totalParcels": 207,
+  "referenceCandidates": 53,
+  "families": {
+    "Gavilanes": 7,
+    "Bohemios oeste": 9,
+    "Bohemios este": 9,
+    "Almendros norte": 16,
+    "Almendros sur": 11
+  }
+}

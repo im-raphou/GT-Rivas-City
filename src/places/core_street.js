@@ -13,7 +13,18 @@ const coreStreet=(()=>{
   for(const [a,b] of edges(q)){
    const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(len<.15)continue;
    const ex=-dz/len,ez=dx/len,n=Math.ceil(len/.94);
-   const p=(j,o,h)=>{const x=a[0]+j*dx/n+o*ex,z=a[1]+j*dz/n+o*ez;return pos(x,z,h>.03?curbGrid.heightNearCrossing(x,z)+.014:h);};
+   // Adjacent sidewalk strips and both curb vertices share precisely the
+   // same ground queries. Keep the corner path and heights unchanged.
+   const cornerCache=[[],[]];
+   const p=(j,o,h)=>{
+    const lane=o<0?0:1, cached=cornerCache[lane][j];
+    if(cached)return cached[h>.03?0:1];
+    const x=a[0]+j*dx/n+o*ex,z=a[1]+j*dz/n+o*ez;
+    const base=heightAt(x,z), top=curbGrid.heightNearCrossing(x,z)+.014;
+    const pair=[[x,base+top,z],[x,base+.016,z]];
+    cornerCache[lane][j]=pair;
+    return pair[h>.03?0:1];
+   };
    for(let j=1;j<=n;j++){
     const x=a[0]+(j-.5)*dx/n,z=a[1]+(j-.5)*dz/n;
     if(curbGrid.carriageway(x,z,dx,dz))continue;
@@ -33,19 +44,29 @@ const coreStreet=(()=>{
   const p=(u,v)=>pos(x+dx*u-dz*v,z+dz*u+dx*v,y);
   stash(c,[p(-len*.5,-w*.5),p(len*.5,-w*.5),p(len*.5,w*.5),p(-len*.5,w*.5)]);
  }
- for(const [q,surface,width,derived] of curbGrid.lists)sidewalk(q,width,surface,derived);
+ for(const [q,surface,width,derived] of curbGrid.lists)if(derived!=='suiza-draped'&&derived!=='covibar-draped')sidewalk(q,width,surface,derived);
  function xRef(q){
   if(q.some(([x,z])=>x>-45&&x<-39&&z>-54&&z<-45))return true;
   const a=q[0],b=q.at(-1),d=Math.hypot(a[0]-b[0],a[1]-b[1]);
   for(let i=0;i<Math.ceil(d);i++){const t=i/Math.max(1,Math.ceil(d));if(parking.isCut(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,.15))return true;}
   return false;
  }
+ const crossingOffsets=q=>{
+  const L=projected(q[0],q.at(-1)),[x,z]=q[1]??q[0];
+  // The mapped footpath includes the ramps; paint only on the roadway in Chopera.
+  if(q.length===3&&x>650&&x<721&&z>-1124&&z<-1050){
+   const u=projected(q[0],q[1]);
+   return [-3,-2,-1,0,1,2,3].map(i=>u+i*.77);
+  }
+  const spans=[];for(let u=.47;u<L-.35;u+=.81)spans.push(u);
+  return spans;
+ };
  for(const q of F.crossings){
   const a=q[0],b=q.at(-1),len=projected(a,b);
   if(xRef(q))continue;
   if(len<2.1||len>26)continue;
   const dx=(b[0]-a[0])/len,dz=(b[1]-a[1])/len;
-  for(let u=.47;u<len-.35;u+=.81)strip(a[0]+dx*u,a[1]+dz*u,dx,dz,2.38,.405,.039,colors.mark);
+  for(const u of crossingOffsets(q))strip(a[0]+dx*u,a[1]+dz*u,dx,dz,2.38,.405,.039,colors.mark);
  }
  function box(c,x,y,z,w,h,d,angle=0){
   const k=c+':'+ax(x,z);let a=props.get(k);if(!a){a={color:c,p:[]};props.set(k,a);}
@@ -405,12 +426,12 @@ const coreStreet=(()=>{
   return panels;
  })();
  for(const {a,color} of bins.values()){
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));g.computeVertexNormals();const obj=new T.Mesh(g,masonryMaterial(color));obj.receiveShadow=true;scene.add(obj);
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));g.computeVertexNormals();const obj=new T.Mesh(g,masonryMaterial(color));if(color===colors.mark)obj.name='CORE ZEBRAS';obj.receiveShadow=true;scene.add(obj);
  }
  for(const {p,color} of props.values()){
   const m=new T.InstancedMesh(new T.BoxGeometry(1,1,1),mat(color),p.length),o=new T.Object3D();
   p.forEach(([x,y,z,w,h,d,angle],i)=>{o.position.set(x,y,z);o.scale.set(w,h,d);o.rotation.y=angle;o.updateMatrix();m.setMatrixAt(i,o.matrix);});
   m.castShadow=true;m.receiveShadow=true;scene.add(m);
  }
- return {plazaPaving,mappedFurniture,pabloWalk,sidewalks:curbGrid.lists.length,masonry:paveMaterials.size,crossings:F.crossings.length,benches:F.benches.length,fences:F.fences.length};
+ return {plazaPaving,crossingOffsets,mappedFurniture,pabloWalk,sidewalks:curbGrid.lists.length,masonry:paveMaterials.size,crossings:F.crossings.length,benches:F.benches.length,fences:F.fences.length};
 })();

@@ -1,0 +1,7 @@
+# Avenida de los Almendros hacia La Higuera · alfa privada 0.102
+
+Se revisaron 51 huellas al sur de la avenida. Se ajustaron 50: 26 cuerpos principales y 24 piezas bajas. Diecinueve permiten representar dos alturas siguiendo Catastro (13 combinan dos y tres plantas; seis, una y dos). El ajuste geométrico simplificado de estos cortes está entre 96,4 % y 98,6 %. Una huella quedó en el modelo previo por evidencia insuficiente para cortar. Se mantienen los 44 volúmenes de la tanda anterior y sus siete cortes. Se conservan las huellas en planta y la colisión, una por huella y con la altura visual aproximada a partir del número de plantas. No se asignan usos a los cuerpos bajos, ventanas exactas, dirección postal ni accesos nuevos. No se modifica la calle.
+
+Referencias: [Catastro INSPIRE Buildings 28123](https://www.catastro.hacienda.gob.es/webinspire/index.html), [PNOA, IGN](https://pnoa.ign.es/) EPSG:25830 BBOX 454190,4467840,454575,4468290 a 3 píxeles por metro y [OpenStreetMap](https://www.openstreetmap.org/copyright/es) para las huellas existentes. Colores y fachadas son interpretaciones. No se incluyen las imágenes de referencia ni identificadores catastrales.
+
+Reproducir: `tools/cartografia/almendros_cuerpos.py` con Python/GDAL y ZIP de edificios del municipio; resultados de los emparejamientos en `inventario/ALMENDROS-CUERPOS-v102.json`. `pruebas/higuera-v102.cjs` prueba ambas tandas de volúmenes, geometría de cubierta, la colisión y la continuidad de las calles y paseos ya entregados.

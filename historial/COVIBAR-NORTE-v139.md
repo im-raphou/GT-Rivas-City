@@ -1,0 +1,18 @@
+# 0.139 — Hileras residenciales al norte de Covibar / La Luna
+
+Área de revisión en el entorno de Rosario Sánchez Mora, Hatshepsut, Guillermina Medrano, Ronda de Gijón, Beguinas, Mariana Pineda, Juana Doña y Simone de Beauvoir (etiquetas por eje más próximo). Se agrupan hileras de viviendas en lugar de tratar todas las siluetas como bloques genéricos.
+
+Fuentes:
+- IGN PNOA WMS EPSG:25830 bbox 453380,4468630,453860,4469570, 1440×2820; revisión mitad norte a escala 1008×987. Solo tonos aproximados de cubierta y delimitación visual de grupos. No se incluyen píxeles, ortofotos, texturas, diseños de paneles solares ni ventanas de fotos.
+- OSM (contribuidores OpenStreetMap, ODbL) huella existente.
+- Catastro INSPIRE BU 28123, GML BuildingPart 21/08/2026, https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/28/28123-RIVAS%20VACIAMADRID/A.ES.SDGC.BU.28123.zip. Solo recortes geométricos y número de niveles sobre suelo; no identificadores de propiedad.
+
+Herramienta regenerable `/usr/bin/python3 tools/cartografia/covibar_norte_139.py /ruta/BU.zip /ruta/PNOA.jpg /ruta/overlay-local.jpg`. Primero se preseleccionan siete regiones de hileras visibles. Para el análisis tonal se estrecha el contorno 0,5 m para evitar bordes, se descartan sombras profundas, reflejos, vegetación y agua, se mide dominio y mediana de las muestras restantes. 156 huellas superaron los criterios estadísticos. En otras 64 huellas de gris o gris claro se revisó directamente la imagen de la hilera, evitando huellas cortadas y no clasificadas de teja; el CSV identifica esas selecciones manuales (sin rellenar ratios falsos). Resultado: 220 tonos (149 grafito, 39 claros, 32 terracota), preservando anteriores tratamientos específicos.
+
+El ajuste volumétrico se aplica solo si la unión de partes DGC cubre al menos 95% de la huella OSM (mínimo aceptado 95,49%), solape entre niveles <0,3%, pisos 1–3 y ausencia de contradicción con un dato de niveles OSM. Las piezas dudosas se rechazan o, para huecos residuales pequeños, se integran en la parte de contacto mayor. La partición serializada se comprueba por diferencia simétrica y solape. No se altera ni el perímetro OSM ni la colisión previa. Alturas nominales de 2,85 m/planta más 0,31m, no una cota real; fachadas de casa procedurales y materiales aproximados, no levantamiento de ventanas, pendientes de cubierta ni puertas. No se infieren patios ni linderos. 86 huellas reciben solo tono al no superar los filtros volumétricos; las restantes 134 (133 escalonadas) incorporan 507 cuerpos.
+
+En el render se quieren evitar caras coplanares entre piezas: 1.142 segmentos de muro compartido se omiten, 2.981 expuestos se conservan. Se conserva el collider original exactamente una vez por huella y no se cambia física, carreteras, tren ni modo online. El dato móvil se guarda con el mismo diccionario gzip de 0.135.
+
+QA Chromium en escritorio y móvil emulado: los 5.628 rayos de techos nuevos y 766 de tono-only son correctos, sin huecos, techo oculto, color incorrecto o collider duplicado. Cobertura de suma de partes 0,9999717 a 1,0000281 de huella original. Las 6.394 muestras están dentro de colisiones originales. SHA256 de TODAS las colisiones idéntico a 0.138. Pruebas `pruebas/covibar-norte-v139.cjs` y JSON de comprobación. Capturas del render de la versión final, no del ortofoto. Sin afirmación de FPS o arranque en el Vector.
+
+Regeneración posterior: JS y CSV con hashes idénticos. Control de regresión de 0.136 en escritorio: 47 volúmenes, 320/320 rayos de techo, 161/161 color y 160/160 vecinas; los mismos diez puntos de cubierta inclinada del Enebro (plano horizontal de la prueba antigua) que en la base 0.135, sin cambio.

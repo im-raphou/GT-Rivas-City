@@ -1,0 +1,70 @@
+{
+  "fuente": "DGC INSPIRE BU 28123, BuildingPart",
+  "partesValidas": 92772,
+  "umbralCobertura": 0.93,
+  "maximoOtraPlanta": 0.055,
+  "sectores": {
+    "01": {
+      "mapa": 447,
+      "plantas_dominantes": 290,
+      "planta_baja_o_dos": 279
+    },
+    "02": {
+      "mapa": 1038,
+      "plantas_dominantes": 368,
+      "planta_baja_o_dos": 337
+    },
+    "03": {
+      "mapa": 1787,
+      "plantas_dominantes": 405,
+      "planta_baja_o_dos": 343,
+      "geometria_corregida": 4
+    },
+    "04": {
+      "mapa": 889,
+      "plantas_dominantes": 68,
+      "planta_baja_o_dos": 63,
+      "geometria_corregida": 7
+    },
+    "05": {
+      "mapa": 2054,
+      "plantas_dominantes": 89,
+      "planta_baja_o_dos": 88,
+      "geometria_corregida": 21
+    },
+    "06": {
+      "mapa": 1910,
+      "plantas_dominantes": 508,
+      "planta_baja_o_dos": 460
+    },
+    "07": {
+      "mapa": 3135,
+      "plantas_dominantes": 110,
+      "planta_baja_o_dos": 101,
+      "geometria_corregida": 2
+    },
+    "08": {
+      "mapa": 451,
+      "plantas_dominantes": 280,
+      "planta_baja_o_dos": 271,
+      "geometria_corregida": 3
+    },
+    "09": {
+      "mapa": 1068,
+      "plantas_dominantes": 189,
+      "planta_baja_o_dos": 177,
+      "geometria_corregida": 18
+    },
+    "10": {
+      "mapa": 1491,
+      "plantas_dominantes": 84,
+      "planta_baja_o_dos": 68,
+      "geometria_corregida": 41
+    },
+    "11": {
+      "mapa": 1223,
+      "plantas_dominantes": 15,
+      "planta_baja_o_dos": 10
+    }
+  }
+}

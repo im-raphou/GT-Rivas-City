@@ -39,7 +39,11 @@ function addExpandedTerrain(THREE,scene,heightAt,core,extent){
   let v=origin+(s>0?Math.floor((a[d]-origin)/density)+1:Math.ceil((a[d]-origin)/density)-1)*density;
   for(;s*(b[d]-v)>.0001;v+=s*density)q.push(d===0?[v,a[1]]:[a[0],v]);return q;};
  const vert=(p,out)=>{
-  const [x,z]=p,y=heightAt(x,z);
+  const [x,z]=p,key=x+':'+z;
+  let index=out.vertices.get(key);
+  if(index!==undefined){out.indices.push(index);return;}
+  index=out.pos.length/3;out.vertices.set(key,index);out.indices.push(index);
+  const y=heightAt(x,z);
   const a=heightAt(x+2,z)-heightAt(x-2,z),b=heightAt(x,z+2)-heightAt(x,z-2),m=Math.hypot(a,4,b);
   out.pos.push(x,y,z);out.norm.push(-a/m,4/m,-b/m);out.uv.push((x-A)/(East-A),1-(z-C)/(E-C));
  };
@@ -50,7 +54,7 @@ function addExpandedTerrain(THREE,scene,heightAt,core,extent){
   for(let j=0;j<zs.length-1;j++)for(let i=0;i<xs.length-1;i++){
    const x=xs[i],z=zs[j],X=xs[i+1],Z=zs[j+1];
    const k=Math.floor((x+x+X)/1500)+','+Math.floor((z+z+Z)/1500);
-   let out=mats.get(k);if(!out){out={pos:[],norm:[],uv:[]};mats.set(k,out);}
+   let out=mats.get(k);if(!out){out={pos:[],norm:[],uv:[],indices:[],vertices:new Map()};mats.set(k,out);}
    if(cristoRelief.contains((x+X)/2,(z+Z)/2)){
     for(let i=x;i<X;i+=5)for(let j=z;j<Z;j+=5){
      const u=Math.min(X,i+5),v=Math.min(Z,j+5);
@@ -117,7 +121,7 @@ function addExpandedTerrain(THREE,scene,heightAt,core,extent){
  };
  material.customProgramCacheKey=()=> 'rivas-outside-paving-v31';
  for(const out of mats.values()){
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(out.pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(out.norm,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(out.uv,2));g.computeBoundingSphere();
+  const g=new THREE.BufferGeometry();g.setIndex(out.indices);g.setAttribute('position',new THREE.Float32BufferAttribute(out.pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(out.norm,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(out.uv,2));g.computeBoundingSphere();
   const mesh=new THREE.Mesh(g,material);mesh.name="EXPANDED TERRAIN";mesh.receiveShadow=true;scene.add(mesh);count++;
  }
  return count;

@@ -1,0 +1,5 @@
+# 0.72 · Jardines y conexiones peatonales al este de Juan Ramón Jiménez
+
+IGN PNOA, GetMap orto EPSG:25830, bbox 454025,4468355,454245,4468575 a 0,20 m/píxel, cotejada visualmente con la red peatonal OSM ya incluida. La conexión hacia Casas Romanas y los remates norte y sur retienen los ejes existentes y reciben pavimento estimado. Son 106,60 m útiles añadidos, medidos tras el recorte de las superficies, sin añadir cruces viales. La pradera y dos parterres delimitados sobre ortofoto suman 1.299,64 m². Dieciocho posiciones visibles de copa, filtradas contra calles, caminos, edificios, árboles existentes y contorno de los jardines; tamaño aproximado y especie no identificada. No se incluyen ortofotos de trabajo, mobiliario inferido, datos de parcelas ni zonas privadas.
+
+ZARZUELA-v072.json y ZARZUELA-v072-MOVIL.json registran el recorrido de prueba sobre el motor de navegación peatonal y rayos verticales sobre pavimento y jardines. El servidor conserva el protocolo 0.71 y la prueba de dos jugadores, validación por origen, desconexión y aforo. El tráfico, metro, fachadas y colisiones originales no se modificaron.

@@ -115,7 +115,7 @@ document.addEventListener('keydown', (e) => {
     }
   }
   if (RivasInterior.active) return;
-  if(drivingCar&&!mapLarge&&!aerial&&e.code==='KeyQ'){e.preventDefault();nextVehicleView();return;}
+  if(!mapLarge&&!aerial&&e.code==='KeyQ'&&!e.repeat){e.preventDefault();if(drivingCar)nextVehicleView();else $('#footView').click();return;}
   if (drivingCar && !mapLarge && !aerial && ['KeyY','KeyZ'].includes(e.code)) {
     e.preventDefault();
     if(e.code==='KeyY')vehicleFX.toggleLights(); else vehicleFX.toggleDoor(e.shiftKey?1:0);
@@ -133,7 +133,7 @@ document.addEventListener('keydown', (e) => {
   if (e.code === 'KeyK') visitMetro();
   if (e.code === 'KeyH') visitCivic('hallBridge');
   if (e.code === 'KeyJ') visitSouth('h2o');
-  if (e.code === 'KeyC') toggleCar();
+  if (e.code === 'KeyC' && !e.repeat) toggleCar();
   if (e.code === 'KeyX') cycleCarMode();
   if (e.code === 'KeyU') jumpTunnel();
   if (e.code === 'KeyB') jumpBridge();
