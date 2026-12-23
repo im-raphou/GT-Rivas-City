@@ -1,3 +1,4 @@
+const {clickDesk}=require('./click-menu-escritorio.cjs');
 const fs=require('node:fs'),path=require('node:path'),A=require('node:assert/strict');
 const {chromium,devices}=require('playwright');
 const {pathToFileURL}=require('node:url');
@@ -61,7 +62,7 @@ const {pathToFileURL}=require('node:url');
  try {
   await p.goto(pathToFileURL(n).href,{timeout:85000,waitUntil:'domcontentloaded'});
   await p.locator('#enter').click({timeout:65000});
-  if(!process.env.QA_MOBILE){if(!await p.locator('#futura').isVisible())await p.locator('#moreControls').click();await p.locator('#futura').click();}
+  if(!process.env.QA_MOBILE){await clickDesk(p,'#futura');}
   const out=await p.evaluate(()=>qaRails());
   console.log(JSON.stringify(out,null,2));
   A.equal(errors.length,0);A.equal(network.length,0);A.ok(out.increments.some(x=>Math.abs(x)>1));A.ok(out.paused);

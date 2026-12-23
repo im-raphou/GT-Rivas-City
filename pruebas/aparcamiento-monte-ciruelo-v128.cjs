@@ -1,3 +1,4 @@
+const {clickDesk}=require('./click-menu-escritorio.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {chromium,devices}=require('playwright');const {pathToFileURL}=require('node:url');
 (async()=>{
@@ -80,8 +81,7 @@ const {chromium,devices}=require('playwright');const {pathToFileURL}=require('no
    await p.locator('#mobileMenu summary').getByText('Explorar',{exact:true}).tap();
    await p.locator('#commerce').tap();
   }else{
-   if(!(await p.locator('#commerce').isVisible()))await p.locator('#moreControls').click();
-   await p.locator('#commerce').click();
+   await clickDesk(p,'#commerce');
   }
   await p.locator('.directory input').fill('mosaico');
   assert.equal(await p.locator('.directory ul button').count(),1);

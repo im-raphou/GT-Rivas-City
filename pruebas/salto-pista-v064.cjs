@@ -1,3 +1,4 @@
+const {clickDesk}=require('./click-menu-escritorio.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium,devices}=require('playwright'),{pathToFileURL}=require('node:url');
 (async()=>{
@@ -40,8 +41,7 @@ const {chromium,devices}=require('playwright'),{pathToFileURL}=require('node:url
    await p.locator('#jumpTrack').tap();
   }else{
    await p.locator('#enter').click();
-   if(await p.locator('#moreControls').isVisible())await p.locator('#moreControls').click();
-   await p.locator('#jumpTrack').click();
+   await clickDesk(p,'#jumpTrack');
   }
   const spawned=await p.evaluate(()=>qaTrack());
   assert(spawned.active&&spawned.drivingCar&&spawned.facility==='jumpTrack'&&spawned.layer==='ground');

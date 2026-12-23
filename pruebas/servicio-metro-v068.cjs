@@ -1,3 +1,4 @@
+const {clickDesk}=require('./click-menu-escritorio.cjs');
 const fs=require('node:fs'),path=require('node:path'),A=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {pathToFileURL}=require('node:url');
@@ -44,8 +45,7 @@ const {pathToFileURL}=require('node:url');
  try{
   await p.goto(pathToFileURL(n).href,{timeout:85000,waitUntil:'domcontentloaded'});
   await p.locator('#enter').click({timeout:65000});
-  if(!await p.locator('#metroPueblo').isVisible())await p.locator('#moreControls').click();
-  await p.locator('#metroPueblo').click();
+  await clickDesk(p,'#metroPueblo');
   const a=await train();
   await p.evaluate(()=>{for(let i=0;i<32;i++)frame(performance.now()+i*16.667);}); A.ok((await train()).some((x,i)=>Math.abs(x-a[i])>1));
   const result=await p.evaluate(()=>qaService());
