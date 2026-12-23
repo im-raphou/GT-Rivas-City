@@ -710,3 +710,66 @@ body.cinema #vehicleSwitches,body.tuning #vehicleSwitches,body:has(.map.large) #
  .mobile-edition #onlineState:not([hidden]){top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px}
  .mobile-edition #onlineLeave{min-height:31px;min-width:31px}
 }
+/* Menú y HUD de ordenador. Solo se activa con .desk-edition (ver src/ui/menu-escritorio.js). */
+.desk-column{position:absolute;left:18px;top:18px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}
+.desk-edition .desk-column>.tag,.desk-edition .desk-column>#onlineState{position:static}
+.desk-quick{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
+.desk-quick button{min-height:36px;padding:7px 13px;border:1px solid #617469;border-radius:4px;background:#18231ef0;color:#f4f1e2;font:750 13px system-ui;cursor:pointer}
+.desk-quick button:hover{background:#30423a}
+.desk-quick .desk-menu-toggle{background:#ffd284;border-color:#ffd284;color:#1b2217}
+.desk-quick .desk-menu-toggle:hover{background:#ffdf9f}
+.desk-quick kbd{margin-left:8px;font:600 11px system-ui;opacity:.7}
+.desk-leave-aerial,.indoors .desk-quick{display:none}
+.aerial .desk-leave-aerial{display:block}
+/* La portada se ve limpia; los créditos de la cartografía se quedan. */
+.desk-edition:has(#start:not([hidden])) #hud>:not(.credits){visibility:hidden}
+
+.desk-menu{position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:20px;background:#0d1712a6;pointer-events:auto}
+.desk-panel{display:grid;grid-template:auto minmax(0,1fr)/190px minmax(0,1fr);width:min(860px,100%);height:min(610px,100%);overflow:hidden;background:#15221e;border:1px solid #66776a;border-radius:6px;box-shadow:0 18px 60px #0009}
+.desk-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 20px;border-bottom:1px solid #3d5046}
+.desk-head h2{margin:0;color:#ffd284;font:850 21px system-ui;letter-spacing:-.02em}
+.desk-menu button{cursor:pointer;color:#f4f1e2}
+.desk-close{width:38px;height:38px;border:0;border-radius:4px;background:none;font:400 25px/1 system-ui}
+.desk-close:hover{background:#30423a}
+.desk-tabs{display:flex;flex-direction:column;gap:3px;padding:12px;border-right:1px solid #3d5046;overflow:auto}
+.desk-tabs button{padding:11px 12px;border:0;border-radius:4px;background:none;text-align:left;font:650 14px system-ui}
+.desk-tabs button:hover{background:#24352d}
+.desk-tabs button[aria-selected='true']{background:#30423a;color:#ffd284}
+.desk-pages{overflow:auto;scrollbar-color:#66776a transparent;overscroll-behavior:contain;padding:14px}
+.desk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.desk-menu .desk-grid button{min-height:62px;padding:10px 13px;border:1px solid #44584d;border-radius:4px;background:#1e2f27;text-align:left;font:750 13px/1.3 system-ui;letter-spacing:.02em}
+.desk-menu .desk-grid button:hover{border-color:#ffd284;background:#273b31}
+.desk-menu .desk-grid button::after{content:attr(title);display:block;margin-top:4px;color:#b9c9b8;font:500 12px/1.35 system-ui;letter-spacing:0}
+.desk-menu .desk-grid button[aria-pressed='true']{border-color:#ffd284;color:#ffd284}
+.desk-edition .desk-menu button:focus-visible,.desk-quick button:focus-visible{outline:2px solid #fff3d4;outline-offset:2px}
+.desk-menu-open :is(#vehicleSwitches,#garageHint,#grimeyStage,.poi){visibility:hidden}
+
+/* Los cuatro botones del minimapa no cabían en 205 px. */
+@media (min-width:641px){.desk-edition .map:not(.large){width:226px}}
+
+/* Abajo a la derecha, de abajo arriba: créditos, velocímetro y botones del coche. */
+.desk-edition .credits{right:18px;font-size:10px}
+.desk-edition #carInfo{bottom:42px}
+.desk-edition #vehicleSwitches{right:18px;bottom:88px}
+.desk-edition #garageHint,.desk-edition #grimeyStage:not([hidden]){right:18px;bottom:88px}
+.desk-edition.driving #garageHint:not([hidden]),.desk-edition.driving #grimeyStage:not([hidden]){bottom:124px}
+.desk-edition .info{bottom:10px}
+.desk-edition .info-drive,.desk-edition.driving .info-foot{display:none}
+.desk-edition.driving .info-drive{display:inline}
+@media (max-width:1400px){.desk-edition .info{bottom:42px}}
+@media (max-width:1050px){.desk-edition .info{display:none}}
+@media (max-width:640px){
+ .desk-column{left:10px;top:10px;max-width:calc(100vw - 166px)}
+ .desk-menu{padding:8px}
+ .desk-panel{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)}
+ .desk-tabs{flex-direction:row;border-right:0;border-bottom:1px solid #3d5046;padding:8px}
+ .desk-tabs button{flex:none}
+ /* Página de ordenador abierta en un teléfono: el pad ocupa la esquina inferior. */
+ .desk-edition .credits{left:10px;right:10px;bottom:6px}
+ .desk-edition .pad{bottom:58px}
+ .desk-edition #carInfo{right:10px;bottom:212px;font-size:12px}
+ .desk-edition #vehicleSwitches{right:10px;bottom:254px}
+ .desk-edition #garageHint,.desk-edition #grimeyStage:not([hidden]),
+ .desk-edition.driving #garageHint:not([hidden]),.desk-edition.driving #grimeyStage:not([hidden]){right:10px;bottom:290px}
+ .desk-edition .toast{bottom:334px}
+}

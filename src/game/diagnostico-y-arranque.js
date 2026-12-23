@@ -1,4 +1,5 @@
   /* mobile-hud */
+  /*DESKTOP_MENU*/
   window.rivasPk19Audit = () => puebloLevels.audit;
   window.rivasStatus = (probe = null) => ({
     coordinates: currentCoordinates(),

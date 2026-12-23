@@ -1,4 +1,7 @@
 {
+  "DESKTOP_MENU": [
+    "src/ui/menu-escritorio.js"
+  ],
   "A3_TRAFFIC": [
     "src/roads/traffic_a3.js"
   ],
