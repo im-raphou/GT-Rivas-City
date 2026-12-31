@@ -1,6 +1,6 @@
 /* One locally controlled figure. cam remains the on-foot movement origin. */
 const walkerView=(()=>{
- const view=new T.PerspectiveCamera(67,1,.1,1800), root=new T.Group();
+ const view=new T.PerspectiveCamera(67,1,.1,mobileLite?750:1800), root=new T.Group();
  root.name='Jugador · a pie';root.visible=false;scene.add(root);
  const denim=new T.MeshStandardMaterial({color:0x263244,roughness:.89});
  const jacket=new T.MeshStandardMaterial({color:0x198481,roughness:.84});
@@ -38,7 +38,7 @@ const walkerView=(()=>{
   renderKey='';
  }
  function camera(dt,visible,showBody){
-  root.visible=false;
+  root.visible=false;root.scale.set(1,1,1);root.rotation.x=root.rotation.z=0;for(const {arm} of limbs)arm.rotation.z=0;
   if(!visible){previous=null;swing=0;return cam;}
   const x=cam.position.x,y=cam.position.y-1.72,z=cam.position.z;
   const delta=previous?Math.hypot(x-previous[0],z-previous[1]):0;previous=[x,z];
@@ -70,6 +70,17 @@ const walkerView=(()=>{
   view.position.copy(p);view.lookAt(lookAt);root.visible=true;
   return view;
  }
- return {camera,select,view,get enabled(){return enabled;}};
+ function transferPose(x,y,z,heading,seated,crouch,walk,moving,side){
+ root.visible=true;root.position.set(x,y,z);root.rotation.set(moving?-.15*Math.sin(Math.PI*seated):0,heading,moving?side*.18*(1-seated):0,'YXZ');
+ root.scale.set(1,1-.27*seated-.10*crouch,1);
+ for(const {arm,leg,shin,sign} of limbs){
+   const f=walk*sign;
+   arm.rotation.x=mixR(-f*.60,-.82,seated)-.30*crouch;
+   arm.rotation.z=sign*(.09+.15*crouch);
+   leg.rotation.x=mixR(f*.58,-1.05,seated)-.30*crouch;
+   shin.rotation.x=mixR(Math.max(0,-f*.78)+crouch*.85,1.27,seated);
+ }
+ }
+ return {camera,select,view,transferPose,get enabled(){return enabled;}};
 })();
 $('#footView').addEventListener('click',()=>{if(!drivingCar&&!RivasInterior.active&&!cameraMode)walkerView.select(!walkerView.enabled);});

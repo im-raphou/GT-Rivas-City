@@ -12,4 +12,4 @@ function paintUrbanCover(){
  ag.drawImage(p,d.x-d.step*.5,d.z-d.step*.5,d.width*d.step,d.height*d.step);ag.restore();
  return {samples:d.width*d.height,step:d.step,palette:palette.length};
 }
-const urbanCover=paintUrbanCover();
+const urbanCover=atlasCache698?{samples:URBAN_COVER.width*URBAN_COVER.height,step:URBAN_COVER.step,palette:7}:paintUrbanCover();

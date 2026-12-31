@@ -56,7 +56,7 @@
   if(live)motorwayMotion(dt,player);
   for(const v of motorwayCars){
    const p=v.p,shown=v.s>20&&v.s<v.c.total-20&&p.x>=b[0]-45&&p.x<=b[2]+45&&p.z>=b[1]-45&&p.z<=b[3]+45&&(p.x-view.position.x)**2+(p.z-view.position.z)**2<=R*R;
-   v.body.visible=shown;if(shown){npcModel.braking(v.body,v.braking);v.body.position.set(p.x,p.y,p.z);v.body.rotation.y=forwardYaw(p.dx,p.dz);animated||=live&&v.v>.085;}
+   v.body.visible=shown;if(shown){npcModel.braking(v.body,v.braking,v.v,live?dt:0);v.body.position.set(p.x,p.y,p.z);v.body.rotation.y=forwardYaw(p.dx,p.dz);animated||=live&&v.v>.085;}
   }
   return animated;
  }

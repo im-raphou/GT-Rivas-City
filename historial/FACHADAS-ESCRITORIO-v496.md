@@ -1,0 +1,7 @@
+# 0.496 · Acabado de fachadas en escritorio
+
+Mejor acabado visual de envolventes existentes: ladrillo representativo, juntas, marcos, sombras de huecos y variación de vidrio, con antialiasing dependiente de la distancia. Se aplica sólo a puntero fino y modo no ligero. El shader previo de fachadas se mantiene en puntero grueso (iPhone emulado) y modo ligero, sin nuevas texturas ni mallas. No es una medición de fachada, ventanas, ladrillos ni accesos particulares. No se cambian las formas, colores base medidos, terreno ni colisiones.
+
+Verificación: 2.231 archivos de recursos idénticos byte a byte; +1.056 bytes comprimidos de código, cero texturas adicionales. En calle de la Pintura, misma cámara, 1.558 llamadas de render y 1.125.416 triángulos antes y después; no es una medición FPS. La rama de puntero grueso conserva los materiales anteriores, los contadores iniciales de render son idénticos y el 85% superior de la captura de fachada móvil es pixel-idéntico; el borde inferior cambia por el estado de carga de suelo. Se mantiene la flota de 420 vehículos, 85 modelos de tráfico y todas las colisiones.
+
+Pruebas: escritorio real con renderer WebGL, calle de la Pintura y entorno de Veintitrés de Julio, sin errores; Chrome móvil recorrido, teletransporte, menús y conducción; WebKit ligero arranque, controles, A-3, Pueblo y La Luna sin errores ni peticiones externas. No se ha comprobado el iPhone físico del usuario.

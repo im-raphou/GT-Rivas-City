@@ -1,5 +1,10 @@
 /* La Higuera visual finish. Draped on existing terrain; no new roads, ramps, or colliders. */
 const higueraCorridor=(()=>{
+ if(publicCorridors401){
+  const r=globalThis.__RIVAS_GREEN_MANIFEST__.records.find(r=>r.key==='higuera401'),g=greenStream363.group('higuera401',{features:[]},'La Higuera · ');
+  return {...higueraCorridorData,...r.detail,bounds:r.bounds,stats:r.stats,samples:{},trees:g.trees,meshes:g.meshes};
+ }
+
  const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
  const box=q=>[Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))];
  const overlap=(a,b)=>a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[1];
@@ -63,7 +68,7 @@ const higueraCorridor=(()=>{
   }
   return min;
  };
- const treeFits=p=>clear(p)&&!curbGrid.carriageway(...p)&&!curbGrid.rise(...p)&&
+ const treeFits=p=>clear(p)&&!curbGrid.surfaceBlocked(...p)&&
    !D.t.some(t=>projected(p,t)<2.5)&&!gavilanesGround.trees.some(t=>projected(p,t)<2.5)&&
    roads.every(([q,w])=>distance(p,q)>w*.5+.7);
  const trees=[];

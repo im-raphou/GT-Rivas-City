@@ -8,23 +8,39 @@ function describeQuality() {
   qualityBtn.dataset.perf = String(performanceMode);
   qualityBtn.setAttribute('aria-pressed', String(!performanceMode));
 }
-qualityBtn.addEventListener('click', () => {
-  performanceMode = !performanceMode;
-  describeQuality();
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, performanceMode ? 0.86 : 1.4));
-  const target = performanceMode ? 1024 : 2048;
-  sun.shadow.map?.dispose();
-  sun.shadow.map = null;
-  sun.shadow.mapSize.set(target, target);
-  sun.shadow.needsUpdate = true;
-  renderer.shadowMap.needsUpdate = true;
-  fit();
-  announce(
-    performanceMode
-      ? 'Fluidez · resolución y sombras más ligeras'
-      : 'Calidad · más nitidez y detalle en sombras'
-  );
-});
+// Keep boot and phone streaming inexpensive. Apply remembered graphic settings
+// only after the first playable frame, and default a capable desktop to quality.
+const qualityKey638='rivas.quality.v638.'+(mobileEconomy403?'light':touch?'phone':'desktop');
+let qualityApplied638=false,qualityReason638='boot';
+function qualityDecision638(remembered,isTouch,economy,hardware,cores){
+ if(remembered==='fluid')return {perf:true,reason:'remembered'};
+ if(remembered==='quality')return {perf:false,reason:'remembered'};
+ if(!isTouch&&!economy&&hardware&&cores>=6)return {perf:false,reason:'desktop-hardware'};
+ return {perf:true,reason:isTouch||economy?'mobile-default':'conservative'};
+}
+function setQuality638(perf,remember,notify){
+ performanceMode=!!perf;describeQuality();
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobileEconomy403?(performanceMode?.55:.75):(performanceMode?(mobileLite?.65:.86):1.4)));
+ const target=performanceMode?1024:2048;
+ if(mobileLite)renderer.shadowMap.enabled=!mobileEconomy403&&!performanceMode;
+ if(mobileStream){mobileBuildingStream355.setShadows(renderer.shadowMap.enabled);const local=renderer.shadowMap.enabled;Object.assign(sun.shadow.camera,{left:local?-245:-670,right:local?245:670,top:local?270:735,bottom:local?-270:-735});sun.shadow.camera.updateProjectionMatrix();}
+ sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.mapSize.set(target,target);sun.shadow.needsUpdate=true;renderer.shadowMap.needsUpdate=true;fit();
+ if(remember)try{localStorage.setItem(qualityKey638,performanceMode?'fluid':'quality');}catch{}
+ if(notify)announce(performanceMode?'Fluidez · resolución y sombras más ligeras':'Calidad · más nitidez y detalle en sombras');
+}
+function applyPreferredQuality638(){
+ if(qualityApplied638)return;qualityApplied638=true;let remembered=null,hardware=false;
+ try{remembered=localStorage.getItem(qualityKey638);}catch{}
+ if(!touch&&!mobileEconomy403&&!remembered){
+  try{const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info'),name=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)||''):'';
+   hardware=!!name&&!/swiftshader|llvmpipe|softpipe|software|basic render|warp/i.test(name);
+  }catch{}
+ }
+ const pref=!mobileLite&&!remembered?{perf:performanceMode,reason:'native-default'}:qualityDecision638(remembered,touch,mobileEconomy403,hardware,Number(navigator.hardwareConcurrency)||0);
+ qualityReason638=pref.reason;if(pref.perf!==performanceMode)setQuality638(pref.perf,false,false);
+}
+qualityBtn.addEventListener('click',()=>{qualityApplied638=true;qualityReason638='manual';setQuality638(!performanceMode,true,true);});
+window.rivasQualityStatus=()=>({performanceMode,applied:qualityApplied638,reason:qualityReason638,ratio:renderer.getPixelRatio(),shadows:renderer.shadowMap.enabled,shadowSize:sun.shadow.mapSize.x,edition:mobileEconomy403?'light':touch?'phone':'desktop'});
 describeQuality();
 more.addEventListener('click', () => {
   const on = more.parentNode.classList.toggle('expanded');
@@ -77,12 +93,16 @@ $('#doorAction').addEventListener('click', () => {
   RivasInterior.toggle();
   document.body.classList.toggle('indoors', RivasInterior.active);
 });
-$('#carView').textContent='CÁMARA · '+driveViews[vehicleView].name;
+$('#carView').textContent='CÁMARA · '+(carModel?.spec?.bike&&vehicleView===2?'Casco':driveViews[vehicleView].name);
 $('#carView').addEventListener('click',()=>{if(drivingCar&&!garage.on)nextVehicleView();});
+$('#carUtility').addEventListener('click',()=>{if(drivingCar&&!garage.on)vehicleFX.toggleUtility();});
+$('#carBeacon').addEventListener('click',()=>{if(drivingCar&&!garage.on)vehicleFX.toggleBeacon();});
 $('#carLights').addEventListener('click',()=>{if(drivingCar&&!garage.on)vehicleFX.toggleLights();});
+$('#carDoorRearLeft').addEventListener('click',()=>{if(drivingCar&&!garage.on)vehicleFX.toggleDoor(2);});
+$('#carDoorRearRight').addEventListener('click',()=>{if(drivingCar&&!garage.on)vehicleFX.toggleDoor(3);});
 $('#carDoor').addEventListener('click',e=>{if(drivingCar&&!garage.on)vehicleFX.toggleDoor(e.shiftKey?1:0);});
 document.addEventListener('keydown', (e) => {
-  if (!active || e.repeat || garage.on) return;
+  if (!active || e.repeat || garage.on || rideTransfer) return;
   if (e.code === 'KeyE' && garage.near()) {
     e.preventDefault();
     garage.open();
@@ -116,9 +136,9 @@ document.addEventListener('keydown', (e) => {
   }
   if (RivasInterior.active) return;
   if(!mapLarge&&!aerial&&e.code==='KeyQ'&&!e.repeat){e.preventDefault();if(drivingCar)nextVehicleView();else $('#footView').click();return;}
-  if (drivingCar && !mapLarge && !aerial && ['KeyY','KeyZ'].includes(e.code)) {
+  if (drivingCar && !mapLarge && !aerial && ['KeyY','KeyZ','KeyL'].includes(e.code)) {
     e.preventDefault();
-    if(e.code==='KeyY')vehicleFX.toggleLights(); else vehicleFX.toggleDoor(e.shiftKey?1:0);
+    if(e.code==='KeyY')vehicleFX.toggleLights(); else if(e.code==='KeyL')vehicleFX.toggleBeacon(); else vehicleFX.toggleDoor((e.altKey?2:0)+(e.shiftKey?1:0));
     return;
   }
   if (e.code === 'KeyI') trafficControl();

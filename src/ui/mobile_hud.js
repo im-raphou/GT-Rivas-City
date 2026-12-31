@@ -20,7 +20,7 @@ if(touch){
   ['Desplazarse',['routeBambu','urbanJump','cristoEntrance','westLoop','pk17Madrid','pk17Valencia','pk19Madrid','pk19Valencia','lower','bridge','bridgeNorth']],
   ['Rivas Centro',['mallNorth','mallDoor','lorcaFacade','hallWalk','northStairs','bambuDoor','rcParking']],
   ['Metro',['metro','metroPueblo','futura','viaductFutura','futuraLift']],
-  ['Explorar',['grimeyVisit','commerce','facadeTour','portals','bellavista','bellaBridge','piruli','piruliWalk','h2o','santaMonica','school','sports','eco']],
+  ['Explorar',['grimeyVisit','commerce','facadeTour','portals','bellavista','bellaBridge','piruli','piruliWalk','h2o','santaMonica','school','sports','suresteVisit','eco']],
   ['Partida',['onlineMenu']],
   ['Ajustes',['lighting','quality','sound','traffic','carMode','footView','garage','photoBtn','aerial','citywide']]
  ];
@@ -51,7 +51,8 @@ if(touch){
   const isMap=which==='map';
   actions.setAttribute('aria-pressed',String(!isMap));mapTab.setAttribute('aria-pressed',String(isMap));
   bar.hidden=isMap;mapSlot.hidden=!isMap;
-  if(!isMap&&mapLarge)setMap(false);
+  if(isMap&&!mapLarge)setMap(true);
+  else if(!isMap&&mapLarge)setMap(false);
   scroll.scrollTop=0;
  }
  function show(on,part){
@@ -79,7 +80,21 @@ if(touch){
   show(false);
  });
  resetBtn.addEventListener('click',()=>{reset();facility=null;clearGoal();jump=null;setMap(false);setAerial(false);});
- for(const id of ['castanosJump','bohemiosJump','covibarJump','partijaJump','clarinJump'])$('#'+id).addEventListener('click',()=>show(false));
+ for(const id of ['castanosJump','bohemiosJump','covibarJump','partijaJump','santaMartaJump','clarinJump'])$('#'+id).addEventListener('click',()=>show(false));
  $('#map').addEventListener('click',()=>{if(!navMode&&god&&jump&&performance.now()-jump.at<200)show(false);});
  document.body.classList.add('mobile-edition');
 }
+
+/* Leave text entry, editable content and real links alone. Do not cancel touchstart
+   globally: pointer capture and normal menu scrolling/clicks still work. */
+(() => {
+  const blockNativeHold = e => {
+    if (!document.body?.classList.contains('mobile-edition')) return;
+    const target = e.target instanceof Element ? e.target : e.target?.parentElement;
+    if (!target || target.closest('input,textarea,[contenteditable="true"],a[href]')) return;
+    if (e.cancelable) e.preventDefault();
+  };
+  for (const type of ['contextmenu','selectstart','dragstart']) {
+    document.addEventListener(type, blockNativeHold, {capture:true, passive:false});
+  }
+})();

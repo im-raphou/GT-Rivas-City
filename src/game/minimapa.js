@@ -1,50 +1,65 @@
 /* Sólo tramos con firme verificado en el juego, no rutas propuestas. */
 const cycleTraces = [covibarCycleway.samples, almendrosCycleway.samples, junkalCycleway.samples, ...levanteCycleway.runs.map(r=>r.samples)];
+// Source traces are immutable; cache world extents and discontinuities once.
+const cycleMapPaths678=cycleTraces.map(points=>{
+ let a=Infinity,b=Infinity,c=-Infinity,d=-Infinity;
+ const moves=new Uint8Array(points.length);
+ let prev=null;
+ for(let i=0;i<points.length;i++){
+  const p=points[i],x=p[0],z=p[1];
+  a=Math.min(a,x);b=Math.min(b,z);c=Math.max(c,x);d=Math.max(d,z);
+  moves[i]=!prev||Math.hypot(x-prev[0],z-prev[1])>2?1:0;prev=p;
+ }
+ return {points,moves,a,b,c,d};
+});
 function cycleMapLabelClearance() {
-  return cycleTraces.filter(p=>p.length>1).map(p=>{
-    const xx=p.map(([x])=>X(x)), zz=p.map(([,z])=>Z(z));
-    return [Math.min(...xx)-4,Math.min(...zz)-4,Math.max(...xx)-Math.min(...xx)+8,Math.max(...zz)-Math.min(...zz)+8];
-  });
+ return cycleMapPaths678.filter(r=>r.points.length>1).map(r=>{
+  const a=X(r.a),b=Z(r.b),c=X(r.c),d=Z(r.d);
+  return [a-4,b-4,c-a+8,d-b+8];
+ });
 }
 function paintCycleMap(g) {
-  g.save();
-  g.lineCap = 'round';
-  g.lineJoin = 'round';
-  for (const [wide, color] of [[5,'#183c3d'],[2.2,'#83ecdf']]) {
-    g.strokeStyle = color;
-    g.lineWidth = wide;
-    for (const points of cycleTraces) {
-      let prev = null;
-      g.beginPath();
-      for (const p of points) {
-        const [x,z] = p;
-        if (!prev || Math.hypot(x-prev[0],z-prev[1])>2) g.moveTo(X(x),Z(z));
-        else g.lineTo(X(x),Z(z));
-        prev=p;
-      }
-      g.stroke();
-    }
+ g.save();
+ g.lineCap='round';g.lineJoin='round';
+ // Round caps/joins extend no more than half the 5px stroke; 8px
+ // margin conservatively includes antialiasing and fractional bounds.
+ const visible=cycleMapPaths678.filter(r=>r.points.length&&X(r.c)>=-8&&X(r.a)<=size+8&&Z(r.d)>=-8&&Z(r.b)<=size+8);
+ for(const [wide,color] of [[5,'#183c3d'],[2.2,'#83ecdf']]){
+  g.strokeStyle=color;g.lineWidth=wide;
+  for(const {points,moves} of visible){
+   g.beginPath();
+   for(let i=0;i<points.length;i++){
+    const [x,z]=points[i];
+    if(moves[i])g.moveTo(X(x),Z(z));else g.lineTo(X(x),Z(z));
+   }
+   g.stroke();
   }
-  if (mapLarge) {
+ }
+ if (mapLarge) {
     g.font='800 14px system-ui';
     const label='Tramos bici modelados', width=g.measureText(label).width+29;
     const x=size-width-10;
     g.fillStyle='#19231ef0'; g.fillRect(x,10,width,25);
     g.fillStyle='#83ecdf'; g.fillRect(x+6,21,10,3); g.fillText(label,x+22,27);
-  }
-  g.restore();
+ }
+ g.restore();
 }
+let mapLastPaintAt=-Infinity,mapPaintId=0,lastMapPaintProof=null;
+window.rivasMapStatus=()=>lastMapPaintProof?{...lastMapPaintProof,current:playerXZ(),tile:localMiniMap.stats()}:null;
 function minimap() {
-  const g = ctxMap;
+mapLastPaintAt=performance.now();
+mapZoom.sync();
+const g = ctxMap;
   if (cityMap.active) {
-    cityMap.plot(g);
-    return;
+  cityMap.plot(g);
+  lastMapPaintProof={id:++mapPaintId,at:mapLastPaintAt,mode:"citywide",player:playerXZ(),driving:drivingCar};
+  return;
   }
   updateMapView();
   updateNavigation();
   g.fillStyle = '#19231e';
   g.fillRect(0, 0, size, size);
-  mapBasePaint(g);
+  if(mapZoom.view||!streetSearch.paintBase(g))mapBasePaint(g);
   if (showOrtho && orthoReady) {
     g.save();
     g.beginPath();
@@ -62,17 +77,18 @@ function minimap() {
   g.font = '800 22px system-ui';
   g.fillText('N ↑', 14, 30);
   paintCycleMap(g);
-  commerce.paint(g, X, Z, size);
+  const commerceBoxes779=commerce.paint(g, X, Z, size)||[];
   garage.marker(g, X, Z);
   drawRoute(g);
   if (mapLarge) {
     const loc = [['Castaños · chalés',castanosMapPoint],['Bohemios · chalés',bohemiosMapPoint],['Plaza de la Constitución', spawn], ...D.poi, ...(clarinSteps.axis.length ? [['Escalinata de Clarín', clarinSteps.axis[0]]] : [])],
-      boxes = cycleMapLabelClearance();
+      boxes = [...cycleMapLabelClearance(),...commerceBoxes779];
     g.font = '800 14px system-ui';
     for (const [label, [px, pz]] of loc) {
       const x = X(px),
         z = Z(pz),
         w = g.measureText(label).width + 14;
+      if((streetSearch.focus||mapZoom.view)&&(x<0||x>size||z<0||z>size))continue;
       let tx = Math.min(size - w - 3, Math.max(3, x + 12)),
         ty = z - 24;
       for (const [dx, dy] of [
@@ -110,6 +126,7 @@ function minimap() {
       g.fillText(label, tx + 7, ty + 14);
     }
   }
+  streetSearch.paint(g);
   const now = performance.now();
   if (jump && now - jump.at < 900) {
     const [x, z] = jump.point,
@@ -128,8 +145,8 @@ function minimap() {
     g.restore();
   }
   RivasOnline.paintMap(g);
-  const loc = drivingCar ? carPos : cam.position,
-    heading = drivingCar ? carYaw : yaw;
+  const loc = rideTransfer ? rideTransfer.actor : drivingCar ? carPos : cam.position,
+    heading = rideTransfer ? rideTransfer.heading : drivingCar ? carYaw : yaw;
   const x = X(loc.x),
     z = Z(loc.z);
   g.strokeStyle = '#ffdc8d';
@@ -142,4 +159,5 @@ function minimap() {
   g.beginPath();
   g.arc(x, z, 10, 0, Math.PI * 2);
   g.fill();
-}
+  lastMapPaintProof={id:++mapPaintId,at:mapLastPaintAt,mode:mapLarge?"expanded":"mini",driving:drivingCar,center:[mapView.x,mapView.z],scale:mapView.scale,player:[loc.x,loc.z],marker:[x,z],heading};
+  }

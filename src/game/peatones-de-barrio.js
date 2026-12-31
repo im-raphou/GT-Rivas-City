@@ -6,6 +6,17 @@ const districtWalkers=(()=>{
  const close=touch?126:175, moveColor=new T.Color(), mat=new T.MeshStandardMaterial({roughness:.88});
  const rig=new T.Object3D(),piece=new T.Object3D(),m=new T.Matrix4(),routes=[];
  let batch=null,heads=null;
+ // Neighbour cells keep the cost local as mapped footpaths grow citywide.
+ const walkerGrid=128,walkerCells=new Map(),shownWalkers=new Set();
+ const cellKey=(a,b)=>a+','+b;
+ for(let i=0;i<sources.length;i++){const q=sources[i][1],m=q[(q.length/2)|0],key=cellKey(Math.floor(m[0]/walkerGrid),Math.floor(m[1]/walkerGrid));if(!walkerCells.has(key))walkerCells.set(key,[]);walkerCells.get(key).push(i);}
+ function nearbyWalkers(view){
+  if(!view)return [...shownWalkers];
+  const out=new Set(shownWalkers),a=Math.floor(view.x/walkerGrid),b=Math.floor(view.z/walkerGrid),r=Math.ceil(close/walkerGrid);
+  for(let dx=-r;dx<=r;dx++)for(let dz=-r;dz<=r;dz++)for(const i of walkerCells.get(cellKey(a+dx,b+dz))??[])out.add(i);
+  return [...out].sort((a,b)=>a-b);
+ }
+
  function meshes(){
   if(batch)return;
   batch=new T.InstancedMesh(new T.BoxGeometry(1,1,1),mat,sources.length*9);
@@ -25,10 +36,11 @@ const districtWalkers=(()=>{
     const a=r[i-1],b=r[i];
     if(Math.max(a[0],b[0])<x0||Math.min(a[0],b[0])>x1||Math.max(a[1],b[1])<z0||Math.min(a[1],b[1])>z1)continue;
     const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz;
-    if(l>.03)rows.push([a,dx,dz,l,w*.50+.40]);
+    if(l>.03){const radius=w*.50+.40,margin=radius+.00001;rows.push([a,dx,dz,l,radius,Math.min(a[0],b[0])-margin,Math.max(a[0],b[0])+margin,Math.min(a[1],b[1])-margin,Math.max(a[1],b[1])+margin]);}
    }
   }
-  return (x,z)=>rows.some(([[a,b],dx,dz,l,w])=>{
+  return (x,z)=>rows.some(([[a,b],dx,dz,l,w,minX,maxX,minZ,maxZ])=>{
+   if(x<minX||x>maxX||z<minZ||z>maxZ)return false;
    const t=clampN(((x-a)*dx+(z-b)*dz)/l,0,1);
    return Math.hypot(x-a-dx*t,z-b-dz*t)<w;
   });
@@ -62,7 +74,7 @@ const districtWalkers=(()=>{
  }
  function render(v,i){
   const p=v.p,f=Math.sin(v.walk*5.2)*Math.min(.62,v.v*.43),wear=palette[(v.i+Math.floor(v.i/6))%palette.length],tone=skin[v.i%skin.length];
-  rig.position.set(p.x,p.y-.008,p.z);rig.rotation.y=v.yaw;rig.updateMatrix();
+  rig.position.set(p.x,p.y-.008,p.z);rig.rotation.set(0,v.yaw,v.contactLean||0,'YXZ');rig.updateMatrix();
   function write(mesh,j,col,x,y,z,w,h,d,angle=0){
    piece.position.set(x,y,z);piece.rotation.set(angle,0,0);piece.scale.set(w,h,d);piece.updateMatrix();
    m.multiplyMatrices(rig.matrix,piece.matrix);mesh.setMatrixAt(j,m);mesh.setColorAt(j,moveColor.setHex(col));
@@ -79,20 +91,46 @@ const districtWalkers=(()=>{
   }
   write(heads,i,tone,0,1.552,-.01,.102,.127,.106);
  }
+/* Fictional arcade contact response: a bounded visual stumble and recovery,
+ * no injury model or destruction of actors. Uses the same game footprint as
+ * driving collision; remains on the validated walkway. */
+function walkerVehicleOverlap(actor,x,y,z){
+ if(!actor.vehicle||actor.layer!=='ground'||Math.abs(actor.y-y)>.8)return false;
+ const dx=x-actor.x,dz=z-actor.z,c=Math.cos(actor.yaw),s=Math.sin(actor.yaw);
+ return Math.abs(dx*c-dz*s)<actor.halfWidth+.20&&Math.abs(dx*s+dz*c)<actor.halfLength+.20;
+}
+function walkerContactStep(v,actor,x,y,z,dt){
+ const overlap=walkerVehicleOverlap(actor,x,y,z),speed=Math.abs(actor.speed||0);
+ v.contactClock=Math.max(0,(v.contactClock||0)-dt);
+ if(dt>0&&overlap&&speed>1.3&&!v.contact&&v.contactClock<=0){
+  const side=(x-actor.x)*Math.cos(actor.yaw)-(z-actor.z)*Math.sin(actor.yaw);
+  v.contact={age:0,sign:Math.sign(side)||((v.i&1)?1:-1),hold:0};v.contactCount=(v.contactCount||0)+1;v.contactClock=1.8;
+ }
+ const hit=v.contact;
+ if(!hit)return{stopped:overlap,lean:0,down:0};
+ hit.age+=Math.max(0,dt);
+ // While occupied by the stopped vehicle, hold the pose until the path clears.
+ if(overlap&&hit.age>.55){hit.hold=Math.min(4,hit.hold+dt);hit.age=Math.min(hit.age,.87);}
+ const t=hit.age,fall=t<.43?Math.sin(Math.PI*.5*clampN(t/.43,0,1)):t<.95?1:1-clampN((t-.95)/.85,0,1),lean=hit.sign*fall*1.12;
+ if(t>=1.8){v.contact=null;return{stopped:overlap,lean:0,down:0};}
+ return {stopped:true,lean,down:fall};
+}
+
  function tick(dt,view,actor){
   let count=0,changed=false;
-  for(let i=0;i<sources.length;i++){
+  for(const i of nearbyWalkers(view)){
    const P=sources[i][1],middle=P[(P.length/2)|0],was=routes[i]?.shown;
-   if(!view||Math.hypot(view.x-middle[0],view.z-middle[1])>close){if(was){routes[i].shown=false;changed=true;}continue;}
+   if(!view||Math.hypot(view.x-middle[0],view.z-middle[1])>close){if(was){routes[i].shown=false;changed=true;}shownWalkers.delete(i);continue;}
    const v=prepare(i);if(!v)continue;
-   meshes();v.shown=true;changed||=!was||dt>0;
+   meshes();v.shown=true;shownWalkers.add(i);changed||=!was||dt>0;
    const base=planAt(v.plan,v.s),y=v.p?.y??heightAt(base.x,base.z);
    const ahead=(actor.x-base.x)*base.dx*v.dir+(actor.z-base.z)*base.dz*v.dir;
+   const contact=walkerContactStep(v,actor,v.p?.x??base.x,y,v.p?.z??base.z,dt);v.contactLean=contact.lean;
    const near=Math.abs(actor.y-(y??heightAt(base.x,base.z)))<1.6&&Math.hypot(actor.x-base.x,actor.z-base.z)<(actor.vehicle?4:2.1)&&ahead>-.36;
    const park=parkedBlocks(base.x+base.dx*v.dir*1.1,y??0,base.z+base.dz*v.dir*1.1,'ground');
    if(dt>0){
-    if(near||park){if(v.wait<=0)v.reactions++;v.wait=actor.vehicle?.9:.55;}else v.wait=Math.max(0,v.wait-dt);
-    v.v=mixR(v.v,v.wait>0?0:v.pace,1-Math.exp(-dt*(v.wait>0?19:5)));
+    if(near||park||contact.stopped){if(v.wait<=0)v.reactions++;v.wait=actor.vehicle?.9:.55;}else v.wait=Math.max(0,v.wait-dt);
+    v.v=mixR(v.v,v.wait>0?0:v.pace,1-Math.exp(-dt*(v.wait>0?19:5)));if(contact.stopped)v.v=0;
     const step=v.v*dt,edge=v.dir>0?v.to:v.from;
     if(v.wait===0&&Math.abs(edge-v.s)<.015){v.dir*=-1;v.v=0;}
     const old=v.s;v.s=clampN(v.s+step*v.dir,v.from,v.to);v.walk+=Math.abs(v.s-old);
@@ -111,5 +149,5 @@ const districtWalkers=(()=>{
   }
   return changed;
  }
- return {tick,prepare,active:()=>routes.filter(v=>v?.shown).length,inspect:()=>routes.filter(Boolean)};
+ return {tick,prepare,active:()=>shownWalkers.size,inspect:()=>routes.filter(Boolean),coverage:()=>({planned:sources.length,prepared:routes.filter(Boolean).length,active:shownWalkers.size,cells:walkerCells.size})};
 })();

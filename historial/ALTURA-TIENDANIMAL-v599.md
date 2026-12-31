@@ -1,0 +1,5 @@
+# v0.599 — Tiendanimal y una nave de Joaquín Sorolla
+
+- Tiendanimal (calle del Torno): altura genérica anterior 3,6 m, actualizada a una envolvente aproximada de 11 m, mediana histórica IGN MDSn de 46 celdas interiores elevadas sobre 52. Catastro INSPIRE describe seis cuerpos que cubren el 99,66% de la huella, pero la ortofotografía PNOA muestra una cubierta continua, sin escalones exteriores confirmar; no se han inventado seis alturas distintas.
+- Nave industrial próxima a calle de Joaquín Sorolla: 3,6 m→7 m, 16 celdas históricas elevadas y mediana 7 m; coincidencia de huella industrial en Catastro 90,08%, cubierta industrial actual comprobada en PNOA. Se descartaron tres naves vecinas cuyos triángulos no correspondían de forma inequívoca a la huella.
+- 697,99 m² de cubierta, 29 triángulos existentes sustituidos por el mismo número y forma. Se conservan huellas y bases de muros, colisiones y rótulo. Cubierta de tono muestreado en PNOA y revestimiento industrial representativo, no fotografía ni logotipo copiados. Orientación de juntas no aplicada por ambigüedad/no medida.

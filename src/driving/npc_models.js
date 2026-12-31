@@ -8,10 +8,48 @@ const npcModel=(()=>{
   {id:'van',label:'Furgoneta',L:4.84,W:1.93,H:2.04,r:.335,deck:1.035,hood:-.285,back:.486,roof:[-.18,.446],cab:.97,pace:.87,accel:1.13,brake:3.94,gap:1.84},
   {id:'coupe',label:'Coupé',L:4.27,W:1.83,H:1.27,r:.306,deck:.745,hood:-.182,back:.385,roof:[-.085,.105],cab:.85,pace:1.055,accel:2.03,brake:5.06,gap:1.31}
  ];
+ // Real-car LOD fleet is optional and lazy: never download vehicle art on initial map load.
+ const npcManifest=globalThis.__RIVAS_VEHICLE_ASSETS__?.npc,playerCatalog=globalThis.__RIVAS_VEHICLE_ASSETS__||{};
+ const npcFamilies={"compact":["c3","leon","micra","golfmk2","renaultclio","minicooper","civic16","peugeot206","peugeot208","a2","mercedesa45","renault5","fiat500classic","skodafelicia","fiatpunto","abarth500","fiatuno70","kiaceed","hyundaii30fd","golfmk1","mazda3","suzukiswift","opelkadette"],"sedan":["prius","model3","lada2107","charger","octavia","mercedes190e","passat90","passatb2","a4avant","mercedessclass","volvo850btcc","audirs6pippin","citroends19","teslamodelsoriol","hondaaccord08","mercedesw124","mercedess55","mazda6sam"],"suv":["crv","jeep","x5","patrol21","etron","patrol","rangeroverclassic","daciaduster","rangerraptor","audiq7","hyundaitucson","suzukijimny2019","minicountryman","subaruforester","kiasportage","mitsubishipajero"],"van":["sprinter","vwt2","odyssey","bmwgt","vwt221","shvan92","lct07","fiatducato","sprinterpassenger","renaultscenic","popcamper"],"coupe":["auditt","mustang","m4","mercedesc","m3e36","supra","m2f87","peugeot308cc","nissan370z","mazdarx8","m3e46","audittconvertible","maseratigt","miataclassic","bmwm3e92","porsche930","gtr35"]};
+ let npcReadyAt=null,npcInstalled=0,npcTriangles=0,npcActive=0,npcPeak=0,npcBytes=0;const actualCars=new Set(),npcAssets=new Map(),npcState=new Map(),npcQueue=[],npcErrors={},npcRequests=[];
+ const sha409=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b))).map(n=>n.toString(16).padStart(2,'0')).join('');
+ function npcVariant(){return mobileLite&&(touch||mobileEconomy403||/iPhone|Android|iPad/i.test(navigator.userAgent))?'phone':'hero'}
+ function bytes64(s){const a=atob(s),b=new Uint8Array(a.length);for(let i=0;i<a.length;i++)b[i]=a.charCodeAt(i);return b.buffer}
+ function npcGeometry(p){
+  const pp=new Int16Array(bytes64(p.p)),nn=new Int8Array(bytes64(p.n)),idx=new Uint16Array(bytes64(p.i));if(pp.length!==nn.length||pp.length%3||idx.length%3||!idx.length||pp.length>90000||idx.some(i=>i>=pp.length/3))throw Error('Geometría NPC inválida');
+  const pos=new Float32Array(pp.length),nor=new Float32Array(nn.length);for(let i=0;i<pp.length;i++){pos[i]=pp[i]*.001;nor[i]=nn[i]/127;}
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('normal',new T.BufferAttribute(nor,3));geo.setIndex(new T.BufferAttribute(idx,1));geo.computeBoundingSphere();return geo;
+ }
+ function drainNpc(){
+  const limit=npcVariant()==='phone'?1:2;
+  while(npcActive<limit&&npcQueue.length){const family=npcQueue.shift(),r=npcManifest?.packs?.[family]?.[npcVariant()];if(!r||!/^assets\/vehicles\/npc-family-(compact|sedan|suv|van|coupe)-(hero|phone)-[a-f0-9]{12}\.bin$/.test(r.file)||!r.file.includes('npc-family-'+family+'-')||r.bytes>(npcVariant()==='phone'?250000:340000)||r.raw>(npcVariant()==='phone'?500000:680000)||r.ids?.length!==npcFamilies[family]?.length||r.ids.some((id,i)=>id!==npcFamilies[family][i])){npcErrors[family]='manifest';npcState.set(family,'failed');continue;}
+   npcActive++;npcPeak=Math.max(npcPeak,npcActive);npcState.set(family,'loading');npcRequests.push({family,bytes:r.bytes,at:performance.now()});
+   void (async()=>{const res=await fetch(new URL(r.file,document.baseURI),{credentials:'same-origin'});if(!res.ok)throw Error('Tráfico HTTP '+res.status);const packed=await res.arrayBuffer();if(packed.byteLength!==r.bytes||await sha409(packed)!==r.sha)throw Error('Integridad NPC');const raw=await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();if(raw.byteLength!==r.raw||await sha409(raw)!==r.rawSha)throw Error('Integridad NPC descomprimido');const data=JSON.parse(new TextDecoder().decode(raw));if(data.schema!=='NPC1'||data.cars.length!==r.ids.length)throw Error('Catálogo NPC');const map=new Map();for(const car of data.cars){if(!r.ids.includes(car.id)||car.triangles<100||car.triangles>6000||map.has(car.id)||npcAssets.has(car.id))throw Error('Modelo NPC incompatible');const parts=car.parts.map(p=>({group:p.g,mat:p.m,geo:npcGeometry(p)}));if(parts.reduce((a,p)=>a+p.geo.index.count/3,0)!==car.triangles)throw Error('Triángulos NPC');map.set(car.id,{...car,parts});}for(const [id,value] of map)npcAssets.set(id,value);npcBytes+=r.bytes;npcState.set(family,'ready');})().catch(e=>{npcErrors[family]=String(e);npcState.set(family,'failed');console.warn('Familia de tráfico no disponible; se conserva el tráfico original.')}).finally(()=>{npcActive--;drainNpc();});
+  }
+ }
+ function prepareNpc(group){
+  if(npcManifest?.schema!=='NPC2'||!group.visible||window.rivasBootStatus?.().phase!=='ready')return;
+  npcReadyAt??=performance.now();if(performance.now()-npcReadyAt<1800)return;
+  const family=group.userData.npc?.id;if(!npcFamilies[family]||npcState.has(family))return;npcState.set(family,'queued');npcQueue.push(family);drainNpc();
+ }
+ function evictNpc(group){const u=group.userData;if(!u.npcReal)return;group.remove(u.npcActual);for(const o of u.npcOriginal)if(o.parent!==group)group.add(o);u.tail=u.npcTail;u.npcReal=false;u.npcActual=null;u.npcSpin=null;actualCars.delete(group);npcInstalled--;npcTriangles-=u.npcTriangles;}
+ function installNpc(group){
+  const u=group.userData;if(u.npcReal||!npcAssets)return;const cap=npcVariant()==='phone'?48:104;if(actualCars.size>=cap){const oldest=[...actualCars].filter(g=>!g.visible).sort((a,b)=>a.userData.npcLastSeen-b.userData.npcLastSeen)[0];if(!oldest)return;evictNpc(oldest);}const data=npcAssets.get(u.npcAssetId);if(!data)return;
+  const tail=[],spin={};for(const k of Object.keys(data.wheels)){const w=new T.Group();w.name='NPC rueda '+k;w.position.fromArray(data.wheels[k]);spin[k]=w;}
+  const actual=new T.Group();actual.name='Modelo NPC '+data.id;const mat={paint:materials.get(u.npcColor),glass,trim,metal:realMetal,head:lampFront,tail:lampBack};
+  for(const p of data.parts){const o=new T.Mesh(p.geo,mat[p.mat]||trim);o.receiveShadow=true;if(p.group.startsWith('wheel_'))spin[p.group.slice(6)]?.add(o);else actual.add(o);if(p.mat==='tail')tail.push(o);}
+  for(const w of Object.values(spin))actual.add(w);
+  // Exact visual scale against existing collision hull: preserve old dimensions for routes.
+  const profile=u.npc,rig=data.rig;actual.scale.set(profile.W/rig.width,profile.H/rig.roof,profile.L/rig.length);
+  for(const o of u.npcOriginal){if(o===u.npcShadow)continue;if(!tail.length&&o===u.tail)continue;group.remove(o);}
+  group.add(actual);u.npcActual=actual;u.tail=tail.length?tail:[u.tail];u.npcSpin=Object.values(spin);u.npcReal=true;u.npcRealId=data.id;u.npcTriangles=data.triangles;npcInstalled++;npcTriangles+=data.triangles;actualCars.add(group);
+ }
+ const dimensions471=new Map();
  const colors=[0x287a82,0xb7b8b0,0x293d35,0x385c81,0xa34b35,0x772d3b,0xb9a386,0x515158];
  const materials=new Map(),templates=new Map();
  const glass=new T.MeshStandardMaterial({color:0x344c55,roughness:.36,metalness:.22,side:T.DoubleSide});
  const trim=new T.MeshStandardMaterial({color:0x252a29,roughness:.69,side:T.DoubleSide});
+ const realMetal=new T.MeshStandardMaterial({color:0x9ca5aa,roughness:.27,metalness:.63,side:T.DoubleSide});
  const lampFront=new T.MeshStandardMaterial({color:0xe9ebe4,emissive:0xffe6c6,emissiveIntensity:0});
  const lampBack=new T.MeshStandardMaterial({color:0x873235,emissive:0xc5372b,emissiveIntensity:0});
  const lampStop=new T.MeshStandardMaterial({color:0xff6a46,emissive:0xff442a,emissiveIntensity:1.05});
@@ -81,22 +119,37 @@ const npcModel=(()=>{
   ];
   templates.set(f.id,faces);return faces;
  }
+ function describe812(seed){
+  const family=profiles[(seed+(Math.floor(seed/7)%3))%profiles.length],options=npcFamilies[family.id]||[],assetId=options[Math.floor(seed/5)%options.length],asset=playerCatalog[assetId],rig=asset?.rig,modelSpec=asset?.playerSpec;
+  const bound=(a,base,min,max)=>Number.isFinite(a)?Math.max(base*min,Math.min(base*max,a)):base;
+  const f={...family,L:bound(rig?.length,family.L,.73,1.24),W:bound(rig?.width,family.W,.77,1.20),H:bound(rig?.roof,family.H,.70,1.27),r:bound(rig?.wheels?.FL?.radius,family.r,.72,1.30)};
+  const mass=bound(modelSpec?.mass,{compact:1200,sedan:1550,suv:1800,van:1950,coupe:1450}[family.id],.65,1.5),baseMass={compact:1200,sedan:1550,suv:1800,van:1950,coupe:1450}[family.id],variation=Math.max(.86,Math.min(1.11,Math.sqrt(baseMass/mass)));
+  f.mass=mass;f.accel*=variation;f.brake*=Math.max(.92,Math.min(1.09,variation));f.gap*=Math.max(.86,Math.min(1.19,f.L/family.L));f.assetId=assetId;
+  const c=colors[(seed*5+Math.floor(seed/5))%colors.length];return {family,f,c};
+ }
  function create(seed){
-  const f=profiles[(seed+(Math.floor(seed/7)%3))%profiles.length];
-  const geo=template(f),group=new T.Group();
+  const family=profiles[(seed+(Math.floor(seed/7)%3))%profiles.length],options=npcFamilies[family.id]||[],assetId=options[Math.floor(seed/5)%options.length],asset=playerCatalog[assetId],rig=asset?.rig,modelSpec=asset?.playerSpec;
+  const bound=(a,base,min,max)=>Number.isFinite(a)?Math.max(base*min,Math.min(base*max,a)):base;
+  const f={...family,L:bound(rig?.length,family.L,.73,1.24),W:bound(rig?.width,family.W,.77,1.20),H:bound(rig?.roof,family.H,.70,1.27),r:bound(rig?.wheels?.FL?.radius,family.r,.72,1.30)};
+  const mass=bound(modelSpec?.mass,{compact:1200,sedan:1550,suv:1800,van:1950,coupe:1450}[family.id],.65,1.5),baseMass={compact:1200,sedan:1550,suv:1800,van:1950,coupe:1450}[family.id],variation=Math.max(.86,Math.min(1.11,Math.sqrt(baseMass/mass)));
+  f.mass=mass;f.accel*=variation;f.brake*=Math.max(.92,Math.min(1.09,variation));f.gap*=Math.max(.86,Math.min(1.19,f.L/family.L));f.assetId=assetId;
+  const geo=template(family),group=new T.Group(),sx=f.W/family.W,sy=f.H/family.H,sz=f.L/family.L;
   const c=colors[(seed*5+Math.floor(seed/5))%colors.length];
   if(!materials.has(c))materials.set(c,new T.MeshStandardMaterial({color:c,roughness:.43,metalness:.23,side:T.DoubleSide}));
   function mesh(i,m,x=0,y=0,z=0){
-   const o=new T.Mesh(geo[i],m);o.position.set(x,y,z);o.receiveShadow=i<6;group.add(o);return o;
+   const o=new T.Mesh(geo[i],m);o.position.set(x*sx,y*sy,z*sz);o.scale.set(sx,sy,sz);o.receiveShadow=i<6;group.add(o);return o;
   }
   mesh(0,materials.get(c));mesh(1,glass);mesh(2,trim);mesh(3,lampFront);const rear=mesh(4,lampBack);mesh(5,plate);
-  for(const x of [-f.W*.448,f.W*.448])for(const z of [-f.L*.316,f.L*.305])mesh(6,trim,x,f.r,z);
+  for(const x of [-family.W*.448,family.W*.448])for(const z of [-family.L*.316,family.L*.305])mesh(6,trim,x,family.r,z);
   mesh(7,shadowMat,0,.026);
   group.visible=false;group.name='Tráfico · '+f.label;scene.add(group);
-  group.userData.npc=f;group.userData.tail=rear;
+  dimensions471.set(assetId,{id:assetId,family:f.id,L:f.L,W:f.W,H:f.H,r:f.r,accel:f.accel,gap:f.gap});group.userData.npc=f;group.userData.tail=rear;group.userData.npcTail=rear;group.userData.npcColor=c;group.userData.npcAssetId=assetId;group.userData.npcOriginal=[...group.children];group.userData.npcShadow=group.children[group.children.length-1];
   return group;
  }
  function lights(night){lampFront.emissiveIntensity=night?.73:0;lampBack.emissiveIntensity=night?.53:0;}
- function braking(group,on){group.userData.tail.material=on?lampStop:lampBack;}
- return {create,lights,braking,profiles};
+ function braking(group,on,speed=0,dt=0){prepareNpc(group);installNpc(group);const u=group.userData;u.npcLastSeen=performance.now();for(const tail of Array.isArray(u.tail)?u.tail:[u.tail])tail.material=on?lampStop:lampBack;if(u.npcSpin&&dt>0)for(const w of u.npcSpin)w.rotation.x-=speed*dt/Math.max(.15,u.npc.r);}
+ // The route simulation can use the identical deterministic dimensions
+ // without creating a scene object or requesting a visual asset.
+ function release812(group){if(!group)return;evictNpc(group);group.visible=false;scene.remove(group);}
+ return {create,spec812:seed=>describe812(seed).f,release812,lights,braking,profiles,get realStatus(){return {enabled:!!npcManifest,variant:npcManifest?npcVariant():null,loaded:npcAssets.size,expected:npcManifest?.ids?.length||0,loading:npcActive>0||npcQueue.length>0,error:Object.keys(npcErrors).length?JSON.stringify(npcErrors):null,groups:Object.fromEntries(npcState),networkBytes:npcBytes,requests:npcRequests.slice(),maxConcurrent:npcPeak,installed:npcInstalled,visible:[...actualCars].filter(g=>g.visible).length,visibleIds:[...new Set([...actualCars].filter(g=>g.visible).map(g=>g.userData.npcRealId))].sort(),triangles:npcTriangles,dimensions:[...dimensions471.values()]}}};
 })();

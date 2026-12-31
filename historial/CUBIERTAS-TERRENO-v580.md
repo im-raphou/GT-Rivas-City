@@ -1,0 +1,5 @@
+# 0.580 — Materiales residenciales y terreno de ampliación
+- Seis cubiertas de viviendas: Lirio, Sauces (dos), Juan Genovés, Rododendro y Granados. El material es una aproximación de color, no una textura fotográfica ni una nueva fachada. Se contrastaron ortofotos PNOA (IGN / CC BY 4.0) y la geometría existente; se conservaron todas las coordenadas, normales e índices. Se descartaron muestras dudosas o ya similares. Las seis cubiertas contienen 47 triángulos en cinco mallas.
+- Se indexan vértices del terreno por coordenadas numéricas (mapa de mapas), y se filtran parches de relieve por filas, conservando el orden, la triangulación, la altura, las normales y UV.
+- Prueba del motor en navegador: 198 mallas, 143.240 vértices, 266.699 triángulos; SHA-256 de los cuatro atributos por malla idéntico frente al código anterior. 16.038 colisiones intactas. Medianas de dos repeticiones calientes: 708 ms frente a 512 ms en esta función (27,7 % menos); no implica la misma mejora en carga global.
+- No se incluyen imágenes de referencia sin transformar ni datos de propietarios.

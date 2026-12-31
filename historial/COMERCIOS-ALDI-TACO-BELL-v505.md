@@ -1,0 +1,14 @@
+# Referencias visuales, v0.505
+
+## ALDI, Calle de la Industria 4
+[Localizador oficial de la tienda](https://www.aldi.es/encuentra-tu-supermercado/rivas-vaciamadrid/calle-industria-4/3604423.html) confirma nombre y dirección. La imagen de tienda enlazada por esa ficha sugiere una fachada de vidrio con franja superior oscura, pero no se ha podido demostrar que sea una fotografía específica de este inmueble. No se cuenta el número exacto de paneles ni se afirma la posición exacta del acceso. La ortofoto actual PNOA confirma la huella y un frente de aparcamiento. MDSn histórico E2.5: 166 muestras interiores, mediana 7m, P25=5m y P75=8m; no equivale a medida exacta de altura de cornisa. En el modelo previo la altura derivada de una planta era 3,46m; se usa una altura representativa de 7m.
+ 
+## Taco Bell H2O
+[Exterior fotografiado por el constructor Yugo (2019)](https://www.obrasyugo.com/single-post/2019/11/21/Entregamos-el-nuevo-Taco-Bell-en-el-centro-comercial-H2-Ocio-en-Rivas): volumen de esquina más alto, revestimiento marrón/rojizo, bandas acanaladas y frente acristalado hacia la terraza, mobiliario verde azulado y sombrillas moradas. Ortofoto actual PNOA confirma la huella y el espacio de terraza; cuatro mesas y dos sombrillas se sitúan en parte inequívocamente pavimentada de la terraza, de forma representativa, no es un recuento real. MDSn histórico no aporta altura fiable (30 muestras cero, anterior a esta construcción); altura principal 4,1m y torre aproximada 6,4m. El modelo no incluye interiores ni entradas operativas.
+
+## Uso en el juego
+Geometría original a partir de huellas OSM y referencias públicas; nombres en rótulos tipográficos simples, sin reproducir imágenes ni logotipos oficiales. Los colores, altura, paneles, ventanas y mobiliario son aproximaciones; no son una recreación exacta. Las colisiones originales se mantienen, no se crean rutas ni accesos nuevos. PNOA y MDSn IGN/CNIG CC BY 4.0; OSM © OpenStreetMap contributors ODbL.
+
+Se corrigió el volumen base de los dos edificios manteniendo los contornos existentes. 50 triángulos originales coincidentes se sustituyen exactamente en cuatro teselas BLD1 (18/19, 54/55); 150 vértices nuevos y todos los restantes byte a byte idénticos. En la terraza visible del Taco Bell se trazó conservadoramente un pavimento aproximado de 136,75 m² con 1.014 vértices drapeados sobre el terreno, error máximo 0,0064 mm y cero vértices sobre calzada; cuatro mesas sobre la terraza válida. Prueba real de los cuatro rótulos, cuatro mallas del cuerpo y atributos exactos, 16.025 colisionadores idénticos.
+
+Pruebas de regresión completas: Chrome móvil emulado, controles disponibles en 38.1 s; WebKit móvil emulado, 59.3 s; sin errores ni peticiones externas. Son mediciones de laboratorio, no una comparación de rendimiento ni prueba en un iPhone físico. Publicación privada confirmada.

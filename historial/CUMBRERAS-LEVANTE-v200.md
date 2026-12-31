@@ -1,0 +1,3 @@
+# 0.200 · Cubiertas de Levante
+139 adosados de 16 alineaciones con dos faldones según cumbrera visible en ortofoto PNOA 456000-4464000. Calle Marcial Lalanda, Plaza de Europa, España, Gaviota, Grecia, Lago Constanza/Como/Garda y Avenida de Levante. Se usa la huella OSM previa, sin cambiar colisiones. Se estima la pendiente de cubierta (no se conoce la altura medida de cumbrera).
+Pruebas escritorio y móvil: 3.178/3.178 rayos correctos en nuevas cubiertas, 518/518 en las 23 anteriores. Cero cubiertas ocultas, bajo suelo ni colisiones distintas. No se garantiza una réplica exacta de cada fachada.

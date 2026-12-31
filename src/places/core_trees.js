@@ -1,9 +1,10 @@
 const coreTrees=(()=>{
+ const cerroRemoved307=new Set(["265.5,-218.5","267.5,-183.5","253.5,-188.5","266.5,-141.5","270.5,-199.5","259.5,-139.5","279.5,-145.5","264.5,-171.5","247.5,-196.5","262.5,-164.5","243.5,-143.5","307.5,-159.5","318.5,-151.5","314.5,-160.5","249.5,-148.5"]);
  const mats=new Map(),tmp=new T.Object3D();
  const treeIndex=new Set(D.coreDetails.treeInfo.map(([q])=>q.join(',')));
  const random=k=>{const p=Math.sin(k*819.93+48.49)*43210.8;return p-Math.floor(p);};
  const geometries=[
-  new T.IcosahedronGeometry(1,2),new T.IcosahedronGeometry(1,1),
+  new T.IcosahedronGeometry(1,mobileLite?0:2),new T.IcosahedronGeometry(1,mobileLite?0:1),
   new T.CylinderGeometry(.062,.105,1,7),new T.ConeGeometry(1,2,9)
  ];
  function mesh(geo,color,x,y,z,sx,sy,sz,ry=0){
@@ -68,13 +69,13 @@ const coreTrees=(()=>{
   const near=([x,z])=>x>=box[0]-10&&x<=box[2]+10&&z>=box[1]-10&&z<=box[3]+10;
   for(const [q,w] of D.r)for(let i=1;i<q.length;i++){
    const seg=q.slice(i-1,i+1);
-   if(surveyOverlap([box[0]-10,box[1]-10,box[2]+10,box[3]+10],surveyBounds(seg)))ways.push([seg,w*.5+.67]);
+   if(surveyIntersects783([box[0]-10,box[1]-10,box[2]+10,box[3]+10],seg))ways.push([seg,w*.5+.67]);
   }
   const axes=surveyWayMask(ways),existing=[...D.t,...EXPANSION.t,...estimates,...D.coreDetails.treeInfo.map(([q])=>q)].filter(near);
-  const localBlocks=D.b.map(b=>b[0]).filter(q=>surveyOverlap(box,surveyBounds(q))),walls=surveyFootprints(localBlocks);
+  const localBlocks=D.b.map(b=>b[0]).filter(q=>surveyIntersects783(box,q)),walls=surveyFootprints(localBlocks);
   const pavement=[...rings,...cirueloWalk.polys,...encuentroPark.surfaces.map(([,q])=>q)];
   const safe=(x,z)=>!axes(x,z)&&!walls(x,z)&&!localBlocks.some(q=>nearEdge(x,z,q))&&
-   !curbGrid.carriageway(x,z)&&!curbGrid.rise(x,z)&&!outsideCut(x,z)&&!pavement.some(q=>fundInside(x,z,q))&&
+   !curbGrid.surfaceBlocked(x,z)&&!outsideCut(x,z)&&!pavement.some(q=>fundInside(x,z,q))&&
    !existing.some(p=>projected(p,[x,z])<3);
   const accepted=[],rejected=[];
   for(const [u,v,r] of samples){
@@ -86,7 +87,7 @@ const coreTrees=(()=>{
  })();
  estimates.push(...monteCiruelo.accepted);
  for(let i=0;i<estimates.length;i++){
-  const [x,z,r,lift=0]=estimates[i],g=heightAt(x,z)+lift,j=random(x*.13+z*2.7),d=random(i*.39);
+  const [x,z,r,lift=0]=estimates[i];if(cerroRemoved307.has(x+','+z))continue;const g=heightAt(x,z)+lift,j=random(x*.13+z*2.7),d=random(i*.39);
   const c=[0x4c643e,0x557446,0x668552,0x546746][i%4];
   if(j<.16){const h=r*2.2+1.25;trunk(x,z,g,h,.93,0x695a41);
    for(let k=0;k<4;k++){const a=k*Math.PI/2+d;mesh(1,c,x+Math.sin(a)*r*.45,g+h-.10+r*.08*(k%2),z+Math.cos(a)*r*.43,r*.63,r*.29,r*.82,a);}
@@ -103,5 +104,5 @@ const coreTrees=(()=>{
   a.forEach(([x,y,z,sx,sy,sz,ry,color],i)=>{tmp.position.set(x,y,z);tmp.rotation.set(0,ry,0);tmp.scale.set(sx,sy,sz);tmp.updateMatrix();m.setMatrixAt(i,tmp.matrix);m.setColorAt(i,new T.Color(color));});
   m.castShadow=true;m.receiveShadow=true;scene.add(m);
  }
- return {isCore:p=>treeIndex.has(p.join(',')),count:treeIndex.size,estimates:estimates.length,monteCiruelo,styles:['copa ancha','pino aparasolado','columnar','ornamental']};
+ return {cerroRemoved307,isCore:p=>treeIndex.has(p.join(',')),count:treeIndex.size,estimates:estimates.length,positions:[...D.coreDetails.treeInfo.map(([q])=>q),...estimates.map(t=>t.slice(0,2))],monteCiruelo,styles:['copa ancha','pino aparasolado','columnar','ornamental']};
 })();

@@ -23,6 +23,16 @@ const commerce=(()=>{
  const get=s=>el.querySelector(s),field=get('input'),filter=get('select'),list=get('ul'),more=get('[data-more]'),dots=get('[data-dots]');
  for(const [id,[name]] of Object.entries(cats)){const o=document.createElement('option');o.value=id;o.textContent=name;filter.append(o);}
  let shown=false,matching=all,limit=60;
+ // Matching remains the directory's exact filtered/sorted list. A lazily rebuilt point index
+ // selects screen candidates without scanning all records once per category on every minimap refresh.
+ let commerceGrid779=null,commerceIndexed779=null;const gridStep779=200,gridKey779=(x,z)=>x+':'+z;
+ function visibleCommerce779(w){
+  if(commerceIndexed779!==matching){commerceGrid779=new Map();matching.forEach((r,i)=>{const k=gridKey779(Math.floor(r.p[0]/gridStep779),Math.floor(r.p[1]/gridStep779));let a=commerceGrid779.get(k);if(!a)commerceGrid779.set(k,a=[]);a.push([i,r]);});commerceIndexed779=matching;}
+  const span=w/mapView.scale/2,l=mapView.x-span,t=mapView.z-span,R=mapView.x+span,b=mapView.z+span,out=[];
+  for(let x=Math.floor(l/gridStep779);x<=Math.floor(R/gridStep779);x++)for(let z=Math.floor(t/gridStep779);z<=Math.floor(b/gridStep779);z++)for(const r of commerceGrid779.get(gridKey779(x,z))??[])out.push(r);
+  out.sort((a,b)=>a[0]-b[0]);return out.map(r=>r[1]);
+ }
+ function toggleMap779(){shown=!shown;dots.setAttribute('aria-pressed',String(shown));dots.textContent='Puntos en el mapa: '+(shown?'sí':'no');if(active&&mapLarge&&!cityMap.active)minimap();return shown;}
  function draw(reset=true){
   if(reset)limit=60;
   const [x,z]=playerXZ(),q=fold(field.value),terms=q?q.split(' '):[];
@@ -65,20 +75,31 @@ const commerce=(()=>{
  for(const name of ['keydown','keyup','keypress'])el.addEventListener(name,e=>{e.stopPropagation();if(name==='keydown'&&e.key==='Escape'){e.preventDefault();el.close();}});
  get('form').addEventListener('submit',e=>{e.preventDefault();if(field.value.trim()&&matching.length)pick(matching[0]);});
  field.addEventListener('input',()=>draw());filter.addEventListener('change',()=>draw());more.onclick=()=>{limit+=60;draw(false);};
- dots.onclick=()=>{shown=!shown;dots.setAttribute('aria-pressed',String(shown));dots.textContent='Puntos en el mapa: '+(shown?'sí':'no');};
+ dots.onclick=()=>toggleMap779();
  function paint(g,X,Z,w){
-  if(!shown)return;g.save();
+  if(!shown)return [];g.save();const visible=visibleCommerce779(w).filter(r=>{const x=X(r.p[0]),z=Z(r.p[1]);return x>=0&&x<=w&&z>=0&&z<=w;});
   for(const [k,[,color]] of Object.entries(cats)){
    g.beginPath();g.strokeStyle='#16261a';g.fillStyle=color;g.lineWidth=.88;
-   for(const r of matching){if(r.c!==k)continue;const x=X(r.p[0]),z=Z(r.p[1]);if(x<0||x>w||z<0||z>w)continue;g.moveTo(x+2.55,z);g.arc(x,z,2.55,0,Math.PI*2);}
+   for(const r of visible){if(r.c!==k)continue;const x=X(r.p[0]),z=Z(r.p[1]);g.moveTo(x+2.55,z);g.arc(x,z,2.55,0,Math.PI*2);}
    g.fill();g.stroke();
   }
-  g.restore();
+  const boxes=[];
+  // Readable indicative names only on expanded neighborhood-scale maps, never on the driving minimap.
+  // Map pins retain the directory's original location and tap behavior; no storefront/access is inferred.
+  if(mapLarge&&mapView.scale>=w/850){
+   const maxLabels=touch?12:18,center=w/2;g.font='600 13px system-ui';
+   const sorted=visible.filter(r=>r.n&&['retail','food','road','other'].includes(r.c)).slice().sort((a,b)=>((X(a.p[0])-center)**2+(Z(a.p[1])-center)**2)-((X(b.p[0])-center)**2+(Z(b.p[1])-center)**2));
+   for(const r of sorted){if(boxes.length>=maxLabels)break;const x=X(r.p[0]),z=Z(r.p[1]);let label=r.n;while(label.length>3&&g.measureText(label).width>148)label=label.slice(0,label.endsWith('…')?-2:-1)+'…';const ww=Math.min(158,g.measureText(label).width+10),hh=18;let placed=null;
+    for(const [dx,dy]of [[7,-22],[7,7],[-ww-7,-22],[-ww-7,7]]){const l=x+dx,t=z+dy;if(l<3||t<3||l+ww>w-40||t+hh>w-3||l<60&&t<35)continue;if(boxes.some(b=>l<b[0]+b[2]+3&&b[0]<l+ww+3&&t<b[1]+b[3]+3&&b[1]<t+hh+3))continue;placed=[l,t,ww,hh];break;}
+    if(!placed)continue;const [l,t]=placed;boxes.push(placed);g.fillStyle='#17231deb';g.fillRect(l,t,ww,hh);g.fillStyle=cats[r.c][1];g.fillText(label,l+5,t+13,ww-10);
+   }
+  }
+  g.restore();return boxes;
  }
  function tap(px,pz,X,Z,r){
   if(!shown)return false;let choice=null,dd=r*r;
   for(const a of matching){const d=(px-X(a.p[0]))**2+(pz-Z(a.p[1]))**2;if(d<dd){dd=d;choice=a;}}
   return pick(choice);
  }
- return {get isOpen(){return el.open;},count:all.length,paint,tap};
+ return {get isOpen(){return el.open;},get mapShown779(){return shown;},toggleMap779,count:all.length,paint,tap};
 })();

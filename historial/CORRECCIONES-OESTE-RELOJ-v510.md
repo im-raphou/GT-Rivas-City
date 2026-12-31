@@ -1,0 +1,18 @@
+# Correcciones urgentes · v0.510
+
+Base privada v0.507. No incluye los rigs pendientes de v0.508/509, ni cambios al repositorio público.
+
+## Correcciones
+- Reloj de conducción a 120 Hz: se separa el delta visual del físico, absorbiendo hasta 250 ms de tiempo real por fotograma y descartando pausas de más de 1 s o con documento oculto. No se escala artificialmente el velocímetro ni la cartografía. La maniobrabilidad en alta velocidad aumenta progresivamente por encima de 54 km/h; límite combinado de neumáticos conservado.
+- Entrada Oeste/A-3: vías de servicio bajo la estructura vuelven a su cota de suelo, no al tablero. Ocho apoyos propuestos, situados fuera de las calzadas inferiores cartografiadas; margen calculado 1,43–3,11 m. Corrección del encuentro de tableros, barandillas, farolas y árboles que invadían los carriles. Se retira calzada genérica duplicada en ambos motores de geometría (en móvil, máscara de fragmentos limitada a los dos segmentos de tablero superpuestos). Los ramales urbanos conectan con el tablero mediante transiciones direccionales; el contorno de contacto respeta la cota renderizada del ramal, no el DEM bruto. Se reduce el solapamiento alto de las boquillas del túnel hacia Rivas Centro.
+- Parking Rivas Centro: selección de entrada según huella y tráfico, recuperación de colisión sin fijar orientación obstructiva, transición SE y comprobación de bordillo de salida este.
+- Minimapa vectorial en área de 290 m, índice espacial y caché desplazable, sin ampliar una imagen de toda la ciudad. Mapa ampliado conserva transformación existente; futura mejora zoom/pan/pinch solicitada.
+
+## Verificaciones
+- Chrome escritorio: dos perfiles (Brava 2.0 y Nissan Skyline GT-R R34). 8 recorridos de navegación y contacto dirigido por perfil, tanto entrada como salida de puente y túneles, todos pasan y cambian de capa exactamente una vez. 7 barridos de entradas/salidas del parking por perfil, ninguno bloqueado. La prueba nominal del parking también pasaba en la base; fallo intermitente no reproducido con tráfico real, la elección de spawn y recuperación se validan aparte.
+- Captura de lienzo real del minimapa a 40.35324,-3.55180; centro exacto y clic de Godmode a 0,404 m del punto objetivo (píxeles de puntero).
+- Simulación sintética a FPS estables: 40 y 130 km/h recorren la distancia esperada desde 4 FPS (antes se perdía parte del tiempo a menos de 10 FPS). En el mapa real, fixture A3 OSM 464199781, trayectoria recta, sin tráfico, Brava 2.0 a 130 km/h iniciales y aceleración. Base objetivo 5 FPS (observados 3,327 FPS por renderizado/streaming): 10,219 s pared, 3,4 s sim, 128,79 m; media indicada 136,35 km/h y efectiva 45,37 km/h. Candidata objetivo 5 FPS (observados 2,202 FPS): 10,900 s pared, 4,725 s sim, 183,52 m; media indicada 139,81 km/h y efectiva 60,62 km/h. Ambas distancias concuerdan con la integral de velocidad por paso (<2%) y sin colisiones; los FPS reales no coinciden, no son una comparación controlada ni rendimiento garantizado. Todavía se pierde tiempo con pausas y FPS extremadamente bajos, pendiente mejora adaptativa de presupuesto CPU y prueba en PC del usuario.
+- Referencia geométrica sobre el trazado del juego: 4.129,01 m Oeste–Pueblo, 114,34 s ideales a 130 km/h constantes, sin obstáculos/tráfico; no es una ruta real.
+- 2.231 archivos de activos intactos (hardlinks a la v0.507); solo juego, arranque, manifiesto e índice cambian. Pruebas móviles normalizadas se añaden al cerrar la versión.
+
+- Chrome móvil emulado: controles en 56,8 s; WebKit ligero: 60,2 s, verificaciones completas sin errores ni peticiones externas. iPhone físico pendiente. Despliegue privado confirmado 11:59 UTC.

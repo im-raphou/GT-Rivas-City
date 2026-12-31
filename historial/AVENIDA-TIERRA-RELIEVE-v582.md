@@ -1,0 +1,6 @@
+# 0.582 — Avenida de la Tierra y consultas de relieve
+- Se recuperaron 24 triángulos originales de asfalto, divididos en 86 para seguir la superficie existente. No cambian el trazado, las coordenadas originales de los límites, las aceras ni la física. En el motor había 13/344 muestras de calzada por debajo del terreno; después 0/344, clearance mínimo 0,025997 m.
+- Se comprobó el máximo de la superficie completa, no únicamente la pieza: cuatro puntos donde triángulos retenidos 132/133 de la misma malla quedaban hasta 0,005857 m por encima de la pieza nueva. El valor real del máximo coincide exactamente con la proyección independiente del conjunto. Las costuras compartidas se verificaron con la tolerancia original y todos los vecinos del chunk permanecen byte a byte idénticos.
+- Consultas de relieve local: índice por filas de 128 m, 29 filas para 11 parches, prioridad y condiciones estrictas originales. 595.346 consultas comparadas con el algoritmo anterior, 0 diferencias exactas. Dos repeticiones calientes: mediana 87,5 ms antes, 70,95 ms después (~18,9% menos) para esta función, no para el arranque completo.
+- Se conservaron los 16.044 colliders originales y todos los datos de edificios. Prueba de superficie real y consulta de relieve superadas.
+- Regresiones normales Chrome/WebKit superadas; iPhone físico y Brave físico no comprobados.

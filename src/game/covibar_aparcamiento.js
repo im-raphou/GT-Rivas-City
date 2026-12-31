@@ -2,7 +2,7 @@
    crossing, parking-bay count, physical terrain or collision change. */
 const covibarParking=(()=>{
  const {strips,axes}=covibarParkingData;
- const bounds=surveyBounds(strips.flatMap(p=>p[0])),terrain=surveyTerrain(bounds),within=q=>surveyOverlap(bounds,surveyBounds(q));
+ const bounds=surveyBounds(strips.flatMap(p=>p[0])),terrain=surveyTerrain(bounds),within=q=>surveyIntersects783(bounds,q);
  const roads=D.r.filter(([q,w,k])=>within(q)&&/^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|living_street|cycleway|motorway_link|primary_link|secondary_link|tertiary_link)$/.test(k));
  const axisMask=surveyWayMask(roads.map(([q,w,k])=>[q,k==='cycleway'?w*.5+.12:Math.max(.4,w*.5-.19)]));
  const footways=D.r.filter(([q,w,k])=>within(q)&&/^(footway|pedestrian|path|steps)$/.test(k));
@@ -36,7 +36,7 @@ const covibarParking=(()=>{
   const y=q=>H(t,q)+.038;
   const ya=y(a),yb=y(b),yc=y(c);
   if(X(a,b,c)>0)verts.push(a[0],ya,a[1],c[0],yc,c[1],b[0],yb,b[1]);else verts.push(a[0],ya,a[1],b[0],yb,b[1],c[0],yc,c[1]);
-  area+=A;samples.push([p[0],(ya+yb+yc)/3,p[1],A]);
+  area+=A;if(collectSamples395){samples.push([p[0],(ya+yb+yc)/3,p[1],A]);}else skippedSample395("covibar_aparcamiento");
  }
  for(const rings of strips){
   const points=rings.flat(),Tris=T.ShapeUtils.triangulateShape(rings[0].map(p=>new T.Vector2(...p)),rings.slice(1).map(q=>q.map(p=>new T.Vector2(...p))));

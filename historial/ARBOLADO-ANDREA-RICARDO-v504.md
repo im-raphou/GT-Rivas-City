@@ -1,0 +1,5 @@
+# Arbolado público · Andrea R. González / Ricardo Zamora · v0.504
+Sobre una ortofoto actual PNOA se trazó el corredor público y se seleccionaron 45 posibles copas. El juego validó la posición, separación, terreno y superficie de 36: 22 árboles y 14 arbustos representativos. Nueve se rechazaron por seguridad geométrica del espacio (intersección con superficie o parcela, calzada, senda o edificios). Las 206 posiciones de vegetación anterior en este sistema y los 16.025 colisionadores siguen exactamente iguales (hash idéntico). No se cambian calzadas, terreno ni texturas.
+No se afirma especie ni altura exacta; se utiliza radio representativo de copa y un modelo de vegetación estilizado. Fuente: PNOA IGN/CNIG CC BY 4.0, OSM © colaboradores ODbL. La ortofoto no se redistribuye.
+
+Chrome y WebKit móvil emulado: ambas regresiones completas pasaron sectores, mapa, navegación y conducción táctil con cero errores ni peticiones externas. Controles disponibles a 35,9 s Chrome y 39,1 s WebKit en estas mediciones de laboratorio; iPhone físico pendiente. No se afirma una mejora general de tiempo.

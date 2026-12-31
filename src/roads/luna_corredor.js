@@ -1,5 +1,10 @@
 /* Ecobulevar: visual finish on the existing terrain triangles, never routing. */
 const lunaCorridor=(()=>{
+ if(publicCorridors401){
+  const r=globalThis.__RIVAS_GREEN_MANIFEST__.records.find(r=>r.key==='lunaCorridor401'),g=greenStream363.group('lunaCorridor401',{features:[]},'La Luna · Corredor · ');
+  return {...lunaCorridorData,...r.detail,bounds:r.bounds,stats:r.stats,samples:{},trees:g.trees,meshes:g.meshes};
+ }
+
  const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
  const box=q=>[Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))];
  const overlap=(a,b)=>a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[1];
@@ -9,7 +14,7 @@ const lunaCorridor=(()=>{
  const houses=[...D.b,...EXPANSION.b].map(b=>b[0]).filter(q=>q.some(inBox));
  const inHouse=surveyFootprints(houses);
  const clear=([x,z])=>!outsideCut(x,z)&&!inHouse(x,z);
- const terrain=surveyTerrain(bounds);
+ let terrain=surveyTerrain(bounds);
  const H=({q:[a,b,c],D},p)=>a[2]+(b[2]-a[2])*cross(a,p,c)/D+(c[2]-a[2])*cross(a,b,p)/D;
  function cut(poly,t){
   for(let i=0;i<3;i++){
@@ -25,7 +30,7 @@ const lunaCorridor=(()=>{
  }
   const specs={road:[0x555b64,.148],bike:[0x797367,.166]};
  const stats={},meshes={},samples={},data={};
- for(const k of Object.keys(specs)){stats[k]=0;samples[k]=[];data[k]=[];}
+ for(const k of Object.keys(specs)){stats[k]=0;samples[k]=[];data[k]=meshWriteArray();}
  const mid=(a,b)=>[(a[0]+b[0])*.5,(a[1]+b[1])*.5];
  function lay(k,a,b,c,s,depth=0,known=null){
   const A=Math.abs(cross(a,b,c))*.5;if(A<1e-6)return;
@@ -36,7 +41,7 @@ const lunaCorridor=(()=>{
    lay(k,a,u,w,s,depth+1,[test[0],test[3],test[5]]);lay(k,u,b,v,s,depth+1,[test[3],test[1],test[4]]);lay(k,w,v,c,s,depth+1,[test[5],test[4],test[2]]);lay(k,u,v,w,s,depth+1,[test[3],test[4],test[5]]);return;
   }
   for(const p of [a,b,c])data[k].push(p[0],H(s,p)+specs[k][1],p[1]);
-  stats[k]+=A;samples[k].push([center[0],H(s,center)+specs[k][1],center[1]]);
+  stats[k]+=A;if(collectSamples395){samples[k].push([center[0],H(s,center)+specs[k][1],center[1]]);}else skippedSample395("luna_corredor");
  }
  const vec=q=>q.map(p=>new T.Vector2(...p));
  for(const [k,q,h] of work)for(const tri of T.ShapeUtils.triangulateShape(vec(q),h.map(vec))){
@@ -49,10 +54,11 @@ const lunaCorridor=(()=>{
   }
  }
  for(const [k,P] of Object.entries(data)){
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.computeVertexNormals();
+  const g=new T.BufferGeometry();g.setAttribute('position',positionAttribute(P));g.computeVertexNormals();
   const m=new T.MeshStandardMaterial({color:specs[k][0],side:T.DoubleSide,roughness:.98});
   m.onBeforeCompile=makeRoadFinish(k==='road'?'asphalt':'granular');m.customProgramCacheKey=()=> 'luna97-'+k;
   const ob=new T.Mesh(g,m);ob.name='La Luna · Corredor · '+k;ob.receiveShadow=true;scene.add(ob);meshes[k]=ob;
  }
+ if(mobileStream&&globalThis.__RIVAS_QA!==true){for(const v of Object.values(data))v.length=0;terrain=null;}
  return {bounds,stats,samples,meshes,...lunaCorridorData};
 })();

@@ -90,7 +90,10 @@ const sanMarcos=(()=>{
  const plaza=[[410,570],[501,542],[562,688],[477,730]].map(p=>image(...p));
  const parkSamples=[],size={area:0};
  const localSolid=EXPANSION.b.map(b=>b[0]).filter(B=>B.some(p=>Math.hypot(p[0]-center[0],p[1]-center[1])<72));
- const safe=p=>!localSolid.some(B=>fundInside(...p,B))&&!curbGrid.carriageway(...p)&&!outsideCut(...p);
+ // The original ray test remains authoritative for every plausible polygon.
+ const solidBounds653=localSolid.map(B=>({q:B,...boundsOnly653(B)}));
+ const containsLocal653=([x,z])=>solidBounds653.some(({q,l,r,t,b})=>x>=l-1e-7&&x<=r+1e-7&&z>=t-1e-7&&z<=b+1e-7&&fundInside(x,z,q));
+ const safe=p=>!containsLocal653(p)&&!curbGrid.carriageway(...p)&&!outsideCut(...p);
  function subdiv(A,B,C,depth=0){
   const U=mix(A,B,.5),V=mix(B,C,.5),W=mix(C,A,.5);
   if(depth<6&&Math.max(projected(A,B),projected(B,C),projected(C,A))>.84){

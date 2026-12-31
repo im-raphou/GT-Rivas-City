@@ -30,7 +30,11 @@ const oesteDetalles=(()=>{
  }
  const mm=new Map(),tmp=new T.Object3D(),foliage=new T.IcosahedronGeometry(1,2),stem=new T.CylinderGeometry(.065,.092,1,7);
  function leaf(m,g,x,y,z,X,Y,Z){const k=m+':'+g;let a=mm.get(k);if(!a){a={m,g,l:[]};mm.set(k,a);}a.l.push([x,y,z,X,Y,Z]);}
- const plants=[...middle,...tall,...ridge].filter(([x,z])=>free(x,z));
+ const westTieTrees=(D.oeste?.westTie||[]).flatMap(([id,q,n])=>q.slice(1).map((b,j)=>({a:q[j],b,w:id==='320826408'?overpass.width*.5:n*1.63+.60})));
+ const plants=[...middle,...tall,...ridge].filter(([x,z,h,k])=>free(x,z)&&!westTieTrees.some(({a,b,w})=>{
+ const dx=b[0]-a[0],dz=b[1]-a[1],t=clampN(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1),0,1);
+ return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<w+(k===2?.8:h*.55)+.35;
+ }));
  plants.forEach(([x,z,h,k],i)=>{
   const y=heightAt(x,z),g=hashF(x*i*.113+z);
   leaf(0x736047,1,x,y+h*.39,z,Math.max(.7,h*.23),h*.80,Math.max(.7,h*.23));

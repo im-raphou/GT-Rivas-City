@@ -1,0 +1,3 @@
+# 0.199 · Arbolado del eje de Sanidad
+Tres tramos de los márgenes de Avenida de los Profesionales de la Sanidad Pública contrastados con las ortofotos IGN PNOA. Se incorporan 138 árboles representativos (no inventario individual), 23.742,613 m² de suelo ajardinado drapeado. Se excluyen parcelas, edificios, aceras, vías motorizadas y el camino ciclista 0.198. No se modifica la circulación ni la colisión.
+Pruebas escritorio y móvil: 50.263 muestras de superficie y 12.162 de eje vial sin conflictos, árboles seguros y anclados; 18 descartados por máscaras físicas. Las 28 zonas anteriores son idénticas. SHA colisiones c2229c0c24557b0988322924f977cf33f7a3985770c5dd496effcb7d4673a431.

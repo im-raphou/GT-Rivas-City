@@ -30,6 +30,7 @@
     "src/places/monte_ciruelo.js"
   ],
   "CORE_STREET": [
+    "src/game/green_stream397.js",
     "src/terrain/survey_queries.js",
     "src/places/core_street.js",
     "src/places/pi02_passage_material.js",
@@ -99,6 +100,7 @@
     "src/places/enebro_roofs.js",
     "src/places/luna_griselda.js",
     "src/places/patios_luna_data.js",
+    "src/places/patios_dgc_data.js",
     "src/places/patios_luna.js",
     "src/places/levante_cubiertas_data.js",
     "src/places/levante_cubiertas.js",
@@ -107,7 +109,12 @@
     "src/places/covibar_complejos_data.js",
     "src/places/alturas_residenciales_data.js",
     "src/places/alturas_sur_data.js",
+    "src/places/alturas_este_norte_data.js",
     "src/places/clarin_cubiertas_data.js",
+    "src/places/sureste226_data.js",
+    "src/places/faltantes_catastro244_data.js",
+    "src/places/faltantes_catastro246_data.js",
+    "src/places/faltantes_catastro248_data.js",
     "src/places/expanded_buildings.js",
     "src/places/antares_exterior.js",
     "src/places/san_marcos.js",
@@ -127,7 +134,22 @@
     "src/places/almendros_cuerpos_data.js",
     "src/places/pareados_sur_data.js",
     "src/places/pareados_sur.js",
-    "src/places/facades.js"
+    "src/places/alturas_oeste_data.js",
+    "src/places/alturas_bordes_data.js",
+    "src/places/altura_un_nivel_data.js",
+    "src/places/lidar_volumenes_v233.js",
+    "src/places/lidar_cumbreras_v234.js",
+    "src/places/lidar_monopendientes_v237.js",
+    "src/places/industrias_oeste_data.js",
+    "src/places/cubiertas_oeste_data.js",
+    "src/places/cubiertas_oeste.js",
+    "src/places/cumbreras_core_data.js",
+    "src/places/cumbreras_core.js",
+    "src/places/azoteas_modernas_data.js",
+    "src/places/azoteas_modernas.js",
+    "src/places/tonos_cubiertas_221_data.js",
+    "src/places/facades.js",
+    "src/places/cubiertas_industriales531.js"
   ],
   "FUTURA_SITE": [
     "src/places/futura_site.js"
@@ -240,6 +262,10 @@
     "src/places/sports_site.js"
   ],
   "TERRAIN": [
+    "src/terrain/suelo300_data.js",
+    "src/terrain/suelo300.js",
+    "src/terrain/gravel318_data.js",
+    "src/terrain/gravel318.js",
     "src/terrain/terrain.js"
   ],
   "TIRES": [
@@ -258,6 +284,7 @@
     "src/driving/vehicle_fx.js",
     "src/driving/air_contact.js",
     "src/driving/rollover.js",
+    "src/driving/vehicle_assets404.js",
     "src/driving/vehicle.js"
   ],
   "WAYPOINTS": [
@@ -283,5 +310,62 @@
   ],
   "PABLO_PI03_MASS": [
     "src/places/pablo_pi03_mass.js"
+  ],
+  "INDUSTRIAL_ROOF_FINISH": [
+    "src/places/cubiertas-industriales.js"
+  ],
+  "PARK_PATHS530": [
+    "src/game/caminos_parques530.js"
+  ],
+  "HEDGES534": [
+    "src/game/setos534.js"
+  ],
+  "PARKS535": [
+    "src/game/vegetacion535.js"
+  ],
+  "PARKS584": [
+    "src/game/vegetacion584.js"
+  ],
+  "PASOS537": [
+    "src/game/pasos537.js"
+  ],
+  "PASOS538_CLIP": [
+    "src/game/pasos538_clipping.js"
+  ],
+  "PASOS538": [
+    "src/game/pasos538.js"
+  ],
+  "SECTOR_CODEC539": [
+    "src/game/sector-codec539.js"
+  ],
+  "PARTIJA543": [
+    "src/game/partija543.js"
+  ],
+  "LOLO_RICO_GROUND553": [
+    "src/game/lolorico_ground553.js"
+  ],
+  "PARK_PATHS585": [
+    "src/game/caminos_parques585.js",
+    "src/game/aparcamiento_parque_rivas588.js",
+    "src/game/aparcamiento_marcas589.js",
+    "src/game/carrefour592.js",
+    "src/game/centros751.js",
+    "src/game/jardines754.js"
+  ],
+  "CAMELIA_JARDINES604": [
+    "src/game/camelia_jardines604.js"
+  ],
+  "CAMELIA_GARDEN605": [
+    "src/game/camelia_garden605.js"
+  ],
+  "EUROPA_POOLS609": [
+    "src/game/europa_pools609.js"
+  ],
+  "GARDEN_CROWNS614": [
+    "src/game/garden_crowns614.js",
+    "src/game/garden_crowns619.js",
+    "src/game/garden_crowns622.js",
+    "src/game/garden_crowns628.js",
+    "src/game/garden_crowns637.js"
   ]
 }

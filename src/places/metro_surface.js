@@ -113,14 +113,16 @@ const metroSurface=(()=>{
  }
  function sideRail(a,b,x,h0,h1,col,rows){quad(rows[col],V(a(x),h0),V(b(x),h0),V(b(x),h1),V(a(x),h1));}
  const length=routes[0].cover0+routes[0].total-routes[0].cover1;
- for(const r of routes)for(const [begin,end] of [[0,r.cover0],[r.cover1,r.total]]){
-  // Separate batches let the renderer cull sleepers and rails down the 3.3 km corridor.
-  for(let mark=begin;mark<end-.1;mark+=138){
-   const to=Math.min(end,mark+138),rail={ballast:[],sides:[],steel:[],cap:[],inner:[]},fixtures=new Map();
+ const railStream729=mobileEconomy403,railSections729=[],railRadius729=1600,railUnload729=1800;
+ let railLast729=null,railCreated729=0,railRemoved729=0;
+ function buildRail729(r,mark,to){
+   const start729=scene.children.length,rail={ballast:[],sides:[],steel:[],cap:[],inner:[]},fixtures=new Map();
    const cuts=Array.from(new Set([mark,to,...r.rows.filter(p=>p.s>mark&&p.s<to).map(p=>p.s),
     ...Array.from({length:Math.ceil((to-mark)/1.30)},(_,i)=>mark+i*1.30)])).sort((a,b)=>a-b);
-   for(let i=1;i<cuts.length;i++){
-    const s=cuts[i-1],t=cuts[i],A=u=>r.at(s,u),B=u=>r.at(t,u);
+   let prev728=new Map();
+    for(let i=1;i<cuts.length;i++){
+    const s=cuts[i-1],t=cuts[i],left728=prev728,right728=new Map(),sample728=(cache,s,u)=>{let v=cache.get(u);if(v===undefined){v=r.at(s,u);cache.set(u,v);}return v;},A=u=>sample728(left728,s,u),B=u=>sample728(right728,t,u);
+    prev728=right728;
     for(const [u,v] of [[-1.42,-.75],[-.75,0],[0,.75],[.75,1.42]])topRail(A,B,u,v,.061,'ballast',rail);
     for(const sign of [-1,1]){
      const x=sign*gauge/2;
@@ -134,8 +136,32 @@ const metroSurface=(()=>{
    }
    flatMesh(rail.ballast,ballastMat);flatMesh(rail.sides,ballastMat);flatMesh(rail.steel,colors.rust);
    flatMesh(rail.cap,colors.head);flatMesh(rail.inner,colors.rail);flush(fixtures);
-  }
+   return scene.children.slice(start729);
  }
+ for(const r of routes)for(const [begin,end] of [[0,r.cover0],[r.cover1,r.total]]){
+   for(let mark=begin;mark<end-.1;mark+=138){
+    const to=Math.min(end,mark+138),a=r.at(mark),b=r.at(to),points=[a,b,...r.rows.filter(p=>p.s>mark&&p.s<to).map(p=>({x:p.a[0],z:p.a[1]}))];
+    const bounds=[Math.min(...points.map(p=>p.x))-4,Math.min(...points.map(p=>p.z))-4,Math.max(...points.map(p=>p.x))+4,Math.max(...points.map(p=>p.z))+4];
+    const row={i:railSections729.length,r,mark,to,bounds,meshes:null};railSections729.push(row);
+    if(!railStream729){row.meshes=buildRail729(r,mark,to);railCreated729++;}
+   }
+ }
+ function syncRail729(viewer){
+  if(!railStream729||!viewer||!Number.isFinite(viewer.x)||!Number.isFinite(viewer.z))return false;
+  const x=viewer.x,z=viewer.z;
+  if(railLast729&&Math.hypot(x-railLast729[0],z-railLast729[1])<18)return false;
+  railLast729=[x,z];let changed=false;
+  for(const row of railSections729){
+   const [l,t,r,b]=row.bounds,d=Math.hypot(Math.max(l-x,0,x-r),Math.max(t-z,0,z-b));
+   if(!row.meshes&&d<=railRadius729){row.meshes=buildRail729(row.r,row.mark,row.to);railCreated729++;changed=true;}
+   else if(row.meshes&&d>railUnload729){
+    for(const o of row.meshes){scene.remove(o);if(o.isInstancedMesh&&typeof o.dispose==='function')o.dispose();if(o.geometry&&o.geometry!==cube)o.geometry.dispose();}
+    row.meshes=null;railRemoved729++;changed=true;
+   }
+  }
+  return changed;
+ }
+ function railStat729(){return {enabled:railStream729,total:railSections729.length,loaded:railSections729.filter(s=>s.meshes).length,created:railCreated729,removed:railRemoved729,radius:railRadius729};}
  // This is the actual open span, so attach contact wire only where both tracks are visible.
  const cat=new Map(),oa=routes[0],ob=routes[1],bridgeCentres=[[435.1,18.2],[695.1,376.1],[1520.1,1007.1],[2188.5,2139.6]];
  const gapToBridge=({x,z})=>Math.min(...bridgeCentres.map(([a,b])=>Math.hypot(x-a,z-b)));
@@ -317,7 +343,7 @@ const metroSurface=(()=>{
  }
  function update(dt,viewer){
   serviceTime+=Math.max(0,Math.min(.075,dt||0));
-  let near=false;
+  let near=syncRail729(viewer);
   for(const f of fleet){
    const {r,dir}=f,rows=f.service.rows;
    const t=(f.phase+serviceTime/serviceStep)%rows.length,i=Math.floor(t),alpha=t-i;
@@ -356,6 +382,6 @@ const metroSurface=(()=>{
  update(0);
  return {update,audit,openRanges:i=>[[0,routes[i].cover0],[routes[i].cover1,routes[i].total]],
   serviceSeconds:services.map(s=>s.period), sampleAt:(i,x,z)=>{const a=routes[i],s=a.closest(x,z);return {...a.at(s),arcM:s};},paths:maps.map(x=>[x.openNorth,x.openSouth]),data:maps,
-  stat:()=>({trackPairs:2,exposedMeters:Math.round(length),coveredFuturaMeters:Math.round(routes[0].cover1-routes[0].cover0),
+  stat:()=>({railStreaming:railStat729(),trackPairs:2,exposedMeters:Math.round(length),coveredFuturaMeters:Math.round(routes[0].cover1-routes[0].cover0),
    gaugeMM:gauge*1000,trains:fleet.map(f=>({direction:f.dir,arcM:f.pos,speedMS:f.speed,dwellSeconds:f.dwell,stopArcM:f.stopArc,visible:f.cars.filter(c=>c.visible).length,position:f.cars[0].position.toArray()}))})};
 })();

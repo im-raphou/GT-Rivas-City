@@ -1,0 +1,2 @@
+# v0.623 — Clasificación de suelo seco en el parque del Pirulí
+Máscara categórica derivada de ortofoto PNOA, de 490×650 muestras a 0,5 m, que clasifica 13.405,75 m² del suelo seco visible en la zona pública junto a la entrada oeste. Se excluyen caminos, carreteras, edificios, vegetación, zonas de sombra y la pista deportiva; transición interior. No se incorpora la imagen aérea al renderer. Textura de un canal de 318.500 bytes sin mipmaps, codificada RLE; tono y microtextura procedurales. Sin cambios en geometría, accesibilidad ni colisionadores.

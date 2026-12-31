@@ -16,14 +16,16 @@ const parkingBase=(()=>{
   const [x,z]=r[i],[a,b]=r[i+1],L=dist[i+1]-dist[i],t=(s-dist[i])/L;
   return {x:x+(a-x)*t,z:z+(b-z)*t,dx:(a-x)/L,dz:(b-z)/L};
  }
+ // Precompute the immutable route segment scalars once; preserve original segment order and tie-breaking.
+ const parkingRoute675=new Float64Array((r.length-1)*7);
+ for(let i=0;i<r.length-1;i++){const [a,b]=r[i],[c,d]=r[i+1],L=dist[i+1]-dist[i];parkingRoute675.set([a,b,L,(c-a)/L,(d-b)/L,dist[i],i],i*7);}
  function near(x,z){
-  let best=null,dd=Infinity;
-  for(let i=0;i<r.length-1;i++){
-   const [a,b]=r[i],[c,d]=r[i+1],L=dist[i+1]-dist[i],u=(c-a)/L,v=(d-b)/L;
-   const t=Math.max(0,Math.min(L,(x-a)*u+(z-b)*v)),X=a+u*t,Z=b+v*t,ds=(x-X)**2+(z-Z)**2;
-   if(ds<dd){dd=ds;best={s:dist[i]+t,d:Math.sqrt(ds),side:(z-Z)*u-(x-X)*v,dx:u,dz:v};}
-  }
-  return best;
+ let dd=Infinity,bt=0,bx=0,bz=0,bu=0,bv=0,bs=0;
+ for(let i=0;i<parkingRoute675.length;i+=7){
+ const a=parkingRoute675[i],b=parkingRoute675[i+1],L=parkingRoute675[i+2],u=parkingRoute675[i+3],v=parkingRoute675[i+4],t=Math.max(0,Math.min(L,(x-a)*u+(z-b)*v)),X=a+u*t,Z=b+v*t,ds=(x-X)**2+(z-Z)**2;
+ if(ds<dd){dd=ds;bt=t;bx=X;bz=Z;bu=u;bv=v;bs=parkingRoute675[i+5];}
+ }
+ return dd===Infinity?null:{s:bs+bt,d:Math.sqrt(dd),side:(z-bz)*bu-(x-bx)*bv,dx:bu,dz:bv};
  }
  const west=near(...q[4]).s,east=near(...q[15]).s;
  const p0=heightAt(...q[0])+.04,p1=heightAt(...q.at(-1))+.045;
@@ -189,5 +191,11 @@ const branchStations=[...new Set([0,branchPortal,total,...Array.from({length:Mat
   const enterC=!veh&&!!n.branch&&n.s-offset>total-5.2&&c<=.17&&dc<-.0003;
   return enterA||enterB||enterC?{layer:'parking',y,hit:n}:null;
  }
- return {...base,sample,near,allowed,floor,width,transitions,cuts:cut,under,legs:{branch},offset,blockedWrong,civicExit,isCut,stations,branchStations,apertures};
+ function branchApron(x,z){
+ const c=(x-E2.x)*E2.dx+(z-E2.z)*E2.dz,side=(z-E2.z)*E2.dx-(x-E2.x)*E2.dz;
+ if(!civicExit||c<-2.5||c>2.5||Math.abs(side)>branch.width(total)*.5-.07)return null;
+ const n=branchNear(x,z),g=heightAt(x,z),t=Math.max(0,Math.min(1,c/2.5)),y=c<0?branch.floor(n.s):branch.floor(total)*(1-t)+(g+.034)*t;
+ return {y,c,side};
+ }
+ return {...base,sample,near,allowed,floor,width,transitions,cuts:cut,under,legs:{branch},offset,blockedWrong,civicExit,isCut,stations,branchStations,apertures,branchApron};
 })();

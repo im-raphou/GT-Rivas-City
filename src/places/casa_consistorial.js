@@ -109,8 +109,14 @@ const casaConsistorial=(()=>{
   return false;
  }
  const inset=(q,P)=>P.some((a,i)=>{const b=P[(i+1)%P.length],v=b.map((x,j)=>x-a[j]);const s=clampN(v.reduce((t,x,j)=>t+x*(q[j]-a[j]),0)/(v[0]*v[0]+v[1]*v[1]||1),0,1);return projected(q,mix(a,b,s))<.55;});
- const safe=q=>inPlaza(q)&&!curbGrid.carriageway(...q)&&!outsideCut(...q)&&!local.some(P=>fundInside(...q,P)||inset(q,P))&&
-   !nearMainPaving(q);
+ const fast391=mobileLite&&mobileStream&&globalThis.__RIVAS_QUERY_BASELINE391__!==true,verify391=fast391&&globalThis.__RIVAS_QUERY_PROOF391__===true;
+ const rows391=fast391?local.map(P=>{const x=P.map(q=>q[0]),z=P.map(q=>q[1]);return {P,l:Math.min(...x)-.550001,r:Math.max(...x)+.550001,t:Math.min(...z)-.550001,b:Math.max(...z)+.550001};}):[];
+ const count391={queries:0,candidates:0,baselineCandidates:0,checked:0};
+ function blocked391(q){count391.queries++;count391.baselineCandidates+=local.length;const [x,z]=q;
+  const result=rows391.some(r=>{if(x<r.l||x>r.r||z<r.t||z>r.b)return false;count391.candidates++;return fundInside(x,z,r.P)||inset(q,r.P);});
+  if(verify391){count391.checked++;if(result!==local.some(P=>fundInside(x,z,P)||inset(q,P)))throw Error('Consistorial query differs');}return result;
+ }
+ const safe=q=>inPlaza(q)&&!curbGrid.carriageway(...q)&&!outsideCut(...q)&&!(fast391?blocked391(q):local.some(P=>fundInside(...q,P)||inset(q,P)))&&!nearMainPaving(q);
  let area=0;
  function sub(A,B,C,k=0){
   const u=mix(A,B,.5),v=mix(B,C,.5),w=mix(C,A,.5);
@@ -118,10 +124,10 @@ const casaConsistorial=(()=>{
   const M=A.map((x,i)=>(x+B[i]+C[i])/3);
   if(![A,B,C,u,v,w,M].every(safe))return;
   const s=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);
-  area+=Math.abs(s)*.5;sample.push(M);
+  area+=Math.abs(s)*.5;if(collectSamples395){sample.push(M);}else skippedSample395("casa_consistorial");
   tri('asphalt',...(s<0?[A,B,C]:[A,C,B]).map(p=>V(p,heightAt(...p)+.082)));
  }
- for(const t of T.ShapeUtils.triangulateShape(join.map(p=>new T.Vector2(...p)),[]))sub(...t.map(i=>join[i]));
+ performance.mark("queries391-casa-start");for(const t of T.ShapeUtils.triangulateShape(join.map(p=>new T.Vector2(...p)),[]))sub(...t.map(i=>join[i]));performance.mark("queries391-casa-end");if(mobileStream)globalThis.__RIVAS_CASA391__=count391;
  const meshes={};
  for(const [key,pts] of pieces){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.computeVertexNormals();

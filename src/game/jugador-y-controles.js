@@ -18,7 +18,7 @@ let walkLayer = 'ground',
   row = performance.now(),
   drag = null;
 const keys = new Set();
-function reset() {
+function reset() {clearSecondary();resetBorrowedVehicle();
   RivasInterior.flush();
   document.body.classList.remove('indoors');
   carPlaced=false;
@@ -35,14 +35,14 @@ reset();
 function fit() {
   renderKey = '';
   renderer.setSize(innerWidth, innerHeight, false);
-  for (const camera of [cam, fly, photo, walkerView.view, RivasInterior.cam]) {
+  for (const camera of [cam, fly, photo, walkerView.view, RivasInterior.cam,transferCamera]) {
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
   }
 }
 addEventListener('resize', fit);
 fit();
-function look(dx, dy) {
+function look(dx, dy) {if(rideTransfer)return;
   if (cameraMode) {
     photoLook(dx, dy);
     return;
@@ -55,11 +55,11 @@ function look(dx, dy) {
   pitch = Math.max(-1.25, Math.min(1.25, pitch - dy * 0.0023));
 }
 $('#enter').addEventListener('click', () => {
+  if(mobileLite&&typeof bootPhase364==='function')bootPhase364('first','Preparando primer fotograma');
   active = true;
   $('#start').hidden = true;
   void RivasAudio.unlock();
 });
-$('#enterDrive').disabled=false;
 $('#enterDrive').addEventListener('click',()=>{
   $('#enter').click();
   $('#rcParking').click();

@@ -5,13 +5,14 @@ const pareadosPalette={
  graphite:{wall:0xbaad9c,roof:[0x9b9180,0x8e8477,0xa39b8d,0x8f8577]},
  sand:{wall:0xc2b19a,roof:[0xb2a38e,0x9d8c75,0xa69985,0xa1927f]},
  warmgray:{wall:0xbba690,roof:[0xa09481,0x948778,0xa79983,0x9a8b7b]},
- terracotta:{wall:0xc2a285,roof:[0xba7953,0xa36348,0xb36f47,0xad7554]}
+ terracotta:{wall:0xc2a285,roof:[0xba7953,0xa36348,0xb36f47,0xad7554]},
+ oesteGrafito:{wall:0xb8b5aa,roof:[0x63696e,0x73797d,0x555d64,0x687078]}
 };
-function pareadoRoofProfile(id,q){
- const source=pareadosSurData[id];if(!source)return null;
+function pareadoRoofProfile(id,q,overrideSource=null,overrideY=null){
+ const source=overrideSource||pareadosSurData[id];if(!source)return null;
  const [family,tone,[u,v],[l,r,t,b],eave,rise,end,levels,ids]=source;
  const centerS=(l+r)*.5,centerT=(t+b)*.5;
- const base=heightAt(centerS*u-centerT*v,centerS*v+centerT*u),y=base+eave;
+ const base=heightAt(centerS*u-centerT*v,centerS*v+centerT*u),y=overrideY??(base+eave);
  const planes=p=>{
   const [x,z]=p,s=x*u+z*v,h=-x*v+z*u;
   return [(h-t)*2/(b-t),(b-h)*2/(b-t),(s-l)/end,(r-s)/end];

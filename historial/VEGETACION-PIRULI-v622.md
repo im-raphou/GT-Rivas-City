@@ -1,0 +1,2 @@
+# v0.622 — Arbolado al oeste del Pirulí
+67 copas individuales técnicamente verificadas (52 árboles y 15 arbustos representativos), sobre una ventana de revisión de la zona verde pública junto al enlace oeste. Ortofoto PNOA como referencia de posición; altura y especie aproximadas. Tres candidatas descartadas por seguridad geométrica; no se añade límite de parque ni acceso. Se conservan las vías y los colisionadores existentes.

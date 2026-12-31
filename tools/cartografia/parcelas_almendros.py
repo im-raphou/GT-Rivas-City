@@ -88,6 +88,14 @@ confirmed=None
 if template.get('viviendas_confirmadas')=='covibar_norte_data.js':
  source=(root/'src/places/covibar_norte_data.js').read_text()
  confirmed=set(json.loads(source.split('const covibarNorthData=',1)[1].strip().removesuffix(';')))
+if template.get('viviendas_confirmadas')=='alturas_oeste_data.js':
+ source=(root/'src/places/alturas_oeste_data.js').read_text()
+ confirmed=set(json.JSONDecoder().raw_decode(source.split('const westCoreFit=',1)[1])[0])
+if template.get('viviendas_confirmadas')=='lista_visual':
+ confirmed=set(map(str,template['solo_ids']))
+all_confirmed=confirmed
+if confirmed is not None and template.get('solo_ids'):
+ confirmed=confirmed.intersection(map(str,template['solo_ids']))
 housing=[(id,k,g) for id,k,g in potential if g.GetArea()<450 and
   ((confirmed is None and k in ('house','residential','detached','semidetached_house','terrace'))
    or (confirmed is not None and str(id) in confirmed))]
@@ -124,6 +132,30 @@ for p in refs:
   matched=[(id,g) for id,g in matched if p.Intersection(g).GetArea()/g.GetArea()>=.92 and p.GetArea()>=g.GetArea()*1.08]
  if matched and (confirmed is None or len(matched)==1) and ((1<=len(matched)<=2 and any(g.GetArea()>34 for _,g in matched)) if extension else (len(matched)<=2 or p.GetArea()<360)):
   plots.append((p,sorted({id for id,g in matched})))
+if template.get('viviendas_confirmadas') in ('alturas_oeste_data.js','lista_visual'):
+ previous=json.loads(args.base.read_text()) if args.base else {'plots':[]}
+ prior=union([polygon(q[0],q[1:]) for q in previous['plots'] if q and nearZone(q[0])])
+ priorSurfaces=None
+ oldEdges=None
+ if template.get('evitar_bordes_previos'):
+  paths=[('src/game/covibar_entorno_data.js','covibarEntornoData'),('src/game/covibar_north_street_data.js','covibarNorthStreetData'),('src/places/covibar_complejos_data.js','covibarComplexGroundData'),('src/game/partija_entorno_data.js','partijaGroundData'),('src/game/clarin_entorno_data.js','clarinGroundData'),('src/game/santa_marta_data.js','santaMartaData'),('src/game/oeste_verde_data.js','westGreenData'),('src/game/chopera_courts_data.js','choperaCourtData')]
+  polys=[]
+  for file,key in paths:
+   path=root/file
+   if not path.is_file():continue
+   v=json.JSONDecoder().raw_decode(path.read_text().split(f'const {key}=',1)[1])[0]
+   features=[v['features']] if 'features' in v else [x['features'] for x in v.values() if 'features' in x]
+   polys.extend(polygon(q[0],q[1:]) for group in features for f in group.values() for q in f if nearZone(q[0]))
+  priorSurfaces=union(polys) if polys else None
+  oldEdges=union([line([(x,z),(u,v)]).Buffer(.045,3) for _,x,z,u,v in previous['edges'] if nearZone([(x,z),(u,v)])])
+
+ before=len(plots)
+ def valid_plot(p,ids):
+  if prior.Intersects(p) and prior.Intersection(p).GetArea()>1.:return False
+  if priorSurfaces is not None and priorSurfaces.Intersects(p) and priorSurfaces.Intersection(p).GetArea()>2.:return False
+  return not any(id not in ids and str(id) in all_confirmed and p.Intersects(g) and p.Intersection(g).GetArea()>max(4,g.GetArea()*.10) for id,k,g in potential)
+ plots=[(p,ids) for p,ids in plots if valid_plot(p,ids)]
+ print('Rejected before geometry:',before-len(plots))
 plots.sort(key=lambda t:(round(t[0].Centroid().GetY(),3),t[0].Centroid().GetX()))
 if len(plots)<(int(template.get('minimo',1)) if custom else 31):
  raise ValueError(f'No hay suficientes parcelas fiables: {len(plots)}')
@@ -147,7 +179,7 @@ if confirmed is not None:
  # Reject any CP that takes a substantial slice of a different surveyed house.
  for p,ids in plots:
   for id,k,g in potential:
-   if id not in ids and str(id) in confirmed and p.Intersects(g):
+   if id not in ids and str(id) in all_confirmed and p.Intersects(g):
     if p.Intersection(g).GetArea()>max(4,g.GetArea()*.10):
      raise ValueError(f'Parcel candidate overlaps another house {id}; inspect before release')
 nearBuildings=union([g.Buffer(.14) for id,k,g in potential if near.Intersects(g)]+[g.Buffer(.14) for g in extra])
@@ -166,6 +198,10 @@ pave=[]
 boundaries=plots[0][0].Boundary()
 for p,_ in plots[1:]:boundaries=boundaries.Union(p.Boundary())
 edges=boundaries.Difference(barriers)
+if template.get('evitar_bordes_previos'):
+ if oldEdges is not None:edges=edges.Difference(oldEdges)
+ if priorSurfaces is not None:edges=edges.Difference(priorSurfaces.Buffer(.055,3))
+
 # Add both edge types, but never wall across the frontage within the road sidewalk margin.
 segs=[]
 for a in members(edges,'LINESTRING'):
@@ -179,6 +215,10 @@ data={'plots':[],'edges':segs}
 def rings(g):return [serial(g.GetGeometryRef(i))[:-1] for i in range(g.GetGeometryCount())]
 for p,ids in plots:
  g=p.Buffer(-.14,3).Difference(nearBuildings).Difference(roadZone)
+ if template.get('evitar_bordes_previos'):
+  g=g.Difference(prior.Buffer(.02,3))
+  if priorSurfaces is not None:g=g.Difference(priorSurfaces.Buffer(.04,3))
+
  for part in members(g,'POLYGON'):
   if part.GetArea()>9:
    data['plots'].append(rings(part))

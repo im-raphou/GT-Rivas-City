@@ -1,7 +1,7 @@
 /* Pedestrian links between Zarzuela and Juan Ramón Jiménez.
    OpenStreetMap centre-lines compared with IGN PNOA. Width and finish
    estimated from imagery. This coats walkable terrain; it adds no ramps. */
-const zarzuelaGround=(()=>{
+const zarzuelaGround=coreGroundBake365?coreGroundStream365.group('zarzuelaGround'):(()=>{
  const east=([x,z])=>x>491&&x<631&&z>-1221&&z<-1045;
  const eastFinish=([x,z])=>x>490&&x<641&&z>-1254&&z<-1043;
  const local=([x,z])=>(x>388&&x<588&&z>-1170&&z<-981)||east([x,z])||eastFinish([x,z]);
@@ -24,7 +24,7 @@ const zarzuelaGround=(()=>{
  const buildings=D.b.map(b=>b[0]).filter(q=>q.some(local));
  const inBuilding=surveyFootprints(buildings),inCorridor=surveyWayMask(corridors.map(([q,w])=>[q,w*.5+.075]));
  function allowed([x,z]){
-  return local([x,z])&&!curbGrid.carriageway(x,z)&&!curbGrid.rise(x,z)&&!outsideCut(x,z)&&
+  return local([x,z])&&!curbGrid.surfaceBlocked(x,z)&&!outsideCut(x,z)&&
    !inBuilding(x,z)&&!inCorridor(x,z);
  }
  const vertices=[], stats=[];

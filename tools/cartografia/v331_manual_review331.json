@@ -1,0 +1,58 @@
+[
+  {
+    "id": "18755287",
+    "reason": "overlapping footprint/active construction image"
+  },
+  {
+    "id": "20352083",
+    "reason": "overlapping footprint/active construction image"
+  },
+  {
+    "id": "1495833715",
+    "reason": "unclear roof boundary in image"
+  },
+  {
+    "id": "338754704",
+    "reason": "roadside narrow surface; roof not unambiguous"
+  },
+  {
+    "id": "242967967",
+    "reason": "small rooftop/shadow ambiguous"
+  },
+  {
+    "id": "337397122",
+    "reason": "small bright surface may be awning"
+  },
+  {
+    "id": "557414834",
+    "reason": "open or ground surface ambiguous"
+  },
+  {
+    "id": "1525136209",
+    "reason": "narrow passage-like element; roof unclear"
+  },
+  {
+    "id": "1491306316",
+    "reason": "roadside narrow surface"
+  },
+  {
+    "id": "935012647",
+    "reason": "large type/roof uncertain"
+  },
+  {
+    "id": "1081621073",
+    "reason": "potential large nonresidential overlap"
+  },
+  {
+    "id": "1081621074",
+    "reason": "large nonresidential morphology needs separate correction"
+  },
+  {
+    "id": "1453123284",
+    "reason": "bare ground rather than visible roof"
+  },
+  {
+    "id": "974986055",
+    "reason": "ambiguous isolated structure by motorway"
+  }
+]

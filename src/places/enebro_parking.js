@@ -1,6 +1,6 @@
 /* Enebro surface parking apron and planted island traced visually from IGN
  PNOA. The mapped service route and pedestrian/vehicle rules are unchanged. */
-const enebroParking=(()=>{
+const enebroParking=coreGroundBake365?coreGroundStream365.group('enebroParking'):(()=>{
  const [E,N,a,b,c,d]=CITYWIDE.georef,det=a*d-b*c;
  const img=(x,y)=>{const u=455335+x/5.6-E,v=4468945-y/5.6-N;return [(u*d-v*c)/det,(v*a-u*b)/det];};
  const plaza=[[811,205],[894,192],[983,224],[1001,407],[993,581],[997,695],[976,818],[934,879],

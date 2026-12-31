@@ -1,7 +1,7 @@
 /* Recinto Ferial · visual ground, interpreted from PNOA EPSG:25830
    456025,4465710,456590,4466510 at 1130 x 1600 px. No collider changes.
    The colored shapes are a simplified in-game interpretation, not a texture. */
-const miguelFairground=(()=>{
+const miguelFairground=coreGroundBake365?coreGroundStream365.group('miguelFairground'):(()=>{
  const [E,N,a,b,c,d]=CITYWIDE.georef,det=a*d-b*c;
  const loc=([u,v])=>{const x=456025+u*.5-E,z=4466510-v*.5-N;return [(x*d-z*c)/det,(z*a-x*b)/det];};
  const patches=[

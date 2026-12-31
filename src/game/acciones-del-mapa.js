@@ -18,6 +18,7 @@ function unlock() {
   drag = null;
 }
 function setMap(flag) {
+ if(flag&&rideTransfer)return;
   if (flag) unlock();
   if (!flag && cityMap.active) cityMap.set(false);
   mapLarge = flag;
@@ -29,6 +30,7 @@ function setMap(flag) {
   minimap();
 }
 function setAerial(flag) {
+ if(flag&&rideTransfer)return;
   if (flag) unlock();
   aerial = flag;
   document.body.classList.toggle('aerial', flag);
@@ -80,7 +82,7 @@ mapEl.addEventListener('click', (e) => {
   }
   goToMapPoint(x,z);
 });
-function goToMapPoint(x,z,label){
+function goToMapPoint(x,z,label){if(rideTransfer)return;
   if (navMode || !god) {
     setGoal([x, z]);
     if(label)announce('Ruta marcada · '+label);
@@ -93,13 +95,14 @@ function goToMapPoint(x,z,label){
   }
   unlock();
   keys.clear();
-  setMap(false);
   setAerial(false);
   if (drivingCar) surfaceDestination(point);
   walkLayer = 'ground';
-  const y = (!drivingCar ? clarinSteps.at(...point) : null) ?? heightAt(...point);
+  const y = (!drivingCar ? clarinSteps.at(...point) : null) ?? contactGround744(...point);
   cam.position.set(point[0], y + 1.72, point[1]);
   jump = { at: performance.now(), point };
+  // Paint the map only after the committed player/car position changes.
+  setMap(false);
   const distance = Math.hypot(point[0] - x, point[1] - z);
   announce(label || (distance > 0.05 ? 'Punto ocupado · aterrizaje en suelo libre' : 'Teletransporte completado'));
 }
@@ -107,11 +110,13 @@ const castanosMapPoint=pareadosStreetEdges.pos(0,310,0);
 const bohemiosMapPoint=fundMix(D.r[2038][0][0],D.r[2038][0][1],.46);
 const covibarMapPoint=[70.01,-1982.17]; // mapped Victoria Kent midpoint
 const partijaMapPoint=(()=>{const q=D.r.find(r=>r[3]==='Calle de Cazorla')[0];return fundMix(q[2],q[3],.48);})();
+const santaMartaMapPoint=fundMix(EXPANSION.r[1367][0][2],EXPANSION.r[1367][0][3],.73);
 const clarinMapPoint=fundMix(EXPANSION.r[919][0][4],EXPANSION.r[919][0][5],.5);
 for(const [id,p,label] of [['castanosJump',castanosMapPoint,'Calle de los Castaños · Los Almendros'],
  ['bohemiosJump',bohemiosMapPoint,'Calle de los Bohemios · Los Almendros'],
  ['covibarJump',covibarMapPoint,'Calle de Victoria Kent · Covibar'],
  ['partijaJump',partijaMapPoint,'Calle de Cazorla · Partija'],
+ ['santaMartaJump',santaMartaMapPoint,'Aigües Tortes · Santa Marta'],
  ['clarinJump',clarinMapPoint,'Avenida de Dolores Ibárruri · Clarín']]){
  $('#'+id).addEventListener('click',()=>{
   if(!active)return;

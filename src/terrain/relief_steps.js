@@ -24,7 +24,10 @@ function terrainBreak(x,z){
  return delta;
 }
 const sportGrades=(D.sportGrades||[]).map(([id,q,y,margin])=>({id,q,y,margin,left:Math.min(...q.map(a=>a[0]))-margin,right:Math.max(...q.map(a=>a[0]))+margin,top:Math.min(...q.map(a=>a[1]))-margin,bottom:Math.max(...q.map(a=>a[1]))+margin}));
+// Outside the combined bounds, every original polygon would be rejected.
+const sportBounds561=sportGrades.reduce((b,p)=>[Math.min(b[0],p.left),Math.min(b[1],p.top),Math.max(b[2],p.right),Math.max(b[3],p.bottom)],[Infinity,Infinity,-Infinity,-Infinity]);
 function sportGrade(x,z){
+ if(x<sportBounds561[0]||x>sportBounds561[2]||z<sportBounds561[1]||z>sportBounds561[3])return 0;
  let amount=0;
  for(const p of sportGrades){
   if(x<p.left||x>p.right||z<p.top||z>p.bottom)continue;

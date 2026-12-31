@@ -1,0 +1,853 @@
+[
+  {
+    "oldFile": "assets/vehicles/satriani-phone-8c11c0bb5685.bin",
+    "oldBytes": 466798,
+    "oldSha": "8c11c0bb568520d6ab8414230063c301ab1c37085f661f659e2c4babb25fe845",
+    "rawBytes": 656840,
+    "rawSha": "811b2b8c6681bd2dea90ad55cdae8559d0f7cc9b162ad7eccbe5a3d7c6b46552",
+    "newFile": "assets/vehicles/satriani-phone-17ce6f6a0241.bin",
+    "newBytes": 424759,
+    "newSha": "17ce6f6a02417538a8598a6fdd267964966fe4c8b5390b6c5da27f5c5073bf72",
+    "saving": 42039,
+    "ratio": 0.10818598194508117,
+    "variants": [
+      [
+        "satriani",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/satriani-phone-17ce6f6a0241.bin",
+    "brBytes": 424759,
+    "brSha": "17ce6f6a02417538a8598a6fdd267964966fe4c8b5390b6c5da27f5c5073bf72",
+    "brSaving": 42039,
+    "brEncodeMs": 2262.859744
+  },
+  {
+    "oldFile": "assets/vehicles/urbanambulance-phone-6c538b6ba622.bin",
+    "oldBytes": 391472,
+    "oldSha": "6c538b6ba6225a183b36dbc529beef2bf4ffb265c77e40645a05b373bd269966",
+    "rawBytes": 796460,
+    "rawSha": "b4f22973876f034704ca97ec5b323ee18c8dcd8a4e6739d573e228dd9e6bde33",
+    "newFile": "assets/vehicles/urbanambulance-phone-841feb371266.bin",
+    "newBytes": 306408,
+    "newSha": "841feb371266f32ff65dcd03e88fc41948ecb34313e829857ea484df5c39a03f",
+    "saving": 85064,
+    "ratio": 0.27502605550333104,
+    "variants": [
+      [
+        "urbanambulance",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/urbanambulance-phone-841feb371266.bin",
+    "brBytes": 306408,
+    "brSha": "841feb371266f32ff65dcd03e88fc41948ecb34313e829857ea484df5c39a03f",
+    "brSaving": 85064,
+    "brEncodeMs": 2405.5717240000004
+  },
+  {
+    "oldFile": "assets/vehicles/urbanambulance-hero-570aa6be17d8.bin",
+    "oldBytes": 935734,
+    "oldSha": "570aa6be17d840700877ff497da48f091c5f18edc8f9a2ccefa3d344ece4762c",
+    "rawBytes": 1813208,
+    "rawSha": "5df1711f4857f2e125cb1f4bd926cf7a2d44ead9b5c5682eea64c8ca4e56cd2d",
+    "newFile": "assets/vehicles/urbanambulance-hero-f002aed439ea.bin",
+    "newBytes": 725194,
+    "newSha": "f002aed439ea00033a7a380094de0ac7bb02f77c25de642105a9cdb46bdad43c",
+    "saving": 210540,
+    "ratio": 0.30141044356622715,
+    "variants": [
+      [
+        "urbanambulance",
+        "hero"
+      ]
+    ],
+    "brFile": "assets/vehicles/urbanambulance-hero-f002aed439ea.bin",
+    "brBytes": 725194,
+    "brSha": "f002aed439ea00033a7a380094de0ac7bb02f77c25de642105a9cdb46bdad43c",
+    "brSaving": 210540,
+    "brEncodeMs": 5988.430156999999
+  },
+  {
+    "oldFile": "assets/vehicles/boxdelivery-phone-dfda4102d379.bin",
+    "oldBytes": 251218,
+    "oldSha": "dfda4102d379efa9e33fec4de19e46569dff8761f4c21deacb7f9d3f9d4841e3",
+    "rawBytes": 599668,
+    "rawSha": "b18855676151be0ad9c7f494bac3708de92d6ce5b37a1767efba6b0c4608e2d7",
+    "newFile": "assets/vehicles/boxdelivery-phone-9a9605d8e389.bin",
+    "newBytes": 197112,
+    "newSha": "9a9605d8e389e7ce65453fb7d61f0b71b0430279961cfd48476718ac55c6a29c",
+    "saving": 54106,
+    "ratio": 0.2707409500911559,
+    "variants": [
+      [
+        "boxdelivery",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/boxdelivery-phone-9a9605d8e389.bin",
+    "brBytes": 197112,
+    "brSha": "9a9605d8e389e7ce65453fb7d61f0b71b0430279961cfd48476718ac55c6a29c",
+    "brSaving": 54106,
+    "brEncodeMs": 1456.275955000001
+  },
+  {
+    "oldFile": "assets/vehicles/boxdelivery-hero-1340a6c23e3b.bin",
+    "oldBytes": 629788,
+    "oldSha": "1340a6c23e3b8df252430bd900bb7ca7b6b62e573b1c9970f3dc7f5d3f083cf1",
+    "rawBytes": 1479236,
+    "rawSha": "ff7e24a71f9c421d7584917a96389cee00ffc06920063185ade3edfd680aaedf",
+    "newFile": "assets/vehicles/boxdelivery-hero-8e841e10c658.bin",
+    "newBytes": 458739,
+    "newSha": "8e841e10c65861d9edfd3819e74426c38d93074cba1bf242399d9d8195ffc66d",
+    "saving": 171049,
+    "ratio": 0.33877590554281756,
+    "variants": [
+      [
+        "boxdelivery",
+        "hero"
+      ]
+    ],
+    "brFile": "assets/vehicles/boxdelivery-hero-8e841e10c658.bin",
+    "brBytes": 458739,
+    "brSha": "8e841e10c65861d9edfd3819e74426c38d93074cba1bf242399d9d8195ffc66d",
+    "brSaving": 171049,
+    "brEncodeMs": 4073.718764000001
+  },
+  {
+    "oldFile": "assets/vehicles/desertbuggy-phone-51558ef27ad4.bin",
+    "oldBytes": 394924,
+    "oldSha": "51558ef27ad4fa3313f8de1e23de9d381128ae698ea8d2947e1987af4f36e8a0",
+    "rawBytes": 841088,
+    "rawSha": "4feb56067d0902c37f0b8f0017a5a664dd48e35b36dc2150f89507b90d6104bd",
+    "newFile": "assets/vehicles/desertbuggy-phone-12f9188fa058.bin",
+    "newBytes": 299987,
+    "newSha": "12f9188fa05855b0ad3181c1d307e2f1c510ac2c0b18bbbbd0743a15d244909d",
+    "saving": 94937,
+    "ratio": 0.2902229289686117,
+    "variants": [
+      [
+        "desertbuggy",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/desertbuggy-phone-12f9188fa058.bin",
+    "brBytes": 299987,
+    "brSha": "12f9188fa05855b0ad3181c1d307e2f1c510ac2c0b18bbbbd0743a15d244909d",
+    "brSaving": 94937,
+    "brEncodeMs": 2089.5117979999995
+  },
+  {
+    "oldFile": "assets/vehicles/sandrail-phone-404ec6172b5e.bin",
+    "oldBytes": 236623,
+    "oldSha": "404ec6172b5e57ad8dce1e153b7ed2977d21f807e28026eb655081fc8502ba95",
+    "rawBytes": 497420,
+    "rawSha": "9d6e3cc4b0913d3428e3b79f6b3a19e228ba05083ef75674e29c79a4087ac30c",
+    "newFile": "assets/vehicles/sandrail-phone-eef1eeab3ef6.bin",
+    "newBytes": 186608,
+    "newSha": "eef1eeab3ef61474fabf80243b8a8a12e17af501718cea5ccff211e002842ef3",
+    "saving": 50015,
+    "ratio": 0.26032972280801103,
+    "variants": [
+      [
+        "sandrail",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/sandrail-phone-eef1eeab3ef6.bin",
+    "brBytes": 186608,
+    "brSha": "eef1eeab3ef61474fabf80243b8a8a12e17af501718cea5ccff211e002842ef3",
+    "brSaving": 50015,
+    "brEncodeMs": 1462.5278230000004
+  },
+  {
+    "oldFile": "assets/vehicles/scarletspider-phone-c1d0143eb2ae.bin",
+    "oldBytes": 291458,
+    "oldSha": "c1d0143eb2aefe061efdef3cad1769cd1e26c00cd6691187bc2ea21f67112759",
+    "rawBytes": 557064,
+    "rawSha": "50a6aaf3f69e93fc358556d5d02a2842c5d5e4adf22fd989b15a8e6e7b78dad3",
+    "newFile": "assets/vehicles/scarletspider-phone-56ff32ad5bbe.bin",
+    "newBytes": 215444,
+    "newSha": "56ff32ad5bbe66097d3f1b893ffd3acb7081ad08a032e323f5adb28823df669c",
+    "saving": 76014,
+    "ratio": 0.3109024284802613,
+    "variants": [
+      [
+        "scarletspider",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/scarletspider-phone-56ff32ad5bbe.bin",
+    "brBytes": 215444,
+    "brSha": "56ff32ad5bbe66097d3f1b893ffd3acb7081ad08a032e323f5adb28823df669c",
+    "brSaving": 76014,
+    "brEncodeMs": 1683.96645
+  },
+  {
+    "oldFile": "assets/vehicles/prismwedge-phone-c6a8bb5f5660.bin",
+    "oldBytes": 281467,
+    "oldSha": "c6a8bb5f5660794a6d1b90518dbd6f981cbf0f3386811c7dd6541b8a84df568d",
+    "rawBytes": 543760,
+    "rawSha": "ef91fd74cadb7155c24a32b6073464b2fec8cb6313c73e756b2cb57f733810d7",
+    "newFile": "assets/vehicles/prismwedge-phone-3debb322b484.bin",
+    "newBytes": 208777,
+    "newSha": "3debb322b48478502113c0dc0513d0b77e863882240aeae8a367e1a0d5527cd1",
+    "saving": 72690,
+    "ratio": 0.3130455790554488,
+    "variants": [
+      [
+        "prismwedge",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/prismwedge-phone-3debb322b484.bin",
+    "brBytes": 208777,
+    "brSha": "3debb322b48478502113c0dc0513d0b77e863882240aeae8a367e1a0d5527cd1",
+    "brSaving": 72690,
+    "brEncodeMs": 1522.839484
+  },
+  {
+    "oldFile": "assets/vehicles/tippertruck-phone-1226d79d35f1.bin",
+    "oldBytes": 320116,
+    "oldSha": "1226d79d35f19401b57587fd2941af74bfd53f152b40a9bbf580ed7e160c09bc",
+    "rawBytes": 794056,
+    "rawSha": "2f856a655eaadf3300433bd4a6e81c32d2de3a8a26eb65b5575c550ab825cd31",
+    "newFile": "assets/vehicles/tippertruck-phone-73aa57d3563b.bin",
+    "newBytes": 248275,
+    "newSha": "73aa57d3563bd0a4e307d26120577916282165dca4248f6fef77ee23aaa694da",
+    "saving": 71841,
+    "ratio": 0.2802609054217846,
+    "variants": [
+      [
+        "tippertruck",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/tippertruck-phone-73aa57d3563b.bin",
+    "brBytes": 248275,
+    "brSha": "73aa57d3563bd0a4e307d26120577916282165dca4248f6fef77ee23aaa694da",
+    "brSaving": 71841,
+    "brEncodeMs": 1980.4616690000003
+  },
+  {
+    "oldFile": "assets/vehicles/collectwedge-phone-1ccadbe99bf6.bin",
+    "oldBytes": 193411,
+    "oldSha": "1ccadbe99bf68950ffff6ebce795c03db70dd28f1643621e2f5b4e9289a240a3",
+    "rawBytes": 427264,
+    "rawSha": "1181400b167d02c314abd6d93f7d15d30cd38f180e26b5cd29b4fc2a0e38c5f9",
+    "newFile": "assets/vehicles/collectwedge-phone-260cb325afcf.bin",
+    "newBytes": 141548,
+    "newSha": "260cb325afcf45cf20d6d0b28bf9d24f738ac6d06739e2594442411127cfedf6",
+    "saving": 51863,
+    "ratio": 0.33596331129046436,
+    "variants": [
+      [
+        "collectwedge",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/collectwedge-phone-260cb325afcf.bin",
+    "brBytes": 141548,
+    "brSha": "260cb325afcf45cf20d6d0b28bf9d24f738ac6d06739e2594442411127cfedf6",
+    "brSaving": 51863,
+    "brEncodeMs": 1147.0651059999982
+  },
+  {
+    "oldFile": "assets/vehicles/collectrally-phone-8e3f52b8bccd.bin",
+    "oldBytes": 340442,
+    "oldSha": "8e3f52b8bccda75c1bf7578e9197e985bf97235ac281bd040d0d37044d89e865",
+    "rawBytes": 757692,
+    "rawSha": "61cc528ff9209fcdad6a587eca4390d35664804cb41f6a8652681497a459d797",
+    "newFile": "assets/vehicles/collectrally-phone-4ba025283a5e.bin",
+    "newBytes": 187422,
+    "newSha": "4ba025283a5e9d5a278b2c5b526332c49404bd3c487b87490e881cb33ffea0a1",
+    "saving": 153020,
+    "ratio": 0.5005639727178198,
+    "variants": [
+      [
+        "collectrally",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/collectrally-phone-4ba025283a5e.bin",
+    "brBytes": 187422,
+    "brSha": "4ba025283a5e9d5a278b2c5b526332c49404bd3c487b87490e881cb33ffea0a1",
+    "brSaving": 153020,
+    "brEncodeMs": 1722.8147320000026
+  },
+  {
+    "oldFile": "assets/vehicles/collecthyper-phone-af37056a866b.bin",
+    "oldBytes": 315593,
+    "oldSha": "af37056a866b780b157cbc98e70f7adfcded545bb735bc285e8a2aff54d6a110",
+    "rawBytes": 479860,
+    "rawSha": "2faad17316163c238ad05e46466050bcbc6e1e77b0b5dbbb65c14032ab3b7a27",
+    "newFile": "assets/vehicles/collecthyper-phone-1efb6286498d.bin",
+    "newBytes": 247955,
+    "newSha": "1efb6286498dfb6645bf699567e797cb1392009c49fe3d8e842096a3d2a052f0",
+    "saving": 67638,
+    "ratio": 0.2787641044002877,
+    "variants": [
+      [
+        "collecthyper",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/collecthyper-phone-1efb6286498d.bin",
+    "brBytes": 247955,
+    "brSha": "1efb6286498dfb6645bf699567e797cb1392009c49fe3d8e842096a3d2a052f0",
+    "brSaving": 67638,
+    "brEncodeMs": 1594.3481740000025
+  },
+  {
+    "oldFile": "assets/vehicles/collectendurance-phone-f54aabd5a5f9.bin",
+    "oldBytes": 352148,
+    "oldSha": "f54aabd5a5f9d2edc979c4c81361090422401dff0f0ee7e5a869781953d1c399",
+    "rawBytes": 570720,
+    "rawSha": "4db3992a8c422b30f89fe7ecc0e4d1cd79590ffc315a5672e670d8771f3d8dba",
+    "newFile": "assets/vehicles/collectendurance-phone-27c0a267bc63.bin",
+    "newBytes": 273649,
+    "newSha": "27c0a267bc63b4285825f1ae973509f7fdaba2723ddfb84b58e0dd54c394666f",
+    "saving": 78499,
+    "ratio": 0.2852919795086157,
+    "variants": [
+      [
+        "collectendurance",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/collectendurance-phone-27c0a267bc63.bin",
+    "brBytes": 273649,
+    "brSha": "27c0a267bc63b4285825f1ae973509f7fdaba2723ddfb84b58e0dd54c394666f",
+    "brSaving": 78499,
+    "brEncodeMs": 1965.642272000001
+  },
+  {
+    "oldFile": "assets/vehicles/collectstream-phone-b453e64b2e21.bin",
+    "oldBytes": 340876,
+    "oldSha": "b453e64b2e212916e69c7fb76f2672c51b98531f12a1a2855b4e7fb262a66f79",
+    "rawBytes": 440084,
+    "rawSha": "5119d30889cebe040942055757582b31052a71f2d43fabf9f088d8b2bfea09f4",
+    "newFile": "assets/vehicles/collectstream-phone-5c6a860640da.bin",
+    "newBytes": 278765,
+    "newSha": "5c6a860640dae1bc659473f7d6c1a6275ef3834dc401e5679cd9feb0cb4076e1",
+    "saving": 62111,
+    "ratio": 0.2439538131167932,
+    "variants": [
+      [
+        "collectstream",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/collectstream-phone-5c6a860640da.bin",
+    "brBytes": 278765,
+    "brSha": "5c6a860640dae1bc659473f7d6c1a6275ef3834dc401e5679cd9feb0cb4076e1",
+    "brSaving": 62111,
+    "brEncodeMs": 1655.0824939999948
+  },
+  {
+    "oldFile": "assets/vehicles/racingquad-phone-5399304986cb.bin",
+    "oldBytes": 233985,
+    "oldSha": "5399304986cbfc7984f17b9f045cea5b30406ef1b679f250c3c094afd7ef1b10",
+    "rawBytes": 491376,
+    "rawSha": "826f7f0aa28aa1b1879364cbd5f45067bd29725933212d0c77c1e0d97313094a",
+    "newFile": "assets/vehicles/racingquad-phone-2ecd803552ea.bin",
+    "newBytes": 170193,
+    "newSha": "2ecd803552ea09d51c4f0d9747d9d8e241884a790cc474fba2bde642cff36263",
+    "saving": 63792,
+    "ratio": 0.32575165074684276,
+    "variants": [
+      [
+        "racingquad",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/racingquad-phone-2ecd803552ea.bin",
+    "brBytes": 170193,
+    "brSha": "2ecd803552ea09d51c4f0d9747d9d8e241884a790cc474fba2bde642cff36263",
+    "brSaving": 63792,
+    "brEncodeMs": 1271.4473379999981
+  },
+  {
+    "oldFile": "assets/vehicles/foldedcoupe-phone-4d1d7815e51e.bin",
+    "oldBytes": 290931,
+    "oldSha": "4d1d7815e51e8ede32f754f4a29db5620b2899efe52e94e66249cb0f3e94d143",
+    "rawBytes": 571872,
+    "rawSha": "0ef45683ca80550544a4dc3e5413972134e73429e6a10d7940e2b6855743eac9",
+    "newFile": "assets/vehicles/foldedcoupe-phone-50a2d5e92419.bin",
+    "newBytes": 216930,
+    "newSha": "50a2d5e92419a0b7fc7f6a4e5bfeca4d1eb905fe253f5bd2a623ddc3ab9db1e5",
+    "saving": 74001,
+    "ratio": 0.30449488022933274,
+    "variants": [
+      [
+        "foldedcoupe",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/foldedcoupe-phone-50a2d5e92419.bin",
+    "brBytes": 216930,
+    "brSha": "50a2d5e92419a0b7fc7f6a4e5bfeca4d1eb905fe253f5bd2a623ddc3ab9db1e5",
+    "brSaving": 74001,
+    "brEncodeMs": 1546.5882569999958
+  },
+  {
+    "oldFile": "assets/vehicles/champagnecoupe-phone-77d75ab8fdd0.bin",
+    "oldBytes": 313743,
+    "oldSha": "77d75ab8fdd09afe9c0db92e8200d5301272e7ce94b53e6122e4f6a5d59159a9",
+    "rawBytes": 615056,
+    "rawSha": "1f800327efaa8f2be961e122631e6796082876df6871f28ecde5deaa110e8d8c",
+    "newFile": "assets/vehicles/champagnecoupe-phone-4f3a02dd7bae.bin",
+    "newBytes": 226473,
+    "newSha": "4f3a02dd7baec15695608266cd6dd0ed2edbd1800be0259fa8b4eebb7e8d0ada",
+    "saving": 87270,
+    "ratio": 0.3278830125293632,
+    "variants": [
+      [
+        "champagnecoupe",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/champagnecoupe-phone-4f3a02dd7bae.bin",
+    "brBytes": 226473,
+    "brSha": "4f3a02dd7baec15695608266cd6dd0ed2edbd1800be0259fa8b4eebb7e8d0ada",
+    "brSaving": 87270,
+    "brEncodeMs": 1552.240776999999
+  },
+  {
+    "oldFile": "assets/vehicles/midenginesuper-phone-cce0842b34e3.bin",
+    "oldBytes": 420592,
+    "oldSha": "cce0842b34e3ae8359b1be24c7cd038f36113c747d8cd58cbc4ed7604c4cef63",
+    "rawBytes": 775596,
+    "rawSha": "466232699e5c1c6e4558250b4618a2ec63df0ce710f61e27b94e351bdde47f45",
+    "newFile": "assets/vehicles/midenginesuper-phone-bf5def4bc281.bin",
+    "newBytes": 322224,
+    "newSha": "bf5def4bc281297560b60bdd1f33dbd3996f5c7adfd3dea4c36c8790d8a9e359",
+    "saving": 98368,
+    "ratio": 0.286912257009168,
+    "variants": [
+      [
+        "midenginesuper",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/midenginesuper-phone-bf5def4bc281.bin",
+    "brBytes": 322224,
+    "brSha": "bf5def4bc281297560b60bdd1f33dbd3996f5c7adfd3dea4c36c8790d8a9e359",
+    "brSaving": 98368,
+    "brEncodeMs": 2207.2979850000047
+  },
+  {
+    "oldFile": "assets/vehicles/kafkacolor-phone-bede182d80a7.bin",
+    "oldBytes": 495163,
+    "oldSha": "bede182d80a7e48a0e348f90be8f6805913889d7b2f752144b4fceac46b1bac5",
+    "rawBytes": 771348,
+    "rawSha": "98e9b5061dded0cb14094488cc9a122765e35ccc8cd01bb1e0d46ed3b32df859",
+    "newFile": "assets/vehicles/kafkacolor-phone-1497c5eb47eb.bin",
+    "newBytes": 461876,
+    "newSha": "1497c5eb47eb219f40e7f06a317d697a81ecb93f7ae36d19c55d7f8c3fc04b77",
+    "saving": 33287,
+    "ratio": 0.0854567081950792,
+    "variants": [
+      [
+        "kafkacolor",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/kafkacolor-phone-1497c5eb47eb.bin",
+    "brBytes": 461876,
+    "brSha": "1497c5eb47eb219f40e7f06a317d697a81ecb93f7ae36d19c55d7f8c3fc04b77",
+    "brSaving": 33287,
+    "brEncodeMs": 1798.479330999995
+  },
+  {
+    "oldFile": "assets/vehicles/deckardconejo-phone-a1edb1ef66da.bin",
+    "oldBytes": 516944,
+    "oldSha": "a1edb1ef66da97b00dee4a3306a0b834ca2182cc52e3e98157d0168520cff01b",
+    "rawBytes": 827268,
+    "rawSha": "7ddd82eb1db9cafddbef09bcf0c031186cb11ba66b760369fab8aa767b66a791",
+    "newFile": "assets/vehicles/deckardconejo-phone-aeba7369645e.bin",
+    "newBytes": 477156,
+    "newSha": "aeba7369645e028ca6b0ea66768cae6f0fd86e835f0862c1939805a12c7d6780",
+    "saving": 39788,
+    "ratio": 0.09951174595314,
+    "variants": [
+      [
+        "deckardconejo",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/deckardconejo-phone-aeba7369645e.bin",
+    "brBytes": 477156,
+    "brSha": "aeba7369645e028ca6b0ea66768cae6f0fd86e835f0862c1939805a12c7d6780",
+    "brSaving": 39788,
+    "brEncodeMs": 1894.83698
+  },
+  {
+    "oldFile": "assets/vehicles/mixertruck-phone-05b6634087bb.bin",
+    "oldBytes": 272776,
+    "oldSha": "05b6634087bb64c67896df7130f79432b5879fbda6ef77b9b519e26ab02e1bfd",
+    "rawBytes": 738160,
+    "rawSha": "4d345a6454d46c1898b4eb2e4af66dedb4811745028d52e769cc5dbb19d90123",
+    "newFile": "assets/vehicles/mixertruck-phone-65cda0ad08b4.bin",
+    "newBytes": 156520,
+    "newSha": "65cda0ad08b4d846ce8775632420434d88c0afdc5726523da9f051f1bb6445e3",
+    "saving": 116256,
+    "ratio": 0.5031234419450391,
+    "variants": [
+      [
+        "mixertruck",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/mixertruck-phone-65cda0ad08b4.bin",
+    "brBytes": 156520,
+    "brSha": "65cda0ad08b4d846ce8775632420434d88c0afdc5726523da9f051f1bb6445e3",
+    "brSaving": 116256,
+    "brEncodeMs": 1886.7719949999955
+  },
+  {
+    "oldFile": "assets/vehicles/forklift-phone-bcc22794dba3.bin",
+    "oldBytes": 93250,
+    "oldSha": "bcc22794dba3562a6a66667604b89f93255d02098ecbd0f81664977124b97165",
+    "rawBytes": 260044,
+    "rawSha": "81b650e183ee617c554f74eaae6c013e638e6512aa266e2de11832f488767c57",
+    "newFile": "assets/vehicles/forklift-phone-8d790c8c096b.bin",
+    "newBytes": 57531,
+    "newSha": "8d790c8c096b78c3cd81999cedabc664726fcd62e6ca2502f51de52a1001ef94",
+    "saving": 35719,
+    "ratio": 0.4663485254691689,
+    "variants": [
+      [
+        "forklift",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/forklift-phone-8d790c8c096b.bin",
+    "brBytes": 57531,
+    "brSha": "8d790c8c096b78c3cd81999cedabc664726fcd62e6ca2502f51de52a1001ef94",
+    "brSaving": 35719,
+    "brEncodeMs": 700.186397999998
+  },
+  {
+    "oldFile": "assets/vehicles/daciaduster-phone-7db3c9729c95.bin",
+    "oldBytes": 416749,
+    "oldSha": "7db3c9729c95b012436241d6a2c7360cfdd6afb5208fc6a88b76cab4ee5064a6",
+    "rawBytes": 678660,
+    "rawSha": "e6a2fec7338d349452730ae45a55b70e0665f2568b28723aaf08256da0151f6a",
+    "newFile": "assets/vehicles/daciaduster-phone-c61689ed6744.bin",
+    "newBytes": 293969,
+    "newSha": "c61689ed674454643f27719205e82c352fb7c57671950dd10dc159a37704f861",
+    "saving": 122780,
+    "ratio": 0.3676769470352658,
+    "variants": [
+      [
+        "daciaduster",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/daciaduster-phone-c61689ed6744.bin",
+    "brBytes": 293969,
+    "brSha": "c61689ed674454643f27719205e82c352fb7c57671950dd10dc159a37704f861",
+    "brSaving": 122780,
+    "brEncodeMs": 2406.242441999995
+  },
+  {
+    "oldFile": "assets/vehicles/milano95-phone-799b557eda4a.bin",
+    "oldBytes": 618363,
+    "oldSha": "799b557eda4a01f5baa952ad45dee9e5978c21f3f3584cbd92dde2d82f80a7c4",
+    "rawBytes": 742064,
+    "rawSha": "0cda5b18d28c58bed65d6aafd447ec38f30a2313dcb8e7cb3d5a63939cc79fc0",
+    "newFile": "assets/vehicles/milano95-phone-099d1c0e5e82.bin",
+    "newBytes": 581201,
+    "newSha": "099d1c0e5e82d8d4678300bb55c89b6eb20c10d3f720ccdc29976c01f7306590",
+    "saving": 37162,
+    "ratio": 0.06899830681978061,
+    "variants": [
+      [
+        "milano95",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/milano95-phone-099d1c0e5e82.bin",
+    "brBytes": 581201,
+    "brSha": "099d1c0e5e82d8d4678300bb55c89b6eb20c10d3f720ccdc29976c01f7306590",
+    "brSaving": 37162,
+    "brEncodeMs": 1971.298474000003
+  },
+  {
+    "oldFile": "assets/vehicles/doutrive78-phone-cad48ba91ef3.bin",
+    "oldBytes": 734646,
+    "oldSha": "cad48ba91ef36f75c9a634497d4eacd6fd4da108353378153aab4374d630e840",
+    "rawBytes": 945172,
+    "rawSha": "742c0eb483170f9ac4583d8991b1dd339cb144b28355a560729b1e8add87f496",
+    "newFile": "assets/vehicles/doutrive78-phone-4350c7e743ca.bin",
+    "newBytes": 676176,
+    "newSha": "4350c7e743ca903395b2fd8fd92decb393f117195e96d17d6e396ce6d6ae4c25",
+    "saving": 58470,
+    "ratio": 0.09187145917897872,
+    "variants": [
+      [
+        "doutrive78",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/doutrive78-phone-4350c7e743ca.bin",
+    "brBytes": 676176,
+    "brSha": "4350c7e743ca903395b2fd8fd92decb393f117195e96d17d6e396ce6d6ae4c25",
+    "brSaving": 58470,
+    "brEncodeMs": 3252.042247999998
+  },
+  {
+    "oldFile": "assets/vehicles/dacialogan-phone-f563027b46fc.bin",
+    "oldBytes": 683359,
+    "oldSha": "f563027b46fcdb9feba440ed07c80d5fc67a7341d0409985164b81cb3f20088e",
+    "rawBytes": 788964,
+    "rawSha": "e7eb9cf1114fb20da54d46892c5f70ebb9a65ed681487f152afc0b1933615d17",
+    "newFile": "assets/vehicles/dacialogan-phone-4112d3f819da.bin",
+    "newBytes": 641698,
+    "newSha": "4112d3f819da0f6109fcdee5c0a5382e61f4ca3e5ddb0672659862184719673f",
+    "saving": 41661,
+    "ratio": 0.06548388182492658,
+    "variants": [
+      [
+        "dacialogan",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/dacialogan-phone-4112d3f819da.bin",
+    "brBytes": 641698,
+    "brSha": "4112d3f819da0f6109fcdee5c0a5382e61f4ca3e5ddb0672659862184719673f",
+    "brSaving": 41661,
+    "brEncodeMs": 2352.2433010000022
+  },
+  {
+    "oldFile": "assets/vehicles/canyontaxi75-phone-5f78e7be1485.bin",
+    "oldBytes": 644317,
+    "oldSha": "5f78e7be14859028702fb22829d25c5359d2e0a33983ffb9e524e2b662516517",
+    "rawBytes": 799268,
+    "rawSha": "3fc6d9e707b0a5acc73279efea4b22026d6f009e0fc978410a527de4927aa942",
+    "newFile": "assets/vehicles/canyontaxi75-phone-cfdd5e4dad67.bin",
+    "newBytes": 605162,
+    "newSha": "cfdd5e4dad678f52047770838e1b329143723e671b38500f2eb6cfbea97bae85",
+    "saving": 39155,
+    "ratio": 0.07700867740568695,
+    "variants": [
+      [
+        "canyontaxi75",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/canyontaxi75-phone-cfdd5e4dad67.bin",
+    "brBytes": 605162,
+    "brSha": "cfdd5e4dad678f52047770838e1b329143723e671b38500f2eb6cfbea97bae85",
+    "brSaving": 39155,
+    "brEncodeMs": 2282.5335600000035
+  },
+  {
+    "oldFile": "assets/vehicles/bmws1000rr-phone-385ed599c460.bin",
+    "oldBytes": 626654,
+    "oldSha": "385ed599c460142a9edd83ca107c54aa324e832dcf7b36825e42da257d419522",
+    "rawBytes": 817904,
+    "rawSha": "54793dfc8779e851e1624ab87e58375bf3fe6d911c9ef9b722e65c5f230e2e56",
+    "newFile": "assets/vehicles/bmws1000rr-phone-7a84ac3352cf.bin",
+    "newBytes": 583942,
+    "newSha": "7a84ac3352cf80663fa8d3360af1cb8529f0a45fb2817bd8908f4c650a740575",
+    "saving": 42712,
+    "ratio": 0.07701857803508794,
+    "variants": [
+      [
+        "bmws1000rr",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/bmws1000rr-phone-7a84ac3352cf.bin",
+    "brBytes": 583942,
+    "brSha": "7a84ac3352cf80663fa8d3360af1cb8529f0a45fb2817bd8908f4c650a740575",
+    "brSaving": 42712,
+    "brEncodeMs": 2960.7090820000085
+  },
+  {
+    "oldFile": "assets/vehicles/piaggiosi-phone-f788ade0652c.bin",
+    "oldBytes": 712840,
+    "oldSha": "f788ade0652c32c870efd5b3e544984663afeeccdeed50e86ac2d4e693ccf560",
+    "rawBytes": 853596,
+    "rawSha": "576dd6bb815d8dc71c90b84e5918fdaed399817bab5bb0cfb3ab3b8eddf36e23",
+    "newFile": "assets/vehicles/piaggiosi-phone-f7d08d88ce7b.bin",
+    "newBytes": 663902,
+    "newSha": "f7d08d88ce7b15ef8b332444ba90d0f7ff3cebf5dd64d23b79148e95cff411c7",
+    "saving": 48938,
+    "ratio": 0.07534790415801583,
+    "variants": [
+      [
+        "piaggiosi",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/piaggiosi-phone-f7d08d88ce7b.bin",
+    "brBytes": 663902,
+    "brSha": "f7d08d88ce7b15ef8b332444ba90d0f7ff3cebf5dd64d23b79148e95cff411c7",
+    "brSaving": 48938,
+    "brEncodeMs": 3561.467609000014
+  },
+  {
+    "oldFile": "assets/vehicles/fiatpunto-phone-2c9876016273.bin",
+    "oldBytes": 815392,
+    "oldSha": "2c987601627395a50e1dd1dd258377664ab7fa1d2f9c169ce6686c81eab616c1",
+    "rawBytes": 987644,
+    "rawSha": "2ecc87cc03f1daeee747a3cafc3f9d3a8101e025c8e4fa796d7d6696679f464a",
+    "newFile": "assets/vehicles/fiatpunto-phone-b690c5d438cb.bin",
+    "newBytes": 744559,
+    "newSha": "b690c5d438cb2a857afb1ffbdb5ed17b8fb76f83c7dd659941c1e952f379bd2e",
+    "saving": 70833,
+    "ratio": 0.09738751422628625,
+    "variants": [
+      [
+        "fiatpunto",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/fiatpunto-phone-b690c5d438cb.bin",
+    "brBytes": 744559,
+    "brSha": "b690c5d438cb2a857afb1ffbdb5ed17b8fb76f83c7dd659941c1e952f379bd2e",
+    "brSaving": 70833,
+    "brEncodeMs": 3152.8351059999986
+  },
+  {
+    "oldFile": "assets/vehicles/bmwm3e92-phone-c213d2c04acb.bin",
+    "oldBytes": 985765,
+    "oldSha": "c213d2c04acb7d40cb21f561ccaf03ac63335b0fc5a642ce132366107fc6adf1",
+    "rawBytes": 1300468,
+    "rawSha": "4ae8e8d695949d7ffcde644dd6a8c6ad689b384c601ee77641d53f4e9b0c92b7",
+    "newFile": "assets/vehicles/bmwm3e92-phone-c8e81ec6459a.bin",
+    "newBytes": 920890,
+    "newSha": "c8e81ec6459a0341626e4102ec89ee78276b8a8cafa7baa83e841bbd0703a49e",
+    "saving": 64875,
+    "ratio": 0.06882674876872277,
+    "variants": [
+      [
+        "bmwm3e92",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/bmwm3e92-phone-c8e81ec6459a.bin",
+    "brBytes": 920890,
+    "brSha": "c8e81ec6459a0341626e4102ec89ee78276b8a8cafa7baa83e841bbd0703a49e",
+    "brSaving": 64875,
+    "brEncodeMs": 3212.176185000004
+  },
+  {
+    "oldFile": "assets/vehicles/opelcalibradtm-phone-d13c42a7e688.bin",
+    "oldBytes": 704783,
+    "oldSha": "d13c42a7e688f776bc26bf2df4f2094a1e7f2ab4813745929872f9d40cccdbb4",
+    "rawBytes": 951208,
+    "rawSha": "8e51c6cc2453f10b2fd169e5aaff462839665194542e43e5aec7abf0e7cd8d8a",
+    "newFile": "assets/vehicles/opelcalibradtm-phone-944cb780e7f9.bin",
+    "newBytes": 660667,
+    "newSha": "944cb780e7f9321623bc8695bfc6e2e5e3977eb083a6eda0c2c30ee0947991d4",
+    "saving": 44116,
+    "ratio": 0.0714517801933361,
+    "variants": [
+      [
+        "opelcalibradtm",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/opelcalibradtm-phone-944cb780e7f9.bin",
+    "brBytes": 660667,
+    "brSha": "944cb780e7f9321623bc8695bfc6e2e5e3977eb083a6eda0c2c30ee0947991d4",
+    "brSaving": 44116,
+    "brEncodeMs": 2833.0055710000015
+  },
+  {
+    "oldFile": "assets/vehicles/starion-phone-fc530ec258fc.bin",
+    "oldBytes": 1041762,
+    "oldSha": "fc530ec258fca6437fa32459a144ff6ca7f5404d497c32e02fa9615db5b86605",
+    "rawBytes": 1294488,
+    "rawSha": "e33bb95a6118dc1a72c65412253e9b592b0e76a7c5df80b9606c1bf439ab0b37",
+    "newFile": "assets/vehicles/starion-phone-3ec8636b40dc.bin",
+    "newBytes": 962966,
+    "newSha": "3ec8636b40dc55ab3895e7eff6387e6c3c62c2dbef182ed49e18b32d8fb46f44",
+    "saving": 78796,
+    "ratio": 0.09607088759236755,
+    "variants": [
+      [
+        "starion",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/starion-phone-3ec8636b40dc.bin",
+    "brBytes": 962966,
+    "brSha": "3ec8636b40dc55ab3895e7eff6387e6c3c62c2dbef182ed49e18b32d8fb46f44",
+    "brSaving": 78796,
+    "brEncodeMs": 4240.674195
+  },
+  {
+    "oldFile": "assets/vehicles/datsun240z-phone-e1ff7e8bc281.bin",
+    "oldBytes": 1670717,
+    "oldSha": "e1ff7e8bc281ea1e9f307749ae15d5c5dead70f228e78c1b77e8080c8e0c1611",
+    "rawBytes": 1891368,
+    "rawSha": "eca12e06cb8e0a0fe41725c6feb50bf2bd65c775bf1fb42d9cbe405544d811fa",
+    "newFile": "assets/vehicles/datsun240z-phone-9791def808e3.bin",
+    "newBytes": 1522561,
+    "newSha": "9791def808e35a38312b72af2c8d40f2d1ce7016492222d547b7b4e6377705d9",
+    "saving": 148156,
+    "ratio": 0.0990999672595658,
+    "variants": [
+      [
+        "datsun240z",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/datsun240z-phone-9791def808e3.bin",
+    "brBytes": 1522561,
+    "brSha": "9791def808e35a38312b72af2c8d40f2d1ce7016492222d547b7b4e6377705d9",
+    "brSaving": 148156,
+    "brEncodeMs": 4648.440625000003
+  },
+  {
+    "oldFile": "assets/vehicles/bajajpulsar135-phone-593d626e8e02.bin",
+    "oldBytes": 1098663,
+    "oldSha": "593d626e8e02753ff02e8278cf811ecc88ffcd11e16035948e3c8983915d14c2",
+    "rawBytes": 1369960,
+    "rawSha": "25b850f4fadbd3f794a0d5bac6e3d9cac0c00e7cac4ccb57f51a82c2684d42f6",
+    "newFile": "assets/vehicles/bajajpulsar135-phone-f7be9aa682b6.bin",
+    "newBytes": 1041271,
+    "newSha": "f7be9aa682b6f4fb5c71085be53352b3c57bc283de1f093e9ed777c8c1bf8a3a",
+    "saving": 57392,
+    "ratio": 0.060028416356972064,
+    "variants": [
+      [
+        "bajajpulsar135",
+        "phone"
+      ]
+    ],
+    "brFile": "assets/vehicles/bajajpulsar135-phone-f7be9aa682b6.bin",
+    "brBytes": 1041271,
+    "brSha": "f7be9aa682b6f4fb5c71085be53352b3c57bc283de1f093e9ed777c8c1bf8a3a",
+    "brSaving": 57392,
+    "brEncodeMs": 3938.121815999999
+  },
+  {
+    "oldFile": "assets/vehicles/freightliner487-hero-3e0e1fdf6375.bin",
+    "oldBytes": 627198,
+    "oldSha": "3e0e1fdf6375cf637dcd132c48fc912696dbfd1b22abb19a29ccd1770e7aa20d",
+    "rawBytes": 832008,
+    "rawSha": "7168411f53bfe898905d1748ce0a691e2be7283db687828758db5fea35255b9a",
+    "newFile": "assets/vehicles/freightliner487-hero-9b0b0d6895c8.bin",
+    "newBytes": 576283,
+    "newSha": "9b0b0d6895c879239b22e3404644974e1d5d26ec82004cba14631aa6d429884f",
+    "saving": 50915,
+    "ratio": 0.09313645770554116,
+    "variants": [
+      [
+        "freightliner487",
+        "hero"
+      ]
+    ],
+    "brFile": "assets/vehicles/freightliner487-hero-9b0b0d6895c8.bin",
+    "brBytes": 576283,
+    "brSha": "9b0b0d6895c879239b22e3404644974e1d5d26ec82004cba14631aa6d429884f",
+    "brSaving": 50915,
+    "brEncodeMs": 2450.772649000006
+  }
+]

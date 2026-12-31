@@ -68,7 +68,7 @@ const tejaFinish=(()=>{
    lay(k,a,u,w,s,depth+1,[test[0],test[3],test[5]]);lay(k,u,b,v,s,depth+1,[test[3],test[1],test[4]]);lay(k,w,v,c,s,depth+1,[test[5],test[4],test[2]]);lay(k,u,v,w,s,depth+1,[test[3],test[4],test[5]]);return;
   }
   for(const p of [a,b,c])data[k].push(p[0],H(s,p)+specs[k][1],p[1]);
-  stats[k]+=A;samples[k].push([center[0],H(s,center)+specs[k][1],center[1]]);
+  stats[k]+=A;if(collectSamples395){samples[k].push([center[0],H(s,center)+specs[k][1],center[1]]);}else skippedSample395("teja_finish");
  }
  for(const [k,q] of work)for(const tri of T.ShapeUtils.triangulateShape(q.map(p=>new T.Vector2(...p)),[])){
   const P=tri.map(i=>q[i]),B=box(P);

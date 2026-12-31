@@ -1,5 +1,14 @@
+if(mobileLite) await liteYield('Preparando plazas y equipamientos…');
 /* Exterior paving at Wenceslao García. IGN PNOA normalised geometry, no image asset. */
 const puebloPaving=(()=>{
+ if(greenBake363&&['GRN5','GRN6','GRN7','GRN8','GRN9'].includes(globalThis.__RIVAS_GREEN_MANIFEST__.schema)){
+  const records=globalThis.__RIVAS_GREEN_MANIFEST__.records,pub=records.find(r=>r.key==='puebloPaving'),cg=records.find(r=>r.key==='casaGrande');
+  if(!pub||!cg||pub.trees.length!==30||pub.goals.length!==4)throw Error('Pueblo source metadata mismatch');
+  const info=greenStream363.group('puebloPaving',{features:{},axes:pub.axes,crowns:[],curbs:[]},pub.label),casa=greenStream363.group('casaGrande',{features:{},axes:[],crowns:[],curbs:[]},cg.label);
+  const meshes=Object.entries(info.meshes).filter(([k])=>k!=='seto deportivo').map(([,m])=>m);
+  return {meshes,measure:pub.stats,kept:[],axes:pub.axes,trees:pub.trees,fields:pub.fields,practice:pub.practice,pitchSize:pub.pitchSize,neighborhood:pub.neighborhood,sportsApron:pub.sportsApron,sportTrees:pub.sportTrees,greenScreen:pub.greenScreen,goals:pub.goals,goalBars:pub.goalBars,bars:casa.meshes['marcos de portería'],nets:casa.meshes['redes de portería'],terrace:casa.meshes['graderío bajo'],stand:{...cg.stand,cover:casa.meshes['cubierta de grada'],supportMesh:casa.meshes['pilares de grada']}};
+ }
+
  const [E,N,a,b,c,d]=CITYWIDE.georef,det=a*d-b*c;
  const img=(x,y)=>{const u=455728+x/6-E,v=4464380-y/6-N;return [(u*d-v*c)/det,(v*a-u*b)/det];};
  const apron=[[471,374],[496,375],[519,382],[542,378],[561,376],[586,366],[603,365],[606,369],[592,383],[566,393],[546,398],[528,408],[506,421],[489,426],[481,409]].map(p=>img(...p));
@@ -80,7 +89,7 @@ const puebloPaving=(()=>{
  const drive=/^(primary|secondary|tertiary|residential|unclassified|living_street|service|motorway|.*_link)$/;
  const area=[2271,2750,2497,3068],lanes=[],walks=[];
  for(const [q,w,k] of D.r)for(let j=1;j<q.length;j++){
-  const r=[q[j-1],q[j]];if(!surveyOverlap(area,surveyBounds(r)))continue;
+  const r=[q[j-1],q[j]];if(!surveyIntersects783(area,r))continue;
   if(drive.test(k))lanes.push([r,w*.5+.20]);
   else if(/^(footway|pedestrian|path|steps|cycleway)$/.test(k))walks.push([r,w*.5+.25]);
  }
@@ -123,7 +132,7 @@ const puebloPaving=(()=>{
  }
  const colors={acceso:0xa6a7a5,aceras:0xb4bbb7,estacionamiento:0xa37e71,verde:0x7d895e,cesped:0x426950,lineas:0xd9e1d3,barrioRojo:0x9b6b5b,barrioVerde:0x879785,barrioMarcas:0xc2b7ab,gradaPavimento:0xa8a497};
  for(const [name,polys] of Object.entries(groups)){
-  const verts=[],lift=({acceso:.077,aceras:.105,estacionamiento:.062,verde:.048,cesped:.061,lineas:.085,barrioRojo:.060,barrioVerde:.060,barrioMarcas:.084,gradaPavimento:.081})[name];
+  const verts=meshWriteArray(),lift=({acceso:.077,aceras:.105,estacionamiento:.062,verde:.048,cesped:.061,lineas:.085,barrioRojo:.060,barrioVerde:.060,barrioMarcas:.084,gradaPavimento:.081})[name];
   let m2=0;
   function paint(a,b,c,level,t){
    const g=[(a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3],u=mix(a,b),v=mix(b,c),w=mix(c,a);
@@ -140,7 +149,7 @@ const puebloPaving=(()=>{
    const p=[a,b,c].map(k=>[k[0],ay+(by-ay)*cross(A,k,C)/t.D+(cy-ay)*cross(A,B,k)/t.D+lift,k[1]]);
    if(cross(a,b,c)>0)verts.push(...p[0],...p[2],...p[1]);
    else verts.push(...p[0],...p[1],...p[2]);
-   m2+=area;kept.push({name,x:g[0],z:g[1],y:p.reduce((s,q)=>s+q[1]/3,0)});
+   m2+=area;if(collectSamples395){kept.push({name,x:g[0],z:g[1],y:p.reduce((s,q)=>s+q[1]/3,0)});}else skippedSample395("pavimento-pueblo");
   }
   for(const q of polys)for(const indices of T.ShapeUtils.triangulateShape(q.map(([x,z])=>new T.Vector2(x,z)),[])){
    const r=indices.map(i=>q[i]);
@@ -149,7 +158,7 @@ const puebloPaving=(()=>{
     for(let i=1;i<polygon.length-1;i++)paint(polygon[0],polygon[i],polygon[i+1],5,t);
    }
   }
-  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.computeVertexNormals();
+  const geo=new T.BufferGeometry();geo.setAttribute('position',positionAttribute(verts));geo.computeVertexNormals();
   const mat=new T.MeshStandardMaterial({color:colors[name],roughness:.98,side:T.DoubleSide});
   const finish=name==='verde'||name==='cesped'?'gravel':(name==='lineas'||name.startsWith('barrio'))?null:'pavers';if(finish){mat.onBeforeCompile=makeRoadFinish(finish);mat.customProgramCacheKey=()=> 'pueblo-'+finish;}
   const mesh=new T.Mesh(geo,mat);mesh.name='Metro Pueblo · '+name;mesh.receiveShadow=true;scene.add(mesh);meshes.push(mesh);measure[name]=m2;
@@ -330,7 +339,7 @@ const puebloPaving=(()=>{
    const base=q.map(p=>vertex(p,heightAt(...p)+.024));
    face(top[0],top[1],top[2],top[3]);
    for(let i=0;i<4;i++){const j=(i+1)%4;face(top[i],base[i],base[j],top[j]);}
-   terraceQA.push({mid,rise,top});
+   if(collectSamples395){terraceQA.push({mid,rise,top});}else skippedSample395("pavimento-pueblo");
   }
  }
  const terraceGeometry=new T.BufferGeometry();

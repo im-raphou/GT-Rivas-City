@@ -1,0 +1,5 @@
+# 0.584 — Vegetación pública
+- 44 nuevas copas representativas contrastadas con ortofotografía PNOA (IGN / CC BY 4.0) y límites de parques OSM (ODbL): Bellavista (18), Barca Vieja (9), San Isidro (8), Lago H2Ocio (5) y del Recuerdo (4); 31 árboles y 13 arbustos.
+- Se revisaron 122 detecciones iniciales; se descartaron sombras, superficies planas, setos continuos, posiciones ambiguas y candidatas demasiado próximas a las 245 copas ya configuradas para Bellavista. De 54 candidatas finales se excluyeron otras 10 en el motor por superficie/vegetación preexistente. No se asignan especies exactas.
+- Las 44 plantas se verificaron en ejecución, con 16 grupos y 30 mallas instanciadas, terreno de contacto exacto (diferencia máxima 7,1e-15 m), sin puntos inseguros ni cambios a las 16.044 colisiones. Todos los anteriores 516 registros de malla vegetal y 179 grupos se conservan idénticos. No se incluyen ortofotos crudas.
+- Regresiones normales Chrome/WebKit superadas; iPhone físico y Brave físico no comprobados.

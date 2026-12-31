@@ -22,6 +22,7 @@ async function readDataset(name) {
 (async () => {
   const button = document.querySelector('#enter');
   button.disabled = true;
+  document.querySelector('#enterDrive').disabled = true;
   try {
     let commerce;
     [D, RELIEF, CITYWIDE, URBAN_COVER, EXPANSION, ELEVATION, TRAFFIC, commerce, URBAN_PLOTS] =
@@ -34,9 +35,10 @@ async function readDataset(name) {
     D.r.push(...EXPANSION.r);
     bootStage('Preparando calles y edificios…');
     await waitForBootPaint();
-    loadGame(commerce);
+    await loadGame(commerce);
     if(typeof window.rivasStatus!=='function')throw new Error('No se pudo iniciar WebGL');
     button.disabled = false;
+    document.querySelector('#enterDrive').disabled = false;
     document.querySelector('#bootStatus').hidden=true;
     performance.mark('rivas-ready');
   } catch (error) {

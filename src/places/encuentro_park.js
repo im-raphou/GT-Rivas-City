@@ -2,6 +2,12 @@
    OpenStreetMap; surface layout and canopy samples interpreted from IGN PNOA.
    This pass fills gaps between paths already surfaced in naranjo_ground.js. */
 const encuentroPark=(()=>{
+ if(publicPlaces400){
+  const r=globalThis.__RIVAS_GREEN_MANIFEST__.records.find(r=>r.key==='encuentro400');
+  const g=greenStream363.group('encuentro400',{features:[]},'Encuentro · ');
+  return {...r.detail,trees:g.trees,meshes:g.meshes};
+ }
+
  const routes=[
   [151,1.10,1,'paseo-a-plaza'],[1424,1.00,0,'hacia-ensenanza'],
   [261,1.03,0,'curva-oeste'],[262,1.08,0,'ramal-alto'],
@@ -22,7 +28,7 @@ const encuentroPark=(()=>{
   }return Math.sqrt(L);
  }
  const inSolid=surveyFootprints(solids),onRoute=surveyWayMask(routing.map(([q,w])=>[q,w*.5+.16]));
- const hard=p=>curbGrid.carriageway(...p)||!!curbGrid.rise(...p)||outsideCut(...p)||onRoute(...p);
+ const hard=p=>curbGrid.surfaceBlocked(...p)||outsideCut(...p)||onRoute(...p);
  const clear=p=>local(p)&&!hard(p)&&!inSolid(...p);
  const surfaces=[
   ['glorieta-inferior',[[-135.99,-499.23],[-125.71,-505.64],[-114.67,-498.03],[-111.63,-490.71],[-117.91,-483.32],[-125.94,-488.95]]],

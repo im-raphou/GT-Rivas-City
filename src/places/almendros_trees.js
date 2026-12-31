@@ -17,7 +17,7 @@ const almendrosTrees=(()=>{
  }
  const clearance=(x,z,path)=>Math.min(Infinity,...roads.filter(([,_,c])=>isPath(c)===path).map(([q,w,c])=>distance(x,z,q)-w*.5-(path?.26:c==='service'?.31:1.55)));
  const allowed=(x,z,rad)=>clearance(x,z,false)>rad&&clearance(x,z,true)>rad&&
-  !curbGrid.carriageway(x,z)&&!curbGrid.rise(x,z)&&!bld.some(([q])=>fundInside(x,z,q)||distance(x,z,[...q,q[0]])<rad+.32);
+  !curbGrid.surfaceBlocked(x,z)&&!bld.some(([q])=>fundInside(x,z,q)||distance(x,z,[...q,q[0]])<rad+.32);
  const batches=[[],[],[]],out=[];
  let excluded=0;
  for(const [x,z,h,type] of candidates){

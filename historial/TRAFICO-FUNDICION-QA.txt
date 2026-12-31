@@ -1,0 +1,33 @@
+RIVAS / SECTOR 01 · PARCHE DE TRÁFICO FUNDICIÓN
+Base: build de trabajo nocturno Rivas v36. Cambios del parche:
+  data/traffic.json: 8 NPC en un circuito de 641,9 m. No entran al parking.
+  src/driving/ambient_traffic.js: acepta un recuento acotado por circuito;
+  no cambia los cuatro circuitos previos, ni tráfico de la A-3, ni la guía.
+
+Calle de la Madera → calle del Electrodo → calle de la Carretilla →
+calle de la Fundición. Comparte 88,5 m de Fundición con el itinerario
+guiado hacia el centro comercial. Circuito en superficie; no se añadieron
+conectores, atajos ni sentidos inventados.
+
+Fuentes de geometría © colaboradores de OpenStreetMap (ODbL 1.0).
+https://www.openstreetmap.org/copyright/es
+https://www.openstreetmap.org/way/32683576 (Madera, sentido único)
+https://www.openstreetmap.org/way/195443018 (Electrodo, doble sentido)
+https://www.openstreetmap.org/way/30111486 (Carretilla, sentido único)
+https://www.openstreetmap.org/way/894686340 (Fundición, doble sentido)
+El auditor qa_fundicion_osm.py espera los extractos API 0.6 de estos recortes:
+https://api.openstreetmap.org/api/0.6/map?bbox=-3.5500,40.35365,-3.54485,40.35755
+https://api.openstreetmap.org/api/0.6/map?bbox=-3.5464,40.3520,-3.5419,40.3575
+No se redistribuyen los XML brutos nacionales/OSM ni los metadatos de ediciones.
+
+QA de navegador: en raíz del proyecto construir offline
+python build_html.py --salida Rivas_Fundicion_Traffic_QA.html
+y usar Node con Playwright y Chromium (ver qa_fundicion.cjs).
+El archivo HTML de QA instrumentado se genera y se borra al salir.
+Se usó la entrada «Entrar en Rivas» de la compilación offline real.
+641,9 m muestreados cada 0,33 m, sin conflicto de terreno, obstáculos,
+parking, guardarraíles o vía de metro en superficie.
+NPC en movimiento a 5,65 m (4,55 m/s), frenó y respetó un hueco de
+5,25 m sin solaparse con el jugador. Reanudó su marcha a 4,81 m/s.
+Contacto positivo a cota igual, cero a ±3,5 m.
+No se afirma cobertura continua de tráfico en los 2,46 km completos.

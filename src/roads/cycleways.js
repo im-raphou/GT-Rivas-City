@@ -8,12 +8,29 @@ function makeCycleway(name, anchors, bounds, rangeX, width=2.1) {
  const types=new Set(['motorway','primary','secondary','tertiary','unclassified','residential','service','living_street','tertiary_link','motorway_link','primary_link','secondary_link']);
  const roads=D.r.filter(([q,w,c])=>types.has(c)&&q.some(([x,z])=>x>lo-120&&x<hi+120&&z>near-150&&z<far+150));
  const buildings=D.b.map(b=>b[0]).filter(q=>q.some(([x,z])=>x>lo-25&&x<hi+25&&z>near-25&&z<far+25));
- const hits=(x,z,q,r)=>q.slice(1).some(([b,c],i)=>{
-  const [a,d]=q[i],u=b-a,v=c-d,t=clampN(((x-a)*u+(z-d)*v)/(u*u+v*v||1),0,1);
-  return (x-a-u*t)**2+(z-d-v*t)**2<r*r;
- });
- const ok=([x,z])=>z>=near&&z<=far&&(!rangeX||(x>=rangeX[0]&&x<=rangeX[1]))&&!curbGrid.carriageway(x,z)&&!curbGrid.rise(x,z)&&
-  !roads.some(([q,w])=>hits(x,z,q,w*.5+.35))&&!buildings.some(q=>fundInside(x,z,q)||hits(x,z,[...q,q[0]],.12));
+// Deterministic segment cache: no temporary sliced/closed paths per sample.
+const segments549=(q,closed,r)=>{
+ const o=[];for(let i=1;i<q.length+(closed?1:0);i++){
+  const [a,d]=q[i-1],[b,c]=q[i%q.length],u=b-a,v=c-d;
+  o.push([a,d,u,v,u*u+v*v||1,Math.min(a,b)-r-1e-8,Math.min(d,c)-r-1e-8,Math.max(a,b)+r+1e-8,Math.max(d,c)+r+1e-8]);
+ }return {segments:o,r2:r*r};
+};
+const roadSeg549=roads.map(([q,w])=>segments549(q,false,w*.5+.35));
+const buildingSeg549=buildings.map(q=>segments549(q,true,.12));
+const hits549=(x,z,{segments,r2})=>{
+ for(const [a,d,u,v,len,l,t0,r,b] of segments){
+  if(x<l||x>r||z<t0||z>b)continue;
+  const t=clampN(((x-a)*u+(z-d)*v)/len,0,1);
+  if((x-a-u*t)**2+(z-d-v*t)**2<r2)return true;
+ }return false;
+};
+ // Conservative broad phase: retain the exact existing geometric predicates.
+ const roadGrid595=surveyGrid(24),buildingGrid595=surveyGrid(24);
+ for(const row of roadSeg549)for(const e of row.segments)roadGrid595.add([e[5],e[6],e[7],e[8]],{e,r2:row.r2});
+ for(let i=0;i<buildings.length;i++){const q=buildings[i],B=surveyBounds(q),margin=.12000001;buildingGrid595.add([B[0]-margin,B[1]-margin,B[2]+margin,B[3]+margin],i);}
+ const roadHit595=(x,z)=>{for(const {e,r2} of roadGrid595.at(x,z)){const [a,d,u,v,len,l,t0,r,b]=e;if(x<l||x>r||z<t0||z>b)continue;const t=clampN(((x-a)*u+(z-d)*v)/len,0,1);if((x-a-u*t)**2+(z-d-v*t)**2<r2)return true;}return false;};
+ const buildingHit595=(x,z)=>{for(const i of buildingGrid595.at(x,z))if(fundInside(x,z,buildings[i])||hits549(x,z,buildingSeg549[i]))return true;return false;};
+ const ok=([x,z])=>z>=near&&z<=far&&(!rangeX||(x>=rangeX[0]&&x<=rangeX[1]))&&!curbGrid.surfaceBlocked(x,z)&&!roadHit595(x,z)&&!buildingHit595(x,z);
  const verts=[[],[]],samples=[];let metres=0,along=0;
  function draw(k,ends){
   for(const p of [ends[0],ends[1],ends[2],ends[0],ends[2],ends[3]]){
@@ -109,13 +126,13 @@ const levanteCycleway=(()=>{
   }
   return NaN;
  }
- function safe([x,z]){
-  if(curbGrid.carriageway(x,z)||buildings.some(q=>fundInside(x,z,q)))return false;
-  return !roads.some(([q,w])=>q.slice(1).some(([X,Z],i)=>{
-   const [u,v]=q[i],dx=X-u,dz=Z-v,s=clampN(((x-u)*dx+(z-v)*dz)/(dx*dx+dz*dz||1),0,1);
-   return (x-u-dx*s)**2+(z-v-dz*s)**2<(w*.5+.075)**2;
-  }));
- }
+ const fast391=mobileLite&&mobileStream&&globalThis.__RIVAS_QUERY_BASELINE391__!==true,verify391=fast391&&globalThis.__RIVAS_QUERY_PROOF391__===true,grid391=new Map(),cell391=32,stats391={queries:0,candidates:0,baselineCandidates:0,checked:0,segments:0};
+ if(fast391){for(const [q,w] of roads)for(let i=1;i<q.length;i++){const [u,v]=q[i-1],[X,Z]=q[i],dx=X-u,dz=Z-v,rad=w*.5+.075,margin=rad+1e-6,o={u,v,dx,dz,den:dx*dx+dz*dz||1,r2:rad**2};stats391.segments++;for(let a=Math.floor((Math.min(u,X)-margin)/cell391);a<=Math.floor((Math.max(u,X)+margin)/cell391);a++)for(let b=Math.floor((Math.min(v,Z)-margin)/cell391);b<=Math.floor((Math.max(v,Z)+margin)/cell391);b++){const k=a+':'+b;if(!grid391.has(k))grid391.set(k,[]);grid391.get(k).push(o);}}}
+ function originalRoad391(x,z){return roads.some(([q,w])=>q.slice(1).some(([X,Z],i)=>{const [u,v]=q[i],dx=X-u,dz=Z-v,s=clampN(((x-u)*dx+(z-v)*dz)/(dx*dx+dz*dz||1),0,1);return (x-u-dx*s)**2+(z-v-dz*s)**2<(w*.5+.075)**2;}));}
+ function indexedRoad391(x,z){stats391.queries++;stats391.baselineCandidates+=stats391.segments;const rows=grid391.get(Math.floor(x/cell391)+':'+Math.floor(z/cell391))||[];const result=rows.some(({u,v,dx,dz,den,r2})=>{stats391.candidates++;const s=clampN(((x-u)*dx+(z-v)*dz)/den,0,1);return (x-u-dx*s)**2+(z-v-dz*s)**2<r2;});if(verify391){stats391.checked++;if(result!==originalRoad391(x,z))throw Error('Levante road query differs');}return result;}
+ const buildingRows391=fast391?buildings.map(q=>{const x=q.map(p=>p[0]),z=q.map(p=>p[1]);return {q,l:Math.min(...x)-1e-6,r:Math.max(...x)+1e-6,t:Math.min(...z)-1e-6,b:Math.max(...z)+1e-6};}):[];
+ function safe([x,z]){if(curbGrid.carriageway(x,z))return false;const blocked=fast391?buildingRows391.some(o=>x>=o.l&&x<=o.r&&z>=o.t&&z<=o.b&&fundInside(x,z,o.q)):buildings.some(q=>fundInside(x,z,q));if(verify391&&blocked!==buildings.some(q=>fundInside(x,z,q)))throw Error('Levante building query differs');if(blocked)return false;return !(fast391?indexedRoad391(x,z):originalRoad391(x,z));}
+
  // The desktop terrain triangles do not always match the height sampler.
  // Index only the neighbourhood and use the rendered terrain for this visual surface.
  const cell=8,bins=new Map();
@@ -146,7 +163,7 @@ const levanteCycleway=(()=>{
  const surface=(k,points,dy)=>{for(const n of [0,1,2,0,2,3]){
   const [x,z]=points[n];v[k].push(x,floorAt(x,z)+dy[n],z);
  }};
- for(const [index,[z0,z1]] of [[1437,1634],[1665,1964]].entries()){
+ performance.mark("queries391-levante-start");for(const [index,[z0,z1]] of [[1437,1634],[1665,1964]].entries()){
   const [A,B]=axes[index],at=z=>[(xAt(A,z)+xAt(B,z))*.5,z],samplesLocal=[];let d=0,rejected=0;
   const widths=[1.04,.98,.92,.86,.80,.74,.68,.62,.56],row=z=>{
    const p=at(z),a=at(Math.max(z0,z-.40)),b=at(Math.min(z1,z+.40)),x=b[0]-a[0],Z=b[1]-a[1],l=Math.hypot(x,Z);
@@ -166,6 +183,7 @@ const levanteCycleway=(()=>{
   }
   runs.push({metres:+d.toFixed(2),samples:samplesLocal,rejected,limits:[z0,z1]});
  }
+ performance.mark("queries391-levante-end");if(mobileStream)globalThis.__RIVAS_LEVANTE391__=stats391;
  const mats=[0x575958,0xb5b0a5,0xe4ddca],names=['asphalt','kerbs','line'];
  v.forEach((a,i)=>{if(!a.length)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));g.computeVertexNormals();
   const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color:mats[i],roughness:.96,side:T.DoubleSide}));

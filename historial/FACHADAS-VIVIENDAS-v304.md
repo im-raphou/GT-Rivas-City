@@ -1,0 +1,5 @@
+# 0.304 – Fachadas de viviendas unifamiliares
+
+16 edificios explícitamente clasificados como `building=house` en los datos públicos de OpenStreetMap se representan como viviendas, no bloques de apartamentos. Las calles comprobadas son Rosa Chacel, Ángel González y Jorge Guillén. La revisión de cubiertas con PNOA se utilizó para descartar falsas inferencias. Se conservan huellas existentes, número de plantas, alturas, tejados y colisiones. Se elimina el dibujo de 259 detalles genéricos de bloque, no de elementos reales medidos. Los huecos y materiales de fachada siguen siendo representativos, no un levantamiento exacto.
+
+Pruebas: 76/76 rayos de fachada en ambas ediciones, 16/16 edificios con el estilo corregido, hashes de geometría/tejados y transformaciones ajenas exactos, regresiones previas de cubiertas/jardines/parcelas/aceras/pasos/conducción exactas. Transporte móvil comprobado y control táctil funcional. Fuente cartográfica OSM (ODbL) e IGN/PNOA (CC BY 4.0). No se incluyen imágenes de referencia descargadas ni datos de propietarios.

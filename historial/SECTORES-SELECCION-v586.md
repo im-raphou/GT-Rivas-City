@@ -1,0 +1,5 @@
+# 0.586 — Selección exacta de sectores visuales
+- Nueve transmisiones de geometría (edificios, calzadas, vegetación/suelo público, relieve, suelo urbano, calles, rotondas, A-3 y fachadas) comprueban primero la separación en los dos ejes antes de calcular la distancia euclídea. Se conservan radios de arranque, histéresis, prioridades, orden de desempate y presupuestos.
+- 41,570 consultas reproducibles sobre 2,014 registros de los manifiestos reales, incluidas fronteras: mismos candidatos, distancias, orden y selección dentro de presupuesto. Suma de medianas del cálculo aislado 1140.08 → 411.57 ms (63.9% menos tiempo). No es una medición del tiempo de carga ni de FPS del juego completo.
+- No se cambia ninguna geometría, colisión, mapa, ruta ni modelo: todos los archivos de recursos y el índice mundial comprimido son byte a byte idénticos.
+- Comparación en navegador durante una ruta real: 63 selecciones, 14.098 registros examinados y 342 candidatos; cero diferencias y las 16.044 colisiones intactas.

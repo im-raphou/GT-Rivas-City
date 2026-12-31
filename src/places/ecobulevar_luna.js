@@ -2,6 +2,11 @@
    Malasaña. Digitized from IGN PNOA, crop origin 280,410 in a 1935×2085
    GetMap with EPSG:25830 bbox 453360,4468760,454650,4470150. */
 const lunaBoulevard=(()=>{
+ if(publicCorridors401){
+  const r=globalThis.__RIVAS_GREEN_MANIFEST__.records.find(r=>r.key==='lunaBoulevard401'),g=greenStream363.group('lunaBoulevard401',{features:[]},'La Luna · Ecobulevar · ');
+  return {...r.detail,bounds:r.bounds,stats:r.stats,samples:{},trees:g.trees,meshes:g.meshes};
+ }
+
  const [E,N,a,b,c,d]=CITYWIDE.georef,det=a*d-b*c;
  const loc=([u,v])=>{const x=453360+(u+280)/1.5-E,z=4470150-(v+410)/1.5-N;return [(x*d-z*c)/det,(z*a-x*b)/det];};
  const patches=[
@@ -64,7 +69,7 @@ const lunaBoulevard=(()=>{
  }
  const specs={pavement:[0xa9a08c,.126],green:[0x67734b,.237],square:[0xb6b0a7,.205],play:[0x947d79,.218]};
  const stats={},meshes={},samples={},data={};
- for(const k of Object.keys(specs)){stats[k]=0;samples[k]=[];data[k]=[];}
+ for(const k of Object.keys(specs)){stats[k]=0;samples[k]=[];data[k]=meshWriteArray();}
  const mid=(a,b)=>[(a[0]+b[0])*.5,(a[1]+b[1])*.5];
  function lay(k,a,b,c,s,depth=0,known=null){
   const A=Math.abs(cross(a,b,c))*.5;if(A<1e-6)return;
@@ -75,7 +80,7 @@ const lunaBoulevard=(()=>{
    lay(k,a,u,w,s,depth+1,[test[0],test[3],test[5]]);lay(k,u,b,v,s,depth+1,[test[3],test[1],test[4]]);lay(k,w,v,c,s,depth+1,[test[5],test[4],test[2]]);lay(k,u,v,w,s,depth+1,[test[3],test[4],test[5]]);return;
   }
   for(const p of [a,b,c])data[k].push(p[0],H(s,p)+specs[k][1],p[1]);
-  stats[k]+=A;samples[k].push([center[0],H(s,center)+specs[k][1],center[1]]);
+  stats[k]+=A;if(collectSamples395){samples[k].push([center[0],H(s,center)+specs[k][1],center[1]]);}else skippedSample395("ecobulevar_luna");
  }
  for(const [k,q] of work)for(const tri of T.ShapeUtils.triangulateShape(q.map(p=>new T.Vector2(...p)),[])){
   const P=tri.map(i=>q[i]),B=box(P);
@@ -86,7 +91,7 @@ const lunaBoulevard=(()=>{
   }
  }
  for(const [k,P] of Object.entries(data)){
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.computeVertexNormals();
+  const g=new T.BufferGeometry();g.setAttribute('position',positionAttribute(P));g.computeVertexNormals();
   const m=new T.MeshStandardMaterial({color:specs[k][0],side:T.DoubleSide,roughness:.98});
   m.onBeforeCompile=makeRoadFinish(k==='pavement'||k==='square'?'pavers':'granular');m.customProgramCacheKey=()=> 'luna91-'+k;
   const ob=new T.Mesh(g,m);ob.name='La Luna · Ecobulevar · '+k;ob.receiveShadow=true;scene.add(ob);meshes[k]=ob;

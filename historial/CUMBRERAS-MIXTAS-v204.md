@@ -1,0 +1,3 @@
+# 0.204 · Cubiertas de Levante y sector central
+215 viviendas con cumbreras visibles (123 en expansión y 92 en núcleo), manteniendo huellas y colisiones. Lago Como, Lago Constanza, Campillo de San Isidro, Miguel Gila, Plaza de la Jara, Azalea, Caballero Bonald, Canela, Lavanda y Vázquez Montalbán. Tres marcos IGN PNOA (456000-4464600,454200-4467000,455400-4466400). Las pendientes son estimadas; la fachada aún no es una réplica.
+Ambas ediciones: 4.034/4.034 rayos nuevos de altura/color en expansión y 1.890/1.890 núcleo, 590/590 cierres de faldones, 11.756/11.756 rayos de tejados inclinados anteriores. Cero colisiones distintas. 7.982/15.493 estructuras con ajustes específicos (51,52% del inventario del modelo, no beta terminada).

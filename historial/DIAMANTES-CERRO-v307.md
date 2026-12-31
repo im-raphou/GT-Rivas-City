@@ -1,0 +1,7 @@
+# 0.307 – Campos exteriores de béisbol y sófbol del Cerro del Telégrafo
+
+Dos superficies diferenciadas por contorno y acabados vistos en ortofoto: césped, arena o tierra clara, arcilla roja, diamante de césped interior y manchas claras visibles. Trazado representativo derivado de IGN PNOA, fotograma 453600-4467000, CC BY 4.0, consultado el 24/12/2026. La [referencia municipal](https://www.rivasciudad.es/noticias/deporte/2021/06/13/rivas-acoge-el-campeonato-de-espana-sub-18-de-sofbol/862600161774/) confirma los dos campos deportivos. No se afirma un plano de líneas reglamentarias ni acceso exacto. No se modifican el relieve de conducción, entradas, cerramientos, rutas ni colisiones.
+
+Se retiran 15 estimaciones de árboles que estaban falsamente dentro de la superficie abierta, detectadas por comparación con PNOA. No se elimina ningún árbol mapeado explícitamente; dos casos en el borde se conservan. Se preservan las matrices y colores de todos los demás árboles, así como sus índices y las guardas de colocación previas.
+
+Pruebas PC/móvil: muestras por triángulo de posición en fuente, terreno, guardas de carretera/acera/parcelas/edificios, rayos de soporte sin fallos. Todo el resto de la escena, relieve, contacto y colisiones con hashes idénticos. Regresiones previas de cubiertas/jardines/parcelas/aceras/pasos/conducción exactas. Transporte móvil comprobado, control táctil funcional. No se incluyen imágenes descargadas de referencia.

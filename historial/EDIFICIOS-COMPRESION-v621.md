@@ -1,0 +1,2 @@
+# v0.621 — Compresión sin pérdidas de geometría lejana
+91 paquetes BLD1 de edificios alejados pasan de GZIP a Brotli a través del Worker WASM/nativo existente, con límite de 2 MiB por recurso, verificación de huella comprimida y de datos descomprimidos. Geometría, materiales, coordenadas, alturas, colisionadores y atributos no se modifican. Ahorro de 1.392.120 bytes en recursos. Se conserva GZIP para los restantes, en particular los inmediatos al punto inicial.

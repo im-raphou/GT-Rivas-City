@@ -1,0 +1,3 @@
+# 0.201 · Cubiertas de cuatro aguas
+127 viviendas de nueve conjuntos visibles en dos ortofotos PNOA (454200-4468800 y 454800-4469400). Calle de Alicante, Barcelona, Santander, Coruña, Bilbao, San Sebastián, Avenida de los Almendros y Picos de Urbión. Se modelan cuatro planos de teja recortados a cada huella original. Pendientes estimadas; la fachada aún no es una réplica.
+Las pruebas iniciales detectaron diferencias de centímetros por redondeo de vectores: se recalculan las extensiones del rectángulo a partir de la huella exacta en ejecución. En ambas ediciones 7.758/7.758 rayos nuevos y 3.696/3.696 de 162 cubiertas anteriores correctos, cuatro faldones por cubierta, cero colisiones distintas. El eje de Sanidad recibe un tono de suelo más seco y representativo.

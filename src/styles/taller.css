@@ -137,3 +137,23 @@ body.cinema #vehicleSwitches,body.tuning #vehicleSwitches,body:has(.map.large) #
 @media (max-height:550px){#grimeyStage:not([hidden]){bottom:15vh;right:calc(4.8vw + 68px)}}
 
 #bootStatus:not([hidden]){display:block;color:#ecd9ae;margin:.8rem 0 .45rem;font-size:.88rem}.start-actions button:disabled{opacity:.55;cursor:wait}
+
+.fleet-filter{display:flex;gap:.45rem;margin:.5rem 0}.fleet-filter input,.fleet-filter select{min-width:0;background:#18231f;border:1px solid #536359;color:#f5e8d0;padding:.48rem;border-radius:.35rem;font:inherit}.fleet-filter input{flex:1}.fleet-filter select{max-width:45%}.vehicle-fleet button[hidden]{display:none!important}
+
+.garage-view-controls{display:flex;flex-wrap:wrap;gap:.32rem;margin:.5rem 0}.garage-view-controls button{flex:1;min-width:3.6rem;font-size:.82rem}#garageDoorPreview:disabled{opacity:.42}
+
+#garagePanel .vehicle-fleet{max-height:min(31vh,270px);overflow-y:auto;overscroll-behavior:contain;padding-right:3px;scrollbar-color:#506d5c #18231f}
+
+#garagePanel .fleet-hits{display:block;color:#a6b8ad;font-size:12px;margin:.2rem 0 .4rem}#garageFavorite[aria-pressed="true"]{color:#f4c968;border-color:#a98341}
+
+#garageCredits{display:block;color:#a6b8ad;font-size:12px;margin:.45rem 0;text-decoration:underline}
+
+#carDoor[hidden],#carDoorRearLeft[hidden],#carDoorRearRight[hidden]{display:none!important}
+
+#carBeacon[hidden]{display:none!important}
+
+.garage-color-custom{display:flex;align-items:center;gap:.45rem;margin:.3rem .1rem;color:#dce7dc;font-size:.81rem}.garage-color-custom input[type=color]{width:2.55rem;height:1.75rem;background:#18231f;border:1px solid #536359;border-radius:.3rem;padding:.1rem}
+
+#carUtility[hidden]{display:none!important}
+
+#garagePanel .fleet-sort{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 4px}#garagePanel .fleet-sort button{font-size:11px;min-height:26px;padding:3px 7px;margin:0}#garagePanel .fleet-sort button[aria-pressed="true"]{color:#f4c968;border-color:#a98341}

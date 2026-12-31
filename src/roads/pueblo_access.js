@@ -88,5 +88,5 @@ const puebloLevels=(()=>{
   const material=new T.MeshStandardMaterial({color:c,side:T.DoubleSide,roughness:.93,emissive:k==='light'?0xb59e69:0x000000,emissiveIntensity:k==='light'?.85:0});
   const m=new T.Mesh(g,material);m.name='PK19 '+k;m.receiveShadow=true;m.castShadow=k==='wall'||k==='roof';scene.add(m);
  }
- return {id:r.id,r,at,entry,ownsGround,glsl,audit:{osm:r.osm,actualSpanM:Math.round((r.end-r.start)*100)/100,modeledClearanceM:Math.round(clearance*100)/100,totalApproachesM:Math.round(r.total*100)/100,mouthW,mouthE}};
+ return {id:r.id,r,at,entry,ownsGround,glsl,shaderCuts367:cut.map(q=>q.map(v=>Number(v.toFixed(5)))),audit:{osm:r.osm,actualSpanM:Math.round((r.end-r.start)*100)/100,modeledClearanceM:Math.round(clearance*100)/100,totalApproachesM:Math.round(r.total*100)/100,mouthW,mouthE}};
 })();

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import struct
 
 ROOT = Path(__file__).resolve().parent
 MARKER = re.compile(r'/\*([A-Z][A-Z0-9_]*)\*/')
@@ -27,14 +28,28 @@ def b64_bytes(payload):
     return base64.b64encode(payload).decode('ascii')
 
 
-def encode_plot_data():
+def encode_plot_data(raw_mobile=False):
     """Exact millimetre geometry, shared vertices and delta/varint encoding."""
     source = json.loads(read('data/urban_plots.json'))
     quantize = lambda p: tuple(round(x * 1000) for x in p)
     pts = {quantize(p) for plot in source['plots'] for ring in plot for p in ring}
     pts.update(quantize(p) for _, x, z, u, v in source['edges'] for p in [(x, z), (u, v)])
     # Spatial bins keep consecutive differences short, without changing layout order.
-    pts = sorted(pts, key=lambda p: (p[0]//8000, p[1]//8000, p))
+    if raw_mobile:
+        # First use in original ring/edge traversal order, not a change to any
+        # ring or edge. PLT4 also predicts the first index from the last ring.
+        order = {}
+        for plot in source['plots']:
+            for ring in plot:
+                for point in ring:
+                    order.setdefault(quantize(point), None)
+        for _, x, z, u, v in source['edges']:
+            order.setdefault(quantize((x,z)), None)
+            order.setdefault(quantize((u,v)), None)
+        assert set(order) == pts
+        pts = list(order)
+    else:
+        pts = sorted(pts, key=lambda p: (p[0]//8000, p[1]//8000, p))
     ids = {p: i for i, p in enumerate(pts)}
     data = bytearray()
 
@@ -53,19 +68,94 @@ def encode_plot_data():
         signed(x-x0); signed(z-z0)
         x0, z0 = x, z
     varint(len(source['plots']))
+    ringStart = 0
     for plot in source['plots']:
         varint(len(plot))
         for ring in plot:
             varint(len(ring))
-            j = 0
-            for point in ring:
+            j = ringStart if raw_mobile else 0
+            for k, point in enumerate(ring):
                 n = ids[quantize(point)]
                 signed(n-j); j = n
+                if k == 0: ringStart = n
     varint(len(source['edges']))
+    prior=0
     for shared, x, z, u, v in source['edges']:
         a,b = ids[quantize((x,z))], ids[quantize((u,v))]
-        varint(2*a+shared); signed(b-a)
+        if raw_mobile:
+            signed(a-prior)
+            delta=b-a
+            varint(2*(2*delta if delta>=0 else -2*delta-1)+shared)
+            prior=a
+        else:
+            varint(2*a+shared); signed(b-a)
+    if raw_mobile:
+        # PLT4 keeps the PLT3 edge deltas and predicts ring starts.
+        return b'PLT4'+data
     return json.dumps({'version':2,'coordinates':b64_bytes(data)},separators=(',',':')).encode()
+
+
+def encode_relief_mobile():
+    """Exact centimetre samples: planar predictor, zigzag, varint. RLF1."""
+    relief = json.loads(read('data/relief.json'))
+    data = relief['data']
+    w, h = relief['cols'], relief['rows']
+    if type(w) is not int or type(h) is not int or not (0 < w*h <= 8_000_000 and w > 0 and h > 0) or len(data) != w*h:
+        raise ValueError('Dimensiones de relieve inválidas')
+    if not all(type(v) is int and -2**31 <= v < 2**31 for v in data):
+        raise ValueError('RLF1 requiere muestras enteras sin redondeo')
+    relief['data'] = None
+    meta = json.dumps(relief, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
+    packed = bytearray(b'RLF1' + struct.pack('<I', len(meta)) + meta)
+    for i, v in enumerate(data):
+        left, up = i % w != 0, i >= w
+        prediction = (data[i-1] if left else 0) + (data[i-w] if up else 0) - (data[i-w-1] if left and up else 0)
+        residual = v - prediction
+        n = 2*residual if residual >= 0 else -2*residual-1
+        if n >= 2**35:
+            raise ValueError('Residual RLF1 fuera de rango')
+        while n >= 128:
+            packed.append((n & 127) | 128)
+            n >>= 7
+        packed.append(n)
+    return bytes(packed)
+
+
+def encode_geometry_mobile(name):
+    """GEO1: delta-varints for exact centimetre path coordinates, JSON metadata."""
+    source = json.loads(read(f'data/{name}.json'))
+    paths = []
+    for key in ('b', 'r', 'p'):
+        rows = source[key]
+        for j, row in enumerate(rows):
+            if key == 'p':
+                pts = row
+                rows[j] = None
+            else:
+                pts = row[0]
+                row[0] = None
+            paths.append(pts)
+    meta = json.dumps(source, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
+    data = bytearray(b'GEO1' + struct.pack('<I', len(meta)) + meta)
+    def varint(n):
+        if not 0 <= n < 2**35:
+            raise ValueError('GEO1 varint fuera de rango')
+        while n >= 128:
+            data.append((n & 127) | 128)
+            n >>= 7
+        data.append(n)
+    def signed(n):
+        varint(2*n if n >= 0 else -2*n-1)
+    x0 = z0 = 0
+    for pts in paths:
+        varint(len(pts))
+        for a,b in pts:
+            x,z = round(a*100), round(b*100)
+            if x/100 != a or z/100 != b or not (-2**31 <= x < 2**31 and -2**31 <= z < 2**31):
+                raise ValueError('GEO1 requiere coordenadas exactas en centímetros')
+            signed(x-x0); signed(z-z0)
+            x0,z0=x,z
+    return bytes(data)
 
 
 def dataset_bytes(name):
@@ -90,6 +180,12 @@ def replace_once(text, old, new):
 def pedestrian_sources():
     sources = json.loads(read('data/district_walkers.json'))
     roads = json.loads(read('data/sector.json'))['r'] + json.loads(read('data/expansion.json'))['r']
+    saved_index = ROOT / 'data/district_walkers_road_index.json'
+    if saved_index.is_file():
+        near = json.loads(saved_index.read_text(encoding='utf-8'))
+        if len(near) != len(sources) or any(not isinstance(i, int) or not 0 <= i < len(roads) for row in near for i in row):
+            raise ValueError('Índice de rutas peatonales incompatible')
+        return sources, near
     types = re.compile(r'^(primary|secondary|tertiary|residential|unclassified|living_street|service|motorway|.*_link)$')
     bounds = []
     for i, (q, width, road, *_) in enumerate(roads):
@@ -143,14 +239,127 @@ def base_page(mobile=False):
 # Strict JSON literal modules only. Keep the executable source as text so the
 # desktop, web, diagnostics and instrumented browser tests still use it.
 MOBILE_STATIC = (
-    "almendrosBodies", "lowTierFit", "puebloCasasData", "lunaCorridorData",
+    "olivarPartijaData", "roofPalette221Data", "lidarMass233Data", "lidarGable234Data", "lidarMono237Data", "lidarTerrain235Data", "lidarTerrain236Data", "lidarTerrain238Data", "lidarTerrain241Data", "almendrosBodies", "lowTierFit", "puebloCasasData", "lunaCorridorData",
     "pareadosSurData", "higueraCorridorData", "levanteRoofFamilies",
     "casasRomanasSurvey", "metroSurfaceData", "lunaHoles", "zarzuelaThirdStoreys",
-    "enebroRidgeFit", "puebloMetroData", "gavilanesRoofFamilies",
-    "analyzedLowFloors", "gavilanesTierFit", "covibarEntornoData", "covibarParkingData", "covibarNorthData", "covibarNorthStreetData", "covibarComplexData", "covibarComplexGroundData", "partijaGroundData", "clarinGroundData", "clarinPaintBaked", "residentialTierData", "residentialSouthData", "residentialDuplicateData",
+    "enebroRidgeFit", "coreRidge204Data", "modernRoof205Data", "puebloMetroData", "gavilanesRoofFamilies",
+    "analyzedLowFloors", "gavilanesTierFit", "covibarEntornoData", "covibarParkingData", "covibarNorthData", "covibarNorthStreetData", "covibarComplexData", "covibarComplexGroundData", "partijaGroundData", "clarinGroundData", "clarinPaintBaked", "residentialTierData", "residentialSouthData", "residentialEastData", "westCoreFit", "coreEdgeFit", "westHipData", "westBodyTone", "westSlateTone", "residentialDuplicateData", "courtyardSurveyData", "westGreenData", "cycleNet198Data",
+    "soil300Data", "roofTier341Core", "sureste226Data", "dgcMissing244", "dgcMissing246", "dgcMissing248", "santaMartaData", "choperaCourtData", "hedges270Data", "parques274Data", "parking290Data", "parkingPaint291Data", "sidewalk295Data", "solar297Data", "diamonds307Data", "courts310Data", "path326Mask", "camino328Data", "aurelio334Data", "roofTier342Core", "roofTier343Core", "roofTier344Core", "roofTier346Core", "central344Data", "courtyard343Data",
 )
 
-def pack_mobile_static(game):
+# CAD1 preserves all surveyed vertical building registries. Quantization
+# is exact (the survey stored five decimal places); points are reused only
+# in transport, then cloned when reconstructed by the browser.
+CADASTRE_REGISTRIES = ("covibarNorthData", "covibarComplexData",
+    "residentialTierData", "residentialSouthData", "residentialEastData",
+    "westCoreFit", "coreEdgeFit", "courtyardSurveyData")
+
+def js_keys(obj):
+    numeric = sorted((k for k in obj if k.isascii() and k.isdigit()
+        and str(int(k)) == k and int(k) < 2**32-1), key=int)
+    seen = set(numeric)
+    return numeric + [k for k in obj if k not in seen]
+
+def encode_cadastre_mobile(source):
+    paths = []
+    for name in CADASTRE_REGISTRIES:
+        for i in js_keys(source[name]):
+            for part in source[name][i]["parts"]:
+                if name in ("westCoreFit","coreEdgeFit"):
+                    paths.append(part[1])
+                    part[1] = None
+                else:
+                    for k, ring in enumerate(part[1]):
+                        paths.append(ring)
+                        part[1][k] = None
+    def point(p):
+        a,b = p
+        x,z = round(a*100000), round(b*100000)
+        if x/100000 != a or z/100000 != b or not (-2**31 <= x < 2**31 and -2**31 <= z < 2**31):
+            raise ValueError("CAD1 requiere coordenadas exactas a cinco decimales")
+        return x,z
+    # CAD2: preserve every finite five-decimal pair sequence, including
+    # the landscaping and street-survey modules that were formerly JSON.
+    blobs = []
+    def extract(obj):
+        # CAD4: transport canonical base64 strings as their exact raw bytes.
+        # Only long strings are eligible; hydrate to the same original string.
+        if isinstance(obj, str) and len(obj) >= 1000 and re.fullmatch(r"[A-Za-z0-9+/=]+", obj):
+            try:
+                raw = base64.b64decode(obj, validate=True)
+            except ValueError:
+                pass
+            else:
+                if base64.b64encode(raw).decode("ascii") == obj:
+                    if not raw or len(raw)>1048576 or len(blobs)>=256:
+                        raise ValueError("Bloque CAD4 fuera de rango")
+                    marker = ["~CAD4_B64~", len(blobs)]
+                    blobs.append(raw)
+                    return marker
+        if isinstance(obj, list):
+            if obj and obj[0] == "~CAD4_B64~":
+                raise ValueError("Marcador CAD4 reservado")
+            if obj == ["~CAD2_PATH~"]:
+                raise ValueError("Marcador CAD2 reservado")
+            if len(obj) >= 2 and all(isinstance(p,list) and len(p)==2 and
+                    all(type(x) in (int,float) and abs(x)<21474 for x in p)
+                    for p in obj):
+                try:
+                    for p in obj: point(p)
+                except ValueError:
+                    pass
+                else:
+                    paths.append(obj)
+                    return ["~CAD2_PATH~"]
+            return [extract(v) for v in obj]
+        if isinstance(obj,dict):
+            return {k:extract(obj[k]) for k in js_keys(obj)}
+        return obj
+    # Existing vertical registries have just had their ring slots removed.
+    # Traversal follows JavaScript numeric-key order for exact reconstruction.
+    source = extract(source)
+    pts = sorted({point(p) for q in paths for p in q},key=lambda p:(p[0]//3200000,p[1]//3200000,p[1],p[0]))
+    ids = {p:i for i,p in enumerate(pts)}
+    meta = json.dumps(source, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    data = bytearray(b"CAD4" + struct.pack("<I", len(meta)) + meta)
+    def varint(n):
+        if not 0 <= n < 2**35:
+            raise ValueError("CAD1 varint fuera de rango")
+        while n >= 128:
+            data.append((n & 127) | 128)
+            n >>= 7
+        data.append(n)
+    def signed(n):
+        varint(2*n if n >= 0 else -2*n-1)
+    if sum(map(len,blobs)) > 2097152:
+        raise ValueError("Bloques CAD4 demasiado grandes")
+    varint(len(blobs))
+    for raw in blobs:
+        varint(len(raw))
+        data.extend(raw)
+    varint(len(pts))
+    # CAD3: exact integer quotient and nonnegative remainder streams.
+    # Many source points have centimetre precision; separate residuals
+    # preserve the mixed precision without scattering zero low digits.
+    split=1000
+    varint(split); varint(0)
+    for axis in (0,1):
+        previous=0
+        for p in pts:
+            value=p[axis]//split
+            signed(value-previous);previous=value
+    for axis in (0,1):
+        for p in pts:
+            varint(p[axis]%split)
+    ringStart=0
+    for q in paths:
+        varint(len(q)); previous=ringStart
+        for k,p in enumerate(q):
+            ix=ids[point(p)];signed(ix-previous);previous=ix
+            if k==0: ringStart=ix
+    return bytes(data)
+
+def pack_mobile_static(game, host_stream=False):
     decoder = json.JSONDecoder()
     data = {}
     ranges = []
@@ -179,26 +388,53 @@ def pack_mobile_static(game):
         ranges.append((start, end, "MOBILE_CADASTRE." + name))
     for start, end, replacement in sorted(ranges, reverse=True):
         game = game[:start] + replacement + game[end:]
-    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    if host_stream:
+        # Hosted streaming has already exported the exact exterior meshes. The
+        # runtime never enters the tier polygon renderer for these non-courtyard
+        # records. Keep classification, count and every other field unchanged.
+        full = data["courtyardSurveyData"]
+        rows = parts = points = 0
+        for name in CADASTRE_REGISTRIES[:5]:
+            for id, entry in data[name].items():
+                if id in full or not entry["parts"]: continue
+                entry["hostStreamParts366"] = True
+                rows += 1
+                for part in entry["parts"]:
+                    parts += 1
+                    points += sum(map(len, part[1]))
+                    part[1] = []
+        data["hostStreamMeta366"] = True
+        print(f"Host stream metadata: {rows} records, {parts} parts, {points} omitted render-only ring vertices")
+    blob = encode_cadastre_mobile(data)
     return game, b64_bytes(gzip.compress(blob, compresslevel=9, mtime=0))
 
 
-def build_offline(mobile, out, qa_expandido=False):
+def build_offline(mobile, out, qa_expandido=False, host_stream=False):
     game = configure_hud(compile_game(), 'mobile' if mobile else 'desktop')
     css = ordered('src/styles')
     static_blob = None
     if mobile:
-        game, static_blob = pack_mobile_static(game)
+        game, static_blob = pack_mobile_static(game, host_stream)
+        if host_stream:
+            cached_sidewalk = (ROOT / 'data/sidewalk389.json').read_text(encoding='utf-8')
+            game = replace_once(game, '/* sidewalk389 cache */null', cached_sidewalk)
         game = re.sub(r'(?m)^[ \t]+', '', game)
         game = re.sub(r'(?m)^//[^\r\n]*(?:\r?\n|$)', '', game)
         css = re.sub(r'(?m)^[ \t]+', '', css + read('src/styles/movil.css') + '\n')
         css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
         css = re.sub(r'\s*([{};])\s*', r'\1', css)
     page = base_page(mobile)
+    if mobile:
+        page = replace_once(page, '<html lang="es">', '<html lang="es" data-edicion="movil">')
     page = replace_once(page, '/*BASE_STYLES*/', css)
     bootstrap = read('src/app/carga-local.js')
     ortho = ROOT / 'assets/ortofoto' / ('pnoa-mobile.jpg' if mobile else 'pnoa.jpg')
-    values = {key: b64_bytes(gzip.compress(dataset_bytes(name), compresslevel=9, mtime=0))
+    if mobile:
+        bootstrap = replace_once(bootstrap, 'readCompressed("/*RELIEF*/")', 'readCompressedRelief("/*RELIEF*/")')
+        bootstrap = replace_once(bootstrap, 'readCompressed("/*URBAN_PLOTS_DATA*/")', 'readCompressedPlots("/*URBAN_PLOTS_DATA*/")')
+        bootstrap = replace_once(bootstrap, 'readCompressed("/*DATA*/")' , 'readCompressedGeometry("/*DATA*/")')
+        bootstrap = replace_once(bootstrap, 'readCompressed("/*EXPANSION_DATA*/")', 'readCompressedGeometry("/*EXPANSION_DATA*/")')
+    values = {key: b64_bytes(gzip.compress(encode_relief_mobile() if mobile and name == 'relief' else encode_geometry_mobile(name) if mobile and name in ('sector','expansion') else encode_plot_data(raw_mobile=True) if mobile and name == "urban_plots" else dataset_bytes(name), compresslevel=9, mtime=0))
               for key, name in DATASETS.items()}
     values.update(ORTHO=b64_bytes(ortho.read_bytes()), TRAFFIC_DATA=b64_bytes(gzip.compress((ROOT / 'data/traffic.json').read_bytes(), compresslevel=9, mtime=0)),
                   COMMERCE_DATA=b64_bytes(gzip.compress((ROOT / 'data/mapped_shops.json').read_bytes(), compresslevel=9, mtime=0)), GAME=game)
@@ -208,7 +444,7 @@ def build_offline(mobile, out, qa_expandido=False):
         # on-demand network work, and the web/desktop loader is unmodified.
         boot = replace_once(boot, "let D,RELIEF,", "let MOBILE_CADASTRE;\nlet D,RELIEF,")
         boot = replace_once(boot, "[D,RELIEF,CITYWIDE,URBAN_COVER,EXPANSION,ELEVATION,TRAFFIC,COMMERCE,URBAN_PLOTS]=await Promise.all([", "[D,RELIEF,CITYWIDE,URBAN_COVER,EXPANSION,ELEVATION,TRAFFIC,COMMERCE,URBAN_PLOTS,MOBILE_CADASTRE]=await Promise.all([")
-        boot = replace_once(boot, "]);\n  D.oldBounds=", ',readCompressed("' + static_blob + '")]);\n  D.oldBounds=')
+        boot = replace_once(boot, "]);\n  D.oldBounds=", ',readCompressedCadastre("' + static_blob + '")]);\n  D.oldBounds=')
         renderer_z = b64_bytes(gzip.compress((ROOT / VENDOR).read_bytes(), compresslevel=9, mtime=0))
         bootstrap_renderer = (
             'async function loadMobileRenderer(){'
@@ -236,7 +472,7 @@ def build_offline(mobile, out, qa_expandido=False):
             boot = replace_once(boot, '/* mobile-renderer-boot */', 'await Promise.all([loadMobileRenderer(),loadMobileGame()]);')
         else:
             boot = replace_once(boot, '/* mobile-renderer-boot */', 'await loadMobileRenderer();')
-        scripts = f'<script>{bootstrap_renderer}{boot}</script>'
+        scripts = f'<script>{read("src/app/carga-relieve-movil.js")}{read("src/app/carga-geometria-movil.js")}{read("src/app/carga-cadastre-movil.js")}{read("src/app/carga-parcelas-movil.js")}{bootstrap_renderer}{boot}</script>'
     else:
         scripts = f'<script>{read(VENDOR)}</script><script>{boot}</script>'
     page = replace_once(page, '<!--SCRIPTS-->', scripts)
@@ -286,13 +522,16 @@ def main():
     modes.add_argument('--web', action='store_true', help='generar el sitio servido por GitHub Pages')
     parser.add_argument('--salida', type=Path, help='archivo HTML o carpeta del sitio')
     parser.add_argument('--qa-expandido', action='store_true', help='solo con --movil: código JS visible para pruebas anteriores')
+    parser.add_argument("--host-stream", action="store_true", help="solo artefacto con manifiesto de geometría en hosting")
     args = parser.parse_args()
+    if args.host_stream and (not args.movil or args.qa_expandido):
+        parser.error("--host-stream requiere --movil sin --qa-expandido")
     if args.qa_expandido and not args.movil:
         parser.error('--qa-expandido requiere --movil')
     if args.web:
         build_site(args.salida or ROOT / 'docs')
     else:
-        build_offline(args.movil, args.salida or ROOT / ('Rivas_Sector01_v36_Movil.html' if args.movil else 'Rivas_Sector01_v36.html'), args.qa_expandido)
+        build_offline(args.movil, args.salida or ROOT / ('Rivas_Sector01_v36_Movil.html' if args.movil else 'Rivas_Sector01_v36.html'), args.qa_expandido, args.host_stream)
 
 
 if __name__ == '__main__':

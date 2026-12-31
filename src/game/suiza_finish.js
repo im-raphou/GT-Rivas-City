@@ -28,10 +28,15 @@ const suizaFinish=(()=>{
  const parts=edge.slice(1).map((b,i)=>[edge[i],b,W.right[i+1],W.right[i]]);
  const shapes={acera:W.quads,arcen:parts,senda:N.quads};
  const bounds=surveyBounds([...Object.values(shapes).flat(2),...suizaSurvey.crowns.map(([x,z])=>[x,z])]),terrain=surveyTerrain(bounds);
- const within=(q)=>surveyOverlap(bounds,surveyBounds(q));
- const plots=decodeUrbanPlots(URBAN_PLOTS);
+ const within=q=>surveyIntersects783(bounds,q);
+ const plots=readUrbanPlots289();
  const gardenMask=surveyFootprints(plots.plots.map(p=>p[0]).filter(within));
- const walls=surveyWayMask(plots.edges.filter(e=>within([[e[1],e[2]],[e[3],e[4]]])).map(([,x,z,u,v])=>[[[x,z],[u,v]],.15]));
+ const edgeStart771=performance.now();
+ const nearEdges771=globalThis.__RIVAS_WAYMASK_BASELINE771__===true?plots.edges.filter(e=>within([[e[1],e[2]],[e[3],e[4]]])):plots.edges.filter(e=>bounds[0]<=Math.max(e[1],e[3])&&Math.min(e[1],e[3])<=bounds[2]&&bounds[1]<=Math.max(e[2],e[4])&&Math.min(e[2],e[4])<=bounds[3]);
+ if(globalThis.__RIVAS_WAYMASK_BASELINE771__===true)wayMaskStats771.suizaLegacyMs+=performance.now()-edgeStart771;else wayMaskStats771.suizaScalarMs+=performance.now()-edgeStart771;
+ wayMaskStats771.suizaEdges=plots.edges.length;
+ if(globalThis.__RIVAS_WAYMASK_COMPARE771__===true){const t=performance.now(),old=plots.edges.filter(e=>within([[e[1],e[2]],[e[3],e[4]]]));wayMaskStats771.suizaLegacyMs+=performance.now()-t;wayMaskStats771.suizaCompared=plots.edges.length;if(old.length!==nearEdges771.length||old.some((e,i)=>e!==nearEdges771[i]))throw Error('Suiza edge selection mismatch');}
+ const walls=surveyWayMask(nearEdges771.map(([,x,z,u,v])=>[[[x,z],[u,v]],.15]));
  const built=surveyFootprints(expansionBuildings.puebloMass.map(m=>m.q));
  // Exact source road masks, including bike trace. Never extend the drivable graph.
  const lanes=D.r.filter(([q,w,k])=>within(q)&&/^(residential|service|tertiary|secondary|primary|cycleway|living_street|unclassified)$/.test(k));
@@ -65,7 +70,7 @@ const suizaFinish=(()=>{
    const y=p=>H(t,p)+(k==='acera'?curbGrid.heightNearCrossing(...p)+.016:specs[k][1]);
    const ya=y(a),yb=y(b),yc=y(c);
    if(X(a,b,c)>0)verts.push(a[0],ya,a[1],c[0],yc,c[1],b[0],yb,b[1]);else verts.push(a[0],ya,a[1],b[0],yb,b[1],c[0],yc,c[1]);
-   stats[k]+=area;samples[k].push([s[0],(ya+yb+yc)/3,s[1],area]);
+   stats[k]+=area;if(collectSamples395){samples[k].push([s[0],(ya+yb+yc)/3,s[1],area]);}else skippedSample395("suiza_finish");
   }
   for(const Q of list)for(const t of terrain.query(surveyBounds(Q))){
    const C=cut(Q,t);for(let i=1;i<C.length-1;i++)lay(C[0],C[i],C[i+1],t);

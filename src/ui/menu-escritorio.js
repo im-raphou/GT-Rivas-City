@@ -5,7 +5,7 @@ if(!document.body.classList.contains('mobile-edition')){
  const btn=(cls,label)=>{const b=make('button',cls,label);b.type='button';return b;};
  // El título dice qué hace cada botón; el CSS lo muestra debajo del nombre.
  const sections=[
-  ['Lugares',['urbanJump','commerce','facadeTour','portals','grimeyVisit','h2o','piruli','piruliWalk','bellavista','bellaBridge','eco','sports','school','santaMonica']],
+  ['Lugares',['urbanJump','commerce','facadeTour','portals','grimeyVisit','h2o','piruli','piruliWalk','bellavista','bellaBridge','eco','sports','suresteVisit','school','santaMonica']],
   ['Rivas Centro',['routeBambu','mallNorth','mallDoor','bambuDoor','rcParking','lorcaFacade','hallWalk','northStairs']],
   ['Metro',['metro','metroPueblo','futura','viaductFutura','futuraLift']],
   ['Carreteras',['westLoop','cristoEntrance','lower','bridge','bridgeNorth','pk17Madrid','pk17Valencia','pk19Madrid','pk19Valencia']],

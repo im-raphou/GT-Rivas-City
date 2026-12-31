@@ -13,7 +13,7 @@ const pi02Passage=(()=>{
  const allow=(u,v)=>{
   if(Math.abs(v)<width*.5+.075||u<2.10||u>L-2.60)return false;
   const [x,z]=Q(u,v);
-  return !curbGrid.carriageway(x,z)&&!curbGrid.rise(x,z)&&!parking.isCut(x,z,.15)&&
+  return !curbGrid.surfaceBlocked(x,z)&&!parking.isCut(x,z,.15)&&
    !mallCourtyard.contains(x,z,.18)&&!outsideCut(x,z)&&
    !building.some(q=>insideOrNear(x,z,q,.11))&&!existingGreen.some(q=>insideOrNear(x,z,q,.04));
  };

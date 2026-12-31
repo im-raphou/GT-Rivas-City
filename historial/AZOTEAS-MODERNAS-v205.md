@@ -1,0 +1,3 @@
+# 0.205 · Azoteas y terrazas modernas
+185 viviendas con azoteas diferenciadas (52 en núcleo y 133 en expansión), seleccionadas sobre tres ortofotos IGN PNOA (455400-4466400, 454800-4469400, 454200-4470000). 111 elementos representativos de cubierta y 228 remates, respetando los perímetros compartidos de las hileras. Se han excluido cinco huellas con superposición de cubiertas previas. No se afirma que cada elemento sea una instalación solar real ni se infiere acceso a las terrazas.
+Las dos ediciones superan 13.188/13.188 comprobaciones de altura y color, 5.571/5.571 de remates, y mantienen los resultados de las cubiertas inclinadas anteriores y el hash de colisiones. 8.167/15.493 estructuras con ajustes específicos (52,71% del inventario del modelo, no beta terminada).

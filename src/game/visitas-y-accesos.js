@@ -391,6 +391,18 @@ $('#sports').addEventListener('click', () => {
   facility = 'sports';
   announce('Polideportivo Cerro del Telégrafo');
 });
+$('#suresteVisit').addEventListener('click', () => {
+  if(!active)return;
+  const q=sureste226Data.marker;
+  if(!god){setGoal(q);return;}
+  const p=landing(...q);
+  if(!p){announce('No hay suelo libre para la visita');return;}
+  const hall=expansionBuildings.suresteMass.find(r=>r.family==='hall');
+  const look=hall?hall.q.reduce((a,v)=>[a[0]+v[0]/hall.q.length,a[1]+v[1]/hall.q.length],[0,0]):q;
+  setDriving(false);walkLayer='ground';unlock();keys.clear();RivasInterior.flush();setMap(false);setAerial(false);
+  cam.position.set(p[0],heightAt(...p)+1.72,p[1]);yaw=Math.atan2(p[0]-look[0],p[1]-look[1]);pitch=.035;
+  facility='sureste226';announce('Polideportivo Parque del Sureste · Calle del Mirador');
+});
 $('#eco').addEventListener('click', () => {
   if (!ecoSite) return;
   const q = ecoSite.preview;
@@ -447,8 +459,23 @@ $('#metroPueblo').addEventListener('click',()=>{
 window.metroPuebloInfo=()=>puebloMetroSite.stats();
 $('#facadeTour').addEventListener('click', faceTour);
 $('#lorcaFacade').addEventListener('click', () => visitFacade('culture'));
+function parkingDriveStart(){
+const q=parking.sample(0);
+for(const s of [-3.8,-5.4,-7,-9,-11,-13,1.8,4.0,6.0])for(const side of [0,.45,-.45,.90,-.90]){
+const p=s<0?{x:q.x+q.dx*s,z:q.z+q.dz*s,dx:q.dx,dz:q.dz}:parking.sample(s);
+const x=p.x-p.dz*side,z=p.z+p.dx*side,yaw=forwardYaw(p.dx,p.dz),layer=s>=0?'parking':'ground';
+const y=layer==='parking'?parking.floor(s):heightAt(x,z);
+const nav=navigation(x,z,layer,y,.69,[x-p.dx*.1,z-p.dz*.1]);
+if(!nav||nav.layer!==layer||footprintDepth(x,z,yaw,nav)>.0005||trafficDepth(x,nav.y,z,yaw,nav.layer).depth>.0005)continue;
+const u=x+p.dx*.7,v=z+p.dz*.7,after=navigation(u,v,layer,nav.y,.69,[x,z]);
+if(!after||footprintDepth(u,v,yaw,after)>.0005||trafficDepth(u,after.y,v,yaw,after.layer).depth>.0005)continue;
+return {pos:[x,z],yaw,layer:nav.layer,y:nav.y};
+}
+return null;
+}
 $('#rcParking').addEventListener('click', () => {
   if (!active || cameraMode) return;
+  if(carModel.spec.oversize){if(!god){const q=garage.exterior;setGoal([q.x,q.z]);return;}garage.goExterior();return;}
   const q = parking.sample(0);
   if (!god) {
     setGoal([q.x, q.z]);
@@ -459,8 +486,10 @@ $('#rcParking').addEventListener('click', () => {
   RivasInterior.flush();
   setAerial(false);
   setMap(false);
-  riding([q.x - q.dx * 3.8, q.z - q.dz * 3.8], forwardYaw(q.dx, q.dz));
-  roadLayer = 'ground';
+  const start=parkingDriveStart();
+  if(!start){garage.goExterior();announce('Entrada ocupada · coche colocado en el exterior del taller');return;}
+  riding(start.pos,start.yaw);
+  roadLayer = start.layer;carPos.y=start.y;
   walkLayer = 'ground';
   facility = 'rcParking';
   announce('Parking Rivas Centro · sigue la rampa oeste');

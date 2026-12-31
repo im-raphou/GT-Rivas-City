@@ -5,7 +5,66 @@ const axisBox=(x0,y0,z0,x1,y1,z1,w,d,material)=>{
  const dir=new T.Vector3(x1-x0,y1-y0,z1-z0),m=new T.Mesh(new T.BoxGeometry(w,dir.length(),d),material);
  m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize());m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;
 };
-function quadTo(arr,a,b,c,d){arr.push(...a,...b,...c,...a,...c,...d);}
+// Only the explicitly selected static guardrails use this queue. Never batch
+// dynamic vehicles, objects with modified materials, or collision geometry.
+// A key of exact Float32 half extents preserves the native BoxGeometry
+// buffers (normals, UVs and indices are dimension independent). Keep each
+// batch local to a 64 m cell so its culling sphere stays conservative.
+const axisBatch811=(()=>{
+ const enabled=mobileStream&&globalThis.__RIVAS_AXIS_BATCH_BASELINE811__!==true&&(globalThis.__RIVAS_QA!==true||globalThis.__RIVAS_AXIS_BATCH_AUDIT811__===true);
+ const audit=globalThis.__RIVAS_AXIS_BATCH_AUDIT811__===true,rows=new Map(),proof=[],shapes=new Map();
+ const stats=globalThis.rivasAxisBatch811={enabled,source:0,meshes:0,batches:0,singles:0,instances:0,compared:0,uncertain:0,groups:0};
+ const up=new T.Vector3(0,1,0),direction=new T.Vector3(),pose=new T.Object3D(),actualMatrix=new T.Matrix4(),sphere=new T.Sphere();
+ const keyFor=(w,h,d)=>[Math.fround(w*.5),Math.fround(h*.5),Math.fround(d*.5)].join(':');
+ function compareGeometry(g,k){
+  const signature={positions:[...g.attributes.position.array],normals:[...g.attributes.normal.array],uv:[...g.attributes.uv.array],index:[...g.index.array],groups:g.groups.map(x=>[x.start,x.count,x.materialIndex])};
+  const old=shapes.get(k);if(old&&JSON.stringify(old)!==JSON.stringify(signature))throw Error('Axis batch geometry mismatch '+k);if(!old)shapes.set(k,signature);stats.compared++;
+ }
+ function record(q,m,g,k,instance=null){if(!audit)return;
+  // m is either the actual ordinary original, or the actual instanced matrix.
+  let values;if(instance!==null){m.getMatrixAt(instance,actualMatrix);values=Array.from(actualMatrix.elements,Math.fround);}else{m.updateMatrix();values=Array.from(m.matrix.elements,Math.fround);}
+  compareGeometry(g,k);proof.push([q.id,q.tag,q.args.slice(0,8),q.args[8].color.getHex(),k,values,m.castShadow,m.receiveShadow]);
+ }
+ function queue(tag,...args){
+  const [x0,y0,z0,x1,y1,z1,w,d,material]=args;
+  const h=direction.set(x1-x0,y1-y0,z1-z0).length(),id=stats.source++,k=keyFor(w,h,d),q={tag,args,id,k,h};
+  if(!enabled||!(h>0&&w>0&&d>0&&Number.isFinite(h)&&args.slice(0,8).every(Number.isFinite))){
+   const m=axisBox(...args);stats.meshes++;stats.singles++;if(enabled)stats.uncertain++;record(q,m,m.geometry,k);return;
+  }
+  const cellX=Math.floor((x0+x1)/128),cellZ=Math.floor((z0+z1)/128),key=material.id+'|'+k+'|'+cellX+':'+cellZ;
+  let group=rows.get(key);if(!group)rows.set(key,group={rows:[],cellX,cellZ});group.rows.push(q);
+ }
+ function flush(){
+  stats.groups+=rows.size;
+  for(const g of rows.values()){
+   const a=g.rows,q=a[0],[,,,,,,w,d,material]=q.args;
+   if(a.length===1){const m=axisBox(...q.args);stats.meshes++;stats.singles++;record(q,m,m.geometry,q.k);continue;}
+   const geo=new T.BoxGeometry(w,q.h,d),m=new T.InstancedMesh(geo,material,a.length);
+   m.name='Barandillas · sector '+g.cellX+':'+g.cellZ;m.castShadow=true;m.receiveShadow=true;
+   for(let i=0;i<a.length;i++){
+    const r=a[i],[x0,y0,z0,x1,y1,z1,rw,rd]=r.args;
+    pose.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);pose.quaternion.setFromUnitVectors(up,direction.set(x1-x0,y1-y0,z1-z0).normalize());pose.updateMatrix();m.setMatrixAt(i,pose.matrix);
+    if(audit){const original=new T.BoxGeometry(rw,r.h,rd);compareGeometry(original,r.k);original.dispose();record(r,m,geo,r.k,i);}
+   }
+   m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere();
+   if(audit){
+    geo.computeBoundingSphere();
+    for(let i=0;i<a.length;i++){m.getMatrixAt(i,actualMatrix);sphere.copy(geo.boundingSphere).applyMatrix4(actualMatrix);if(sphere.center.distanceTo(m.boundingSphere.center)+sphere.radius>m.boundingSphere.radius+1e-5)throw Error('Axis batch culling sphere misses instance');}
+   }
+   scene.add(m);stats.meshes++;stats.batches++;stats.instances+=a.length;
+  }
+  rows.clear();
+ }
+ if(audit)globalThis.rivasAxisProof811=()=>({stats:{...stats},records:proof.slice().sort((a,b)=>a[0]-b[0]),shapes:[...shapes.entries()].sort((a,b)=>a[0].localeCompare(b[0]))});
+ return {queue,flush};
+})();
+function quadTo(arr,a,b,c,d){
+ // The world uses ordinary XYZ triplets. Keep the general iterable path for
+ // unusual callers, but avoid iterator/spread allocation for the common case.
+ if(a.length===3&&b.length===3&&c.length===3&&d.length===3){
+  arr.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2],a[0],a[1],a[2],c[0],c[1],c[2],d[0],d[1],d[2]);
+ }else arr.push(...a,...b,...c,...a,...c,...d);
+}
 function fromTriangles(arr,material){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(arr,3));g.computeVertexNormals();const m=new T.Mesh(g,material);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
 function buildUnderpass(){
  const surfaces=[],walls=[],ceilings=[],line=[],barriers=[],dividers=[],aprons=[],backing=[],portalFill=[],centerWeb=[];
@@ -14,7 +73,7 @@ function buildUnderpass(){
   for(const [d,sgn] of [[0,-1],[r.total,1]]){
    const shoulder=r.width*.5;
    const seam=(off,v)=>{const a=atRoute(r,d,v),x=a.x+a.dx*sgn*off,z=a.z+a.dz*sgn*off;
-    const f=smoothN(off/7);return [x,mixR(a.y,heightAt(x,z)+.205,f)+.024,z];};
+    const f=smoothN(off/2.5);return [x,mixR(a.y+.008,heightAt(x,z)+.014,f),z];};
    for(let o=0;o<7;o+=.5){
     const w=shoulder+.15+o*.009;
     quadTo(aprons,seam(o,-w),seam(o+.5,-w),seam(o+.5,w),seam(o,w));
@@ -54,8 +113,8 @@ function buildUnderpass(){
     if(Math.min(a,r.total-b)<2.9)continue;
     const ta=edgeTop(ea,a),tb=edgeTop(eb,b);
     quadTo(barriers,[ea.x,ta-.53,ea.z],[eb.x,tb-.53,eb.z],[eb.x,tb+.43,eb.z],[ea.x,ta+.43,ea.z]);
-    axisBox(ea.x,ta+.91,ea.z,eb.x,tb+.91,eb.z,.052,.065,mat(0x646e6d));
-    if(i%3===0)axisBox(ea.x,ta+.20,ea.z,ea.x,ta+.91,ea.z,.047,.048,mat(0x646e6d));
+    axisBatch811.queue('under-rail',ea.x,ta+.91,ea.z,eb.x,tb+.91,eb.z,.052,.065,mat(0x646e6d));
+    if(i%3===0)axisBatch811.queue('under-post',ea.x,ta+.20,ea.z,ea.x,ta+.91,ea.z,.047,.048,mat(0x646e6d));
    }
    for(const at of [-lo+.26,lo-.26,...(r.lanes>1&&Math.floor(a/4)%2===0?[0]:[])]){
     const oa=atRoute(r,a,at-.075),ob=atRoute(r,b,at-.075),ia=atRoute(r,a,at+.075),ib=atRoute(r,b,at+.075);
@@ -87,11 +146,12 @@ function buildUnderpass(){
    axisBox(A.m[0],f,A.m[1],B.m[0],g,B.m[1],.24,.27,mat(i%2?0xb7b4a1:0x9b6552));
   }
  }
+ axisBatch811.flush();
  const median=mat(0x9a8d7e).clone();median.side=T.DoubleSide;fromTriangles(dividers,median);
  const concrete=mat(0x9b9587).clone();concrete.side=T.DoubleSide;fromTriangles(portalFill,concrete);fromTriangles(centerWeb,concrete);
  const asphalt=mat(0x474951).clone();asphalt.side=T.DoubleSide;
  const subgrade=mat(0x67605a).clone();subgrade.side=T.DoubleSide;
- const apron=mat(0x51575c).clone();apron.side=T.DoubleSide;fromTriangles(aprons,apron).castShadow=false;fromTriangles(backing,subgrade).castShadow=false;
+ const apron=mat(0x555b64).clone();apron.side=T.DoubleSide;fromTriangles(aprons,apron).castShadow=false;fromTriangles(backing,subgrade).castShadow=false;
  const pavement=fromTriangles(surfaces,asphalt);pavement.castShadow=false;fromTriangles(walls,lining);fromTriangles(ceilings,innerLining);fromTriangles(line,tunnelLane).castShadow=false;fromTriangles(barriers,retro);
 
 }
@@ -115,21 +175,22 @@ function buildOverpass(){
    quadTo(mark,P(a,s-.071,.014),P(b,s-.071,.014),P(b,s+.071,.014),P(a,s+.071,.014));
   }
  }
- fromTriangles(deck,darkRoad).castShadow=false;fromTriangles(fascia,lining);fromTriangles(mark,tunnelLane).castShadow=false;fromTriangles(barrier,retro);
+ fromTriangles(deck,mat(0x535b61)).castShadow=false;fromTriangles(fascia,lining);fromTriangles(mark,tunnelLane).castShadow=false;fromTriangles(barrier,retro);
  for(const side of [-r.width*.5,r.width*.5]){
-  for(let d=Math.max(0,r.start-4);d<Math.min(r.total,r.end+4);d+=3.5){
-   const a=P(d,side,.99),b=P(Math.min(r.end,d+3.5),side,.99),foot=P(d,side,.27);
-   const aa=P(d,side,.66),bb=P(Math.min(r.end,d+3.5),side,.66);
-   axisBox(...aa,...bb,.053,.069,mat(0x678497));
-   axisBox(...a,...b,.075,.09,mat(0x546f83));
-   axisBox(...foot,...a,.10,.10,mat(0x678497));
+  for(let d=0;d<Math.min(r.total,r.end+4);d+=3.5){
+   const a=P(d,side,.99),b=P(Math.min(r.total,r.end+4,d+3.5),side,.99),foot=P(d,side,.27);
+   const aa=P(d,side,.66),bb=P(Math.min(r.total,r.end+4,d+3.5),side,.66);
+   axisBatch811.queue('over-rail-low',...aa,...bb,.053,.069,mat(0x678497));
+   axisBatch811.queue('over-rail-high',...a,...b,.075,.09,mat(0x546f83));
+   axisBatch811.queue('over-post',...foot,...a,.10,.10,mat(0x678497));
   }
  }
- for(const fraction of [.17,.52,.86]){
+ axisBatch811.flush();
+ for(const fraction of [.06,.32,.75,.94]){
   const d=mixR(r.start,r.end,fraction);
   for(const s of [-r.width*.28,r.width*.28]){
    const a=P(d,s,-.61),base=heightAt(a[0],a[2])-.27;
-   if(a[1]-base>1)axisBox(a[0],base,a[2],...a,1.08,1.42,lining);
+   if(a[1]-base>1&&[-.8,0,.8].every(dx=>[-.8,0,.8].every(dz=>!nearCorridors(a[0]+dx,a[2]+dz,.30).some(([C])=>C.type==='motor'||['246343657','665035498','238171167'].includes(C.id)))))axisBox(a[0],base,a[2],...a,1.08,1.42,lining);
   }
  }
 }

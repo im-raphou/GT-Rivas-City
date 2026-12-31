@@ -7,7 +7,7 @@ const AmbientTraffic=(()=>{
   while(i+1<j){const m=(i+j)>>1;if(l[m]<=u)i=m;else j=m;}
   const f=(u-l[i])/(l[i+1]-l[i]);return [mixR(p[i][0],p[i+1][0],f),mixR(p[i][1],p[i+1][1],f)];
  }
- function position(c,d,offset=1.38){
+ function position(c,d,offset=Number.isFinite(c.laneOffset)?c.laneOffset:1.38){
   const p=curve(c,d),before=curve(c,d-2.2),after=curve(c,d+2.2);
   const a=after[0]-before[0],b=after[1]-before[1],L=Math.hypot(a,b)||1;
   const dx=a/L,dz=b/L,x=p[0]-dz*offset,z=p[1]+dx*offset;
@@ -136,55 +136,74 @@ const AmbientTraffic=(()=>{
   }
  }
  const makeBody=npcModel.create;
- for(let r=0;r<circuits.length;r++){
-  const c=circuits[r];c.s=[0];for(let i=1;i<c.points.length;i++)c.s.push(c.s.at(-1)+projected(c.points[i-1],c.points[i]));
+ const lazyStats812={planned:0,created:0,released:0};
+ const deferredCircuits813=[];
+ function dropBody812(v){if(v.lazySeed===undefined||!v.body)return;npcModel.release812(v.body);v.body=null;lazyStats812.released++;}
+ function ensureBody812(v){if(!v.body){v.body=makeBody(v.lazySeed);lazyStats812.created++;}return v.body;}
+ function initializeCircuit813(c,r,lazy){
+  c.s=[0];for(let i=1;i<c.points.length;i++)c.s.push(c.s.at(-1)+projected(c.points[i-1],c.points[i]));
   c.total=c.s.at(-1);prepareStreet(c);const ring=[];
   c.detour=setupElectrodo(c);if(c.detour)c.detour.main=c;
   const xs=c.points.map(p=>p[0]),zs=c.points.map(p=>p[1]);c.box=[Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs)];
   const count=Number.isInteger(c.count)?Math.max(3,Math.min(12,c.count)):6+r%2;
   for(let i=0;i<count;i++){
    const distance=c.total*(i+(r===0?.34:.24))/(count+.13);
-   const p=position(c,distance),body=makeBody(r*8+i);
-   const v={c,s:distance,v:0,bias:[.79,.88,.92,.84,.96,.89,.93][(i+r)%7],p,body,spec:body.userData.npc,braking:false,pilot:i===0&&!!c.detour,branchS:null};
+   const p=position(c,distance),seed=(Number.isInteger(c.seedBase)?c.seedBase:r*8)+i,body=lazy?null:makeBody(seed);
+   const v={c,s:distance,v:0,bias:[.79,.88,.92,.84,.96,.89,.93][(i+r)%7],p,body,spec:body?body.userData.npc:npcModel.spec812(seed),braking:false,pilot:i===0&&!!c.detour,branchS:null,...(lazy?{lazySeed:seed}:{})};
    vehicles.push(v);ring.push(v);
   }
   for(let i=0;i<ring.length;i++)ring[i].ahead=ring[(i+1)%ring.length];
  }
+ // New public circuits have no simulated vehicles or body/spec work until first approached.
+ // Old five circuits are initialized before the motorway in their original order.
+ for(let r=0;r<circuits.length;r++){
+  const c=circuits[r],lazy=c.lazyBody===true&&mobileStream&&globalThis.__RIVAS_TRAFFIC_LAZY_BASELINE812__!==true;
+  if(!lazy){initializeCircuit813(c,r,false);continue;}
+  const xs=c.points.map(p=>p[0]),zs=c.points.map(p=>p[1]);c.box=[Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs)];
+  const count=Number.isInteger(c.count)?Math.max(3,Math.min(12,c.count)):6+r%2;
+  lazyStats812.planned+=count;deferredCircuits813.push({c,r,count,initialized:false});
+ }
+ function activateCircuits813(x,z){for(const row of deferredCircuits813){if(!row.initialized&&nearDistrict(row.c,x,z,500)){initializeCircuit813(row.c,row.r,true);row.initialized=true;}}}
  /*A3_TRAFFIC*/
  function toggle(flag){
-  enabled=flag;if(!flag)for(const v of vehicles)v.body.visible=false;
+  contactRows691=null;enabled=flag;if(!flag)for(const v of vehicles){if(v.body)v.body.visible=false;dropBody812(v);}
   return enabled;
  }
- function status(){return {on:enabled,circuits:circuits.length,a3:motorwayStatus(),count:vehicles.length,visible:vehicles.filter(v=>v.body.visible).length,moving:vehicles.filter(v=>v.v>.5&&v.body.visible).length};}
- function nearDistrict(c,x,z){return x>=c.box[0]-300&&x<=c.box[2]+300&&z>=c.box[1]-300&&z<=c.box[3]+300;}
+ function status(){return {on:enabled,circuits:circuits.length,a3:motorwayStatus(),count:vehicles.length,realModels:npcModel.realStatus,visible:vehicles.filter(v=>v.body?.visible).length,moving:vehicles.filter(v=>v.v>.5&&v.body?.visible).length,lazy812:{...lazyStats812,live:vehicles.filter(v=>v.lazySeed!==undefined&&v.body).length,unallocated:vehicles.filter(v=>v.lazySeed!==undefined&&!v.body).length+deferredCircuits813.reduce((n,r)=>n+(r.initialized?0:r.count),0),deferredRoutes:deferredCircuits813.filter(r=>!r.initialized).length,deferredUnits:deferredCircuits813.reduce((n,r)=>n+(r.initialized?0:r.count),0)}};}
+ function nearDistrict(c,x,z,margin=300){return x>=c.box[0]-margin&&x<=c.box[2]+margin&&z>=c.box[1]-margin&&z<=c.box[3]+margin;}
  function update(dt,view,player,options={}){
+  contactRows691=null;
   if(!enabled)return false;
-  const live=options.live!==false,shown=options.night;
+  const live=options.live!==false,shown=options.night;if(live){activateCircuits813(view.position.x,view.position.z);refill(dt,player);}
   if(shown!==lastNight){npcModel.lights(shown);lastNight=shown;}
   let drawn=motorwayUpdate(dt,view,player,live);
   const circleLimit=(touch?165:290)**2;
   const city=vehicles.filter(v=>!v.motor&&nearDistrict(v.c,view.position.x,view.position.z));
-  for(const v of vehicles)if(!v.motor)v.body.visible=false;
+  for(const v of vehicles)if(!v.motor&&v.body){v.body.visible=false;if(v.lazySeed!==undefined&&!nearDistrict(v.c,view.position.x,view.position.z,500))dropBody812(v);}
   if(live)streetMotion(dt,city,player);
   for(const v of city){
    const p=v.p,res=(p.x-view.position.x)**2+(p.z-view.position.z)**2<=circleLimit;
-   v.body.visible=res;
-   if(res){npcModel.braking(v.body,v.braking);v.body.position.set(p.x,p.y,p.z);v.body.rotation.y=forwardYaw(p.dx,p.dz);drawn||=live&&v.v>.085;}
+   if(res){const body=ensureBody812(v);body.visible=true;npcModel.braking(body,v.braking,v.v,live?dt:0);body.position.set(p.x,p.y,p.z);body.rotation.y=forwardYaw(p.dx,p.dz);drawn||=live&&v.v>.085;}
   }
-  return drawn;
+  contactRows691=null;return drawn;
  }
  // The same hull used for impact and for leaving an existing overlap.
- function contact(x,y,z,heading){
+ let contactRows691=null;
+ function contactRows(){
+  if(contactRows691===null)contactRows691=vehicles.filter(v=>v.body?.visible);
+  return contactRows691;
+ }
+ function contact(x,y,z,heading,playerHalfLength=1.36,playerHalfWidth=.73){
   if(!enabled)return {depth:0,x:0,z:0};
   const u=[-Math.sin(heading),-Math.cos(heading)],v=[-u[1],u[0]];
   let best={depth:0,x:0,z:0};
-  for(const a of vehicles){
+  for(const a of contactRows()){
    const p=a.p,s=a.spec;
-   if(!a.body.visible||y-p.y>s.H+.22||p.y-y>1.65||Math.abs(x-p.x)>5||Math.abs(z-p.z)>5)continue;
+   if(!a.body?.visible||y-p.y>s.H+.22||p.y-y>1.65||Math.abs(x-p.x)>5+Math.max(0,playerHalfLength-1.36)||Math.abs(z-p.z)>5+Math.max(0,playerHalfLength-1.36))continue;
    const d=[x-p.x,z-p.z],f=[p.dx,p.dz],h=[-f[1],f[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
    let gap=99,dx=0,dz=0;
    for(const axis of [u,v,f,h]){
-    const q=dot(d,axis),depth=(s.L*.436)*Math.abs(dot(f,axis))+(s.W*.446)*Math.abs(dot(h,axis))+1.36*Math.abs(dot(u,axis))+.73*Math.abs(dot(v,axis))-Math.abs(q);
+    const q=dot(d,axis),depth=(s.L*.436)*Math.abs(dot(f,axis))+(s.W*.446)*Math.abs(dot(h,axis))+playerHalfLength*Math.abs(dot(u,axis))+playerHalfWidth*Math.abs(dot(v,axis))-Math.abs(q);
     if(depth<gap){gap=depth;const k=q<0?-1:1;dx=axis[0]*k;dz=axis[1]*k;}
     if(gap<=0)break;
    }
@@ -192,10 +211,12 @@ const AmbientTraffic=(()=>{
   }
   return best;
  }
- function impact(car,inward){
-  if(!car||inward<.7||car.incident>0)return;
-  car.incident=.34+.32*Math.min(inward/13,1);
-  car.v*=Math.max(.24,1-inward*.052);
+ function impact(car,response){
+ if(!car||!response||!(response.impact>.10))return;
+ const inward=response.impact;
+ car.incident=Math.max(car.incident||0,.20+.45*Math.min(inward/16,1));
+ if(Number.isFinite(response.npcSpeed))car.v=Math.max(0,response.npcSpeed);
+ car.braking=true;
  }
  function incidentPace(car,target,dt){
   if(!car.incident)return target;
@@ -206,5 +227,31 @@ const AmbientTraffic=(()=>{
   return contact(x,y,z,0).depth>.001;
  }
 
- return {toggle,status,update,blocksPoint,contact,impact};
+ const retiredTraffic=[];
+function takeCandidate(x,y,z,layer){
+if(!enabled||layer!=='ground')return null;let best=null;
+for(const a of vehicles){if(a.motor||a.branchS!=null||a.c?.detour?.reserved===a||a.v>1.2||!a.body?.visible||!Object.hasOwn(playerModelSpecs,a.spec.assetId))continue;
+const p=a.p;if(Math.abs(y-p.y)>.75||Math.hypot(x-p.x,z-p.z)>3.6)continue;
+const spec=playerModelSpecs[a.spec.assetId],dir=forwardYaw(p.dx,p.dz),rx=Math.cos(dir),rz=-Math.sin(dir);
+for(const side of [-1,1]){const qx=p.x+rx*side*(spec.width*.5+.59)-Math.sin(dir)*.28,qz=p.z+rz*side*(spec.width*.5+.59)-Math.cos(dir)*.28,dist=Math.hypot(qx-x,qz-z);
+if(dist>1.45||best&&dist>=best.dist)continue;const nav=navigation(qx,qz,'ground',p.y,.32,[p.x,p.z]);if(!nav||nav.layer!=='ground'||Math.abs(nav.y-p.y)>.64)continue;
+let valid=true;for(let f=.25;f<=.75;f+=.25)if(!navigation(mixR(x,qx,f),mixR(z,qz,f),'ground',y,.32,[x,z]))valid=false;if(!valid)continue;
+best={a,dist,id:a.spec.assetId,color:a.body.userData.npcColor,position:[p.x,p.y,p.z],yaw:dir,door:{x:qx,z:qz,y:nav.y,sign:side,door:side<0?0:1}};
+}
+}return best;
+}
+function claim(candidate){
+const a=candidate?.a,i=vehicles.indexOf(a);if(i<0||a.motor||a.v>1.5||a.branchS!=null||a.c?.detour?.reserved===a)return false;
+const next=a.ahead;if(!next||next===a)return false;
+for(const v of vehicles)if(v.ahead===a)v.ahead=next;
+vehicles.splice(i,1);contactRows691=null;if(a.body)a.body.visible=false;dropBody812(a);a.v=0;retiredTraffic.push({a,age:0});return true;
+}
+function refill(dt,player){
+for(let i=retiredTraffic.length-1;i>=0;i--){const row=retiredTraffic[i],a=row.a;row.age+=dt;if(row.age<45)continue;
+const ring=vehicles.filter(v=>!v.motor&&v.c===a.c&&v.branchS==null).sort((a,b)=>a.s-b.s);if(ring.length<2)continue;
+let pick=null;for(let j=0;j<ring.length;j++){const v=ring[j],n=ring[(j+1)%ring.length],gap=wrap(n.s-v.s,a.c.total);if(gap<35)continue;const s=wrap(v.s+gap*.5,a.c.total),p=position(a.c,s);if(Math.hypot(p.x-player.x,p.z-player.z)<170)continue;if(!pick||gap>pick.gap)pick={v,n,gap,s,p};}
+if(!pick)continue;a.s=pick.s;a.p=pick.p;a.v=0;a.ahead=pick.n;a.incident=0;pick.v.ahead=a;vehicles.push(a);retiredTraffic.splice(i,1);
+}
+}
+return {toggle,status,update,blocksPoint,contact,impact,takeCandidate,claim};
 })();

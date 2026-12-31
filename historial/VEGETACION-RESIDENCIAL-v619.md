@@ -1,0 +1,2 @@
+# v0.619 — Jardines de sectores residenciales recientes
+41 copas de vegetación verificadas visualmente mediante ortofoto (30 árboles y 11 arbustos aproximados), en 13 grupos independientes. Se preservan las posiciones cartográficas revisadas y se evita cualquier acceso privado, calzada o huella edificada. Los tamaños y especies son representativos, no inventario botánico. Todos los colisionadores anteriores intactos.

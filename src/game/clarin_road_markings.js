@@ -1,3 +1,4 @@
+if(mobileLite) await liteYield('Preparando señales viales…');
 /* Visible pavement markings at the fork near Clarín, interpreted from PNOA.
    Paint only the existing visible asphalt surface, never terrain/curbs. */
 const clarinRoadPaint=(()=>{

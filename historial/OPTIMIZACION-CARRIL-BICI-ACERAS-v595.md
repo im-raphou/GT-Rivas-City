@@ -1,0 +1,5 @@
+# v0.595 — Máscaras de carril bici y aceras
+
+- Covibar y Almendros: índice espacial conservador de segmentos y edificios. 4.718 comprobaciones reales y 2.300 casos de límite adicionales coinciden, incluidas 801 positivas de calzada y 1.213 de edificios. Cuatro mallas originales con exactamente los mismos atributos; 109,20m de carril de Covibar, 262,53m de Almendros, 1.556 triángulos. La rutina aislada pasó de 477 a 4,4 ms (mediana de seis rondas alternadas, 4.718 muestras repetidas tres veces), no representa el tiempo total de carga.
+- Aceras: una sola medida de distancia por segmento y recorrido combinado de los predicados de corredor y cruce. 61.582 consultas reales idénticas. 1.120 tramos derivados y 3.002 puntos de rebaje sin cambio.
+- Se descartó cambiar la cuadrícula global de colisiones de 58m: 608.037 consultas de bloqueo y 26.740 bordillos idénticas para otros tamaños, pero el mejor candidato tenía una ganancia pequeña y muchas más celdas, contraproducente para móvil. Se mantienen las 16.044 colisiones originales.

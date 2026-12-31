@@ -1,0 +1,6 @@
+# 0.211 · Negocios reconocibles en el entorno de calle
+Rótulos tipográficos orientativos construidos a partir de los nombres y puntos de comercio ya mapeados en OpenStreetMap (ODbL), dentro del término municipal, con asociación prudente a huella de edificio y calle próxima. No se copian logotipos, no se afirma la forma/ubicación exacta del cartel real, ni se abren interiores o accesos.
+Selección de 73 candidatos, cinco excluidos tras comprobar huella/visibilidad (cuatro con cambio de huella en ejecución, un rótulo sin pared detrás). 68 restantes: 6 asociaciones con la propia huella OSM de comercio y 62 puntos asociados a edificio/calle por proximidad. Polígono industrial (Martillo, Electrodo, Fresadora, Madera), Dalia, Ángel Saavedra, Fundición, Aurelio Álvarez, etc. 
+Atlas de texto compartido y superficies planas agrupadas por tesela. Las huellas, la colisión, los datos geográficos anteriores y las ya modeladas fachadas especiales se conservan. Se trata de rótulos representativos para beta, no un levantamiento exacto de cada local.
+
+Ambas ediciones verificadas: 68/68 nombres y rótulos visibles con pared de soporte en rayos del navegador; 136 triángulos, cero errores de carga o cambio de colisiones. HTML móvil 5.075.045 B (167.835 B de margen).

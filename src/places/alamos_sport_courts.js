@@ -3,6 +3,11 @@
    No claim about public access, operating status or sports beyond visible marks.
    Existing footway geometry, collisions and terrain remain authoritative. */
 const alamosSportCourts=(()=>{
+ if(publicParks402){
+  const r=globalThis.__RIVAS_GREEN_MANIFEST__.records.find(r=>r.key==='alamos402'),g=greenStream363.group('alamos402',{features:[]},'Álamos–Azahar · ');
+  return {...r.detail,bounds:r.bounds,stats:r.stats,samples:{},trees:g.trees,meshes:g.meshes};
+ }
+
  const [E,N,a,b,c,d]=CITYWIDE.georef,det=a*d-b*c;
  const loc=([u,v])=>{const x=454190+u/3-E,z=4468290-v/3-N;return [(x*d-z*c)/det,(z*a-x*b)/det];};
  const toWorld=q=>q.map(loc),mix=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];
@@ -123,10 +128,10 @@ const alamosSportCourts=(()=>{
   }
   const Y=[p,q,r].map(visualY);
   [p,q,r].forEach((s,i)=>geo[key].push(s[0],Y[i],s[1]));
-  stats[key]+=A;samples[key].push([center[0],(Y[0]+Y[1]+Y[2])/3,center[1],A]);
+  stats[key]+=A;if(collectSamples395){samples[key].push([center[0],(Y[0]+Y[1]+Y[2])/3,center[1],A]);}else skippedSample395("alamos_sport_courts");
  }
  for(const [key,polys] of Object.entries(surfaces)){
-  geo[key]=[];stats[key]=0;samples[key]=[];
+  geo[key]=meshWriteArray();stats[key]=0;samples[key]=[];
   polys.forEach((q,part)=>{
    const holes=key==='coping'?[basins[part]]:[];
    for(const ix of bedTriangulation(q,holes)){
@@ -137,7 +142,7 @@ const alamosSportCourts=(()=>{
     }
    }
   });
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(geo[key],3));g.computeVertexNormals();
+  const g=new T.BufferGeometry();g.setAttribute('position',positionAttribute(geo[key]));g.computeVertexNormals();
   const water=key.startsWith('water'),material=new T.MeshStandardMaterial({color:specs[key][0],side:T.DoubleSide,roughness:water?.40:.96,metalness:water?.06:0});
   if(water||['courtOchre','courtGreen','courtBlue','plaza','paths'].includes(key)){
    material.onBeforeCompile=makeRoadFinish(water?'asphalt':'granular');material.customProgramCacheKey=()=> 'alamos106-'+key;

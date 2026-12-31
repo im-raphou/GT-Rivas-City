@@ -1,6 +1,11 @@
 /* Western retail park court traced from PNOA. Retains the mapped service lanes along
    the two parking aisles and around the edge. Bay marks are graphic, not nav edges. */
 const futuraRetailCourt=(()=>{
+ if(publicParks402){
+  const r=globalThis.__RIVAS_GREEN_MANIFEST__.records.find(r=>r.key==='futuraRetail402'),g=greenStream363.group('futuraRetail402',{features:[]},'Futura · Aparcamiento comercial · ');
+  return {...r.detail,bounds:r.bounds,stats:r.stats,samples:{},trees:g.trees,meshes:g.meshes};
+ }
+
  const [E,N,a,b,c,d]=CITYWIDE.georef,det=a*d-b*c;
  const img=(x,y)=>{const u=454690+x/3.5-E,v=4465380-y/3.5-N;return [(u*d-v*c)/det,(v*a-u*b)/det];};
  const polys=[
@@ -37,7 +42,7 @@ const futuraRetailCourt=(()=>{
      const v=[c[0],c[i],c[i+1]],A=Math.abs(cross(...v))*.5;if(A<1e-6)continue;
      measures[k]+=A;const z=v.map(p=>[p[0],H(t,p)+lift,p[1]]);
      for(const p of z)P.push(...p);
-     samples[k].push(z[0].map((p,i)=>(p+z[1][i]+z[2][i])/3));
+     if(collectSamples395){samples[k].push(z[0].map((p,i)=>(p+z[1][i]+z[2][i])/3));}else skippedSample395("futura_retail_court");
     }
    }
   }

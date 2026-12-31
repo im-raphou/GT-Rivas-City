@@ -299,3 +299,43 @@
 .mobile-edition .mobile-map-slot .map .map-site{
  flex:1 1 auto;padding:.52rem .45rem;font-size:10px;text-align:left
 }
+
+/* Keep the focused map entirely in the short landscape menu. */
+.mobile-edition .mobile-map-slot .map.large:has(#streetSearchReset:not([hidden])) .mapbar{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding-bottom:4px
+}
+.mobile-edition .mobile-map-slot .map.large:has(#streetSearchReset:not([hidden])) .mapbar button{
+ min-width:0;width:100%;min-height:25px;height:auto;padding:3px 4px;letter-spacing:0;font-size:9px;white-space:nowrap;line-height:1.15
+}
+@media (orientation:landscape) and (max-height:520px){
+ .mobile-edition .mobile-map-slot .map.large:has(#streetSearchReset:not([hidden])){
+  display:grid!important;grid-template-columns:minmax(0,1fr) 118px;gap:4px;align-items:start;
+  width:min(100%,max(292px,calc(100dvh - 39px)));padding:5px
+ }
+ .mobile-edition .mobile-map-slot .map.large:has(#streetSearchReset:not([hidden])) #map{
+  grid-column:1;grid-row:1;width:100%;height:auto;max-width:100%;
+ }
+ .mobile-edition .mobile-map-slot .map.large:has(#streetSearchReset:not([hidden])) .mapbar{
+  grid-column:2;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ .mobile-edition .mobile-map-slot .map.large:has(#streetSearchReset:not([hidden])) #streetSearchReset{white-space:normal}
+ .mobile-edition .mobile-map-slot .map.large:has(#streetSearchReset:not([hidden])) .mapnote{
+  grid-column:1/-1;grid-row:2;margin:2px 0 0
+ }
+}
+
+/* Safari/iOS: do not select control labels or open a long-press callout while playing. */
+body.mobile-edition, body.mobile-edition * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+body.mobile-edition :is(input,textarea,[contenteditable="true"],[contenteditable="true"] *) {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+body.mobile-edition a[href] { -webkit-touch-callout: default; }
+body.mobile-edition :is(.pad button,#view) { touch-action: none; -webkit-tap-highlight-color: transparent; }
+
+#bootDiagnostic364[hidden],#bootDiagnosticLive364[hidden]{display:none!important} #bootDiagnostic364:not([hidden]){display:block}

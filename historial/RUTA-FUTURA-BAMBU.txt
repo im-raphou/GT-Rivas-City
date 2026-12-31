@@ -1,0 +1,22 @@
+RUTA FUTURA → RIVAS CENTRO → BAMBÚ | COPIA PRIVADA DE PRUEBA
+Abre Rivas_v36_Ruta_Futura_Bambu_QA.html en Chrome o Edge (WebGL).
+Cerca de Futura pulsa RUTA BAMBÚ. El modo guiado desactiva el teletransporte.
+La referencia de salida está junto al acceso de Concepción Arenal.
+Conduce por Fundición y toma la glorieta en su sentido cartografiado.
+Entra por la rampa este del parking; detén el coche en la zona ancha que marca el mapa y pulsa C.
+El tramo a pie, incluido el enlace interior de la rampa oeste y después la plaza hasta el antiguo Bambú, es parte del prototipo y no una indicación de acceso en la realidad.
+
+VALIDACIÓN COMPLETA EN UNA SESIÓN
+Playwright/Chromium, WebGL y HTML local, control de física a 120 Hz, con tráfico ambiental desactivado.
+Colocación inicial del coche en [1845.7988,1485.0006], calle de servicio del entorno de Futura; desde ahí no hubo teletransportes.
+El navegador pulsó RUTA BAMBÚ y comprobó que la guía quedaba activa con Godmode desactivado.
+2686.52 m de 2689.62 m proyectados hasta zona ancha interior [3.275,-68.703] (nivel -4.95), capa ground→parking.
+Cinco correcciones del solver agrupadas durante 0.18 s en la misma entrada de glorieta, no cinco accidentes ni una prueba sin contactos.
+Tras bajar, 138.71 m recorridos por el motor de navegación peatonal, parking→ground, hasta [−13.722,−48.438].
+Aparece ENTRAR · Bambú; pulsación comprobada e interior «bambu» confirmado.
+Cero errores de página y peticiones de red en la ejecución. No hubo prueba en un teléfono físico.
+pruebas/ruta-bambu-traza.log incluye coordenadas, pasos y contactos de la prueba.
+
+FUENTES
+Cartografía © OpenStreetMap contributors (ODbL): glorieta W36073641 y W894686341; acceso este W1079840267; calle de acceso oeste unidireccional W715737714. El trayecto interior es ficticio y no afirma que exista en el parking real.
+Cambios privados: src/game/acciones-del-mapa.js, src/game/mapa-y-navegacion.js; no se modificaron las calles de Pueblo, no hay misión de cámara ni publicaciones.

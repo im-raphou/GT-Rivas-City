@@ -1,4 +1,4 @@
-const photo=new T.PerspectiveCamera(54,1,.08,2300);
+const photo=new T.PerspectiveCamera(54,1,.08,mobileLite?1100:2300);
 let cameraMode=false,cameraLens=1,cameraYaw=0,cameraPitch=0,cameraRes=0;
 const lenses=[16,24,35,50,85],film=24;
 let cameraUp=false,cameraDown=false,cameraTunnel=null;

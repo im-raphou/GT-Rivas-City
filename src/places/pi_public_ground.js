@@ -17,7 +17,7 @@ const piPublicGround=(()=>{
  const inRoad=surveyWayMask(roads.map(([q,w])=>[q,w*.5+.09]));
  const sidewalk=surveyWayMask(D.coreDetails.sidewalks.map(([q])=>[q,.9]));
  function ok(x,z,grass){
-  return !curbGrid.carriageway(x,z)&&!curbGrid.rise(x,z)&&!outsideCut(x,z)&&!parking.isCut(x,z,.19)&&!mallCourtyard.contains(x,z,.19)&&
+  return !curbGrid.surfaceBlocked(x,z)&&!outsideCut(x,z)&&!parking.isCut(x,z,.19)&&!mallCourtyard.contains(x,z,.19)&&
    !inRoof(x,z)&&!roofEdge(x,z)&&!inFence(x,z)&&!inRoad(x,z)&&(!grass||!sidewalk(x,z));
  }
  function face(k,a,b,c){

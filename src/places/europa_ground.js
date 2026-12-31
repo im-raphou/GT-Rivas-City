@@ -2,6 +2,11 @@
    park 33805877, north wooded median 33805903, south median 1083010831,
    sport surface 1083308393. No new access, obstacle or navigation. */
 const europaGround=(()=>{
+ if(publicCorridors401){
+  const r=globalThis.__RIVAS_GREEN_MANIFEST__.records.find(r=>r.key==='europa401'),g=greenStream363.group('europa401',{features:[]},'Plaza de Europa · ');
+  return {...r.detail,bounds:r.bounds,stats:r.stats,samples:{},trees:g.trees,meshes:g.meshes};
+ }
+
  const [E,N,a,b,c,d]=CITYWIDE.georef,det=a*d-b*c;
  // Local trace screen: source PNOA BBOX 456235,4464160,456525,4464530,
  // EPSG:25830 rescaled for tracing to 1019 × 1300.
@@ -73,7 +78,7 @@ const europaGround=(()=>{
  }
   const specs={gravel:[0xb5ab96,.125],garden:[0x6b7851,.223],pavement:[0xb8b3a5,.237],court:[0x67829a,.156],lines:[0xbfcbd0,.22]};
  const stats={},meshes={},samples={},data={};
- for(const k of Object.keys(specs)){stats[k]=0;samples[k]=[];data[k]=[];}
+ for(const k of Object.keys(specs)){stats[k]=0;samples[k]=[];data[k]=meshWriteArray();}
  const mid=(a,b)=>[(a[0]+b[0])*.5,(a[1]+b[1])*.5];
  function lay(k,a,b,c,s,depth=0,known=null){
   const A=Math.abs(cross(a,b,c))*.5;if(A<1e-6)return;
@@ -84,7 +89,7 @@ const europaGround=(()=>{
    lay(k,a,u,w,s,depth+1,[test[0],test[3],test[5]]);lay(k,u,b,v,s,depth+1,[test[3],test[1],test[4]]);lay(k,w,v,c,s,depth+1,[test[5],test[4],test[2]]);lay(k,u,v,w,s,depth+1,[test[3],test[4],test[5]]);return;
   }
   for(const p of [a,b,c])data[k].push(p[0],H(s,p)+specs[k][1],p[1]);
-  stats[k]+=A;samples[k].push([center[0],H(s,center)+specs[k][1],center[1]]);
+  stats[k]+=A;if(collectSamples395){samples[k].push([center[0],H(s,center)+specs[k][1],center[1]]);}else skippedSample395("europa_ground");
  }
  for(const [k,q] of work)for(const tri of T.ShapeUtils.triangulateShape(q.map(p=>new T.Vector2(...p)),[])){
   const P=tri.map(i=>q[i]),B=box(P);
@@ -95,7 +100,7 @@ const europaGround=(()=>{
   }
  }
  for(const [k,P] of Object.entries(data)){
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.computeVertexNormals();
+  const g=new T.BufferGeometry();g.setAttribute('position',positionAttribute(P));g.computeVertexNormals();
   const m=new T.MeshStandardMaterial({color:specs[k][0],side:T.DoubleSide,roughness:.98});
   m.onBeforeCompile=makeRoadFinish(k==='pavement'?'pavers':'granular');m.customProgramCacheKey=()=> 'europa93-'+k;
   const ob=new T.Mesh(g,m);ob.name='Plaza de Europa · '+k;ob.receiveShadow=true;scene.add(ob);meshes[k]=ob;

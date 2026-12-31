@@ -1,0 +1,4 @@
+# 0.208 · Azoteas de casas y edificios
+100 nuevas estructuras con cubiertas diferenciadas: 81 casas/adosados y 19 bloques. 82 en el núcleo, 18 en expansión. PNOA IGN, seis marcos revisados y selección estricta de azoteas visibles; 18 casos con forma/sombra/posible patio ambiguos se excluyen. Remates y detalles de cubierta representativos, no medición individual ni acceso inferido. Se preservan las huellas, ejes y colisiones.
+Calles principales: Integración, Libertad, Almendros, Pintura, Prensa, Música, Pablo Iglesias, Clara Sánchez, Velázquez, Primero de Mayo, Rosa de Luxemburgo, Asunción Balaguer, Levante, Cristina Iglesias y Manuel Boix.
+En ambas ediciones: 16.494/16.494 comprobaciones de altura/color en las 285 azoteas nuevas y precedentes, 7.002/7.002 de remates; más las comprobaciones anteriores de cubiertas inclinadas. 8.267/15.493 estructuras con ajustes específicos (53,36% del inventario del modelo). No equivale al porcentaje de beta terminado.

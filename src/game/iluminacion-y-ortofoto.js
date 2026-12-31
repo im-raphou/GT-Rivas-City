@@ -57,6 +57,7 @@ function lighting(next) {
   const v = lightModes[mode];
   night = mode === 2;
   controls.night.value = Number(night);
+  for(const material of mobileTerrainTints367)material.color.setHex(night?0x627bb0:mode===3?0xffdda8:0xffffff);
   metalSculpture.emissiveIntensity = night ? 0.7 : 0.025;
   sky.material.uniforms.lightDir.value.set(...v.pos).normalize();
   sky.material.uniforms.nightSky.value = Number(night);
@@ -78,6 +79,7 @@ function lighting(next) {
     lampGlass.material.emissive.setHex(night ? 0xffab59 : 0x000000);
     lampGlass.material.emissiveIntensity = night ? 1.7 : 0;
   }
+  mappedFurniture209.setNight(night);
   renderer.shadowMap.needsUpdate = true;
   $('#lighting').textContent = v.label;
 }

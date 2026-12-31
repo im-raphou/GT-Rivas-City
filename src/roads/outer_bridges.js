@@ -204,6 +204,27 @@ const outerBridges=(()=>{
    if(!one&&m>5&&m<rr.total-5&&m%7.25<3.12)strip('paint',a,b,-.058,.058,.063);
   }
  }
+ // v0.501 · Close the actual gap at the junction of the dedicated Cristo
+ // ribbon (OSM 674704572) with the ordinary roadway. The existing way
+ // supplies both tangents. No new route, no terrain or collider changes.
+ {
+  const way674=way('674704572'),J=hermitaRural[0],u=norm(hermitaRural[1],J),v=norm(J,way674[20]),end=4.5,start=-.22;
+  const seamP=[],seamC=[],dark=new T.Color(mats.asphalt),light=new T.Color(urbanAsphaltColor);
+  const seam=(s,f)=>{
+   const blend=smoothN(Math.max(0,s)/end),dx=mixR(u.x,v.x,blend),dz=mixR(u.z,v.z,blend),L=Math.hypot(dx,dz)||1;
+   const C=s<0?[J[0]+u.x*s,J[1]+u.z*s]:[J[0]+v.x*s,J[1]+v.z*s],w=mixR(3.68,4.205,blend),x=C[0]-dz/L*f*w,z=C[1]+dx/L*f*w;
+   // The existing ordinary asphalt begins ~2.8m past the end of the
+   // dedicated strip. Match its base color by there, with an invisible
+   // overlap taper in height rather than a jagged dark patch.
+   const rise=.046-.022*blend,col=dark.clone().lerp(light,smoothN(Math.max(0,s)/2.45));
+   return {p:[x,heightAt(x,z)+rise,z],c:[col.r,col.g,col.b]};
+  };
+  const emit=(...rows)=>{for(const r of rows){seamP.push(...r.p);seamC.push(...r.c);}};
+  const n=Math.ceil((end-start)/.22);
+  for(let i=0;i<n;i++){const a=mixR(start,end,i/n),b=mixR(start,end,(i+1)/n);for(let k=0;k<8;k++){const l=-1+k*.25,r=l+.25,A=seam(a,l),B=seam(b,l),C=seam(b,r),D=seam(a,r);emit(A,B,C,A,C,D);}}
+  const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(seamP,3));gg.setAttribute('color',new T.Float32BufferAttribute(seamC,3));gg.computeVertexNormals();
+  const mm=new T.Mesh(gg,new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,side:T.DoubleSide,roughness:.89}));mm.receiveShadow=true;mm.name='M-823: asphalt';scene.add(mm);
+ }
  for(const [key,a] of Object.entries(g)){
   if(!a.length)continue;
   const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(a,3));geom.computeVertexNormals();
