@@ -4,7 +4,7 @@ Prototipo web de exploración y conducción por Rivas-Vaciamadrid. Es una alfa e
 
 **Jugar:** [Ordenador](https://im-raphou.github.io/GT-Rivas-City/) · [Modo ligero para móvil](https://im-raphou.github.io/GT-Rivas-City/?modo=ligero).
 
-## v0.813 · Alfa de desarrollo (31/12/2026)
+## v0.815 · Alfa de desarrollo (31/12/2026)
 
 - Catálogo de 420 opciones seleccionables (414 registros de modelo y 421 claves en el registro interno); taller, tuning, luces, sonido y vehículos con equipos articulados.
 - Carreteras y terreno sectorizados, carga progresiva, texturas bajo demanda y modo ligero.
@@ -12,7 +12,8 @@ Prototipo web de exploración y conducción por Rivas-Vaciamadrid. Es una alfa e
 - Física de conducción con adherencia por firme, derrape, rasantes y control aéreo; impactos entre vehículos según masa y velocidad relativa.
 - Parcelas, vegetación, carreteras y edificios cargados por proximidad; en la fuente se conservan las geometrías originales.
 - La ciudad todavía tiene modelos y elementos pendientes de comprobar o perfeccionar; la cobertura de huellas no equivale a fachadas terminadas.
-- Los cambios se mantienen en el historial. Las pruebas de navegador automatizadas no equivalen a pruebas físicas en un iPhone o en Brave.
+- Nuevos rótulos orientativos de comercios y mejoras de geometría y cálculo de fachadas; ver [v0.814](historial/v0.814.md) y [v0.815](historial/v0.815.md).
+- Los cambios se mantienen en el historial. Las pruebas automatizadas de escritorio se ejecutaron en Brave en el Vector; Chrome y WebKit verifican modos ligeros emulados, pero no sustituyen una prueba en un iPhone físico.
 
 Controles: WASD para conducir/caminar, Espacio freno de mano/salto, M mapa; el menú móvil incluye controles táctiles. El modo ligero prioriza memoria; el iPhone físico todavía debe verificarse.
 

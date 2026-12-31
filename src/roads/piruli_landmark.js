@@ -102,12 +102,22 @@ const piruliLandmark=(()=>{
  const B=[f(-2.8,2.16,.33),f(6.75,1.73,.34),f(6.75,1.64,4.35)];
  polygon(mat(0xb7b0a1),[A,B,[A[0],B[0],B[2],A[2]],[A[1],B[1],B[2],A[2]]]);
  const stone=[0x8e7c68,0x928573,0xa6a090,0xa59c88,0x7d766c].map(mat);
+ const stoneGroups814=new Map();let stoneCount814=0;
+ function stoneQuad814(m,points){
+  let g=stoneGroups814.get(m);if(!g){g=[];stoneGroups814.set(m,g);}
+  g.push(points);stoneCount814++;
+ }
+
  for(let i=0;i<18;i++)for(let k=0;k<3;k++){
   const t=-3.48+i*.518+(k%2)*.13,y=-.47+k*.278,d=t+.46;
   if(d>5.84)continue;
   const jitter=.045*Math.sin(i*15+k*10),h=.18+.035*Math.sin(i*7+k*4);
-  for(const s of [-1,1])polygon(stone[(i+2*k)%stone.length],[[f(t,s*3.188,y+jitter),f(d,s*3.185,y-.04),f(d+.02,s*3.20,y+h),f(t-.035,s*3.186,y+h+.025)]]);
+  for(const s of [-1,1])stoneQuad814(stone[(i+2*k)%stone.length],[f(t,s*3.188,y+jitter),f(d,s*3.185,y-.04),f(d+.02,s*3.20,y+h),f(t-.035,s*3.186,y+h+.025)]);
  }
+ for(const [m,points] of stoneGroups814){
+  const mesh=polygon(m,points);mesh.name='La Espiral · mampostería agrupada';
+ }
+ globalThis.rivasStoneBatch814={source:stoneCount814,meshes:stoneGroups814.size,vertices:stoneCount814*6};
  const welded=new T.BoxGeometry(1,1,1);
  for(const [m,arr] of structural){
   const mesh=new T.InstancedMesh(welded,m,arr.length);arr.forEach((v,i)=>mesh.setMatrixAt(i,v));

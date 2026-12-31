@@ -78,6 +78,12 @@ const municipal=(()=>{
  // West: 2006 administrative annex. It is not the clock-tower building.
  const a=annex[0], b0=-2.30,wallT=b0+10.98;
  keepCollision(a,'hall');
+ const deckGroups814=new Map();let deckCount814=0;
+ function deckQuad814(id,arr,c){
+  const key=id+':'+c;
+  let g=deckGroups814.get(key);if(!g){g={id,c,p:[]};deckGroups814.set(key,g);}
+  g.p.push(...arr);deckCount814++;
+ }
  // The stair, separate front plinth and the street-level south connection all remain distinct.
  for(const d of coreDecks){
   const e=E(d.a,d.b), N=d.steps||Math.max(3,Math.ceil(e.L/1.32));
@@ -97,11 +103,11 @@ const municipal=(()=>{
    }else{
     const p0=e.L*k,p1=e.L*j,loY=mixR(d.ya,d.yb,k),hiY=mixR(d.ya,d.yb,j),w=d.width*.5;
     const a=localPt(e,p0,-w),b=localPt(e,p1,-w),c=localPt(e,p1,w),z=localPt(e,p0,w);
-    from([...P(a,loY),...P(b,hiY),...P(c,hiY),...P(a,loY),...P(c,hiY),...P(z,loY)],colors.limestone);
+    deckQuad814(d.id,[...P(a,loY),...P(b,hiY),...P(c,hiY),...P(a,loY),...P(c,hiY),...P(z,loY)],colors.limestone);
     if(d.id==='hallSouth'||d.id==='piruliWalk'){
      for(const side of [-w,w]){
       const A=localPt(e,p0,side),B=localPt(e,p1,side);
-      from([...P(A,loY),...P(B,hiY),...P(B,hiY-.37),...P(A,loY),...P(B,hiY-.37),...P(A,loY-.37)],colors.soffit);
+      deckQuad814(d.id,[...P(A,loY),...P(B,hiY),...P(B,hiY-.37),...P(A,loY),...P(B,hiY-.37),...P(A,loY-.37)],colors.soffit);
       const points=[localPt(e,p0,side),localPt(e,p1,side)];
       const axis=new T.Vector3(points[1][0]-points[0][0],hiY-loY,points[1][1]-points[0][1]),[rx,rz]=localPt(e,u,side);
       const hand=new T.Mesh(new T.BoxGeometry(axis.length()+.018,.067,.068),mat(colors.rail));
@@ -148,6 +154,10 @@ const municipal=(()=>{
    }
   }
  }
+ for(const [key,g] of deckGroups814){
+  const m=from(g.p,g.c);m.name='Superficies municipales · '+key;
+ }
+ globalThis.rivasDeckBatch814={source:deckCount814,meshes:deckGroups814.size,vertices:deckCount814*6,keys:[...deckGroups814].map(([key,g])=>({key,vertices:g.p.length/3}))};
  // East: original Alcaldía's L, pale entrance core, colonnade, clock and open terrace.
  const o=old[0],Y=heightAt(31.37,16.9),oE=shell(o,Y-.19,Y+8.08,0xa57058,0x946753);
  keepCollision(o,'alcaldia');

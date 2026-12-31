@@ -30,6 +30,13 @@ const commerceSigns211=(()=>{
   const ctx=c.getContext('2d');ctx.clearRect(0,0,W,H);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
   const mat=new T.MeshStandardMaterial({map:tex,roughness:.65,side:T.FrontSide});pageNew791={W,H,cols,ctx,tex,mat};return pageNew791;
  }
+ let pageNew815=null,indexNew815=0;
+ function page815(){
+  if(pageNew815)return pageNew815;
+  const c=document.createElement('canvas'),cols=2,W=cols*iw,H=128;c.width=W;c.height=H;
+  const ctx=c.getContext('2d');ctx.clearRect(0,0,W,H);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
+  const mat=new T.MeshStandardMaterial({map:tex,roughness:.65,side:T.FrontSide});pageNew815={W,H,cols,ctx,tex,mat};return pageNew815;
+ }
  function tile(text,kind,index,style566,spec587,page658=originalPage658){
   const {W,H,cols,ctx}=page658;
   const u=(index%cols)*iw,v=Math.floor(index/cols)*ih;
@@ -57,10 +64,10 @@ const commerceSigns211=(()=>{
   if(!Number.isFinite(y)||y-base<1.6){rejected.push({id:rec.osm,reason:'height'});continue;}
   // Place the sign as a thin panel just in front of the mapped wall,
   // not as a shop entrance. The world wall and colliders stay intact.
-  const page658=rec.new791===true?page791():rec.new692===true?page692():rec.new658===true?extraPage658():originalPage658;
-  const key=Math.floor(x/192)+':'+Math.floor(z/192)+(rec.new791===true?':extra791':rec.new692===true?':extra692':rec.new658===true?':extra658':'');
+  const page658=rec.new815===true?page815():rec.new791===true?page791():rec.new692===true?page692():rec.new658===true?extraPage658():originalPage658;
+  const key=Math.floor(x/192)+':'+Math.floor(z/192)+(rec.new815===true?':extra815':rec.new791===true?':extra791':rec.new692===true?':extra692':rec.new658===true?':extra658':'');
   if(!batches.has(key))batches.set(key,{p:[],uv:[],records:[],page658});
-  const group=batches.get(key),uv=tile(rec.name,rec.category,rec.new791===true?indexNew791++:rec.new692===true?indexNew692++:rec.new658===true?extraIndex658++:records.length,rec.style566,rec,page658);
+  const group=batches.get(key),uv=tile(rec.name,rec.category,rec.new815===true?indexNew815++:rec.new791===true?indexNew791++:rec.new692===true?indexNew692++:rec.new658===true?extraIndex658++:records.length,rec.style566,rec,page658);
   const cx=x+nx*.11,cz=z+nz*.11;
   // Plane texture reads correctly outside: right = outward normal rotated toward +x.
   const rx=nz,rz=-nx;
@@ -76,6 +83,6 @@ const commerceSigns211=(()=>{
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(g.p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(g.uv,2));geo.computeVertexNormals();geo.computeBoundingSphere();
   const mesh=new T.Mesh(geo,g.page658.mat);mesh.name='OSM211 · Rótulos · '+key;mesh.receiveShadow=true;scene.add(mesh);meshes.push({key,mesh,records:g.records});
  }
- tex.needsUpdate=true;if(extra658)extra658.tex.needsUpdate=true;if(pageNew692)pageNew692.tex.needsUpdate=true;if(pageNew791)pageNew791.tex.needsUpdate=true;
- return {records,rejected,meshes,texture:tex,extraTexture658:extra658?.tex??null,extraTexture692:pageNew692?.tex??null,extraTexture791:pageNew791?.tex??null};
+ tex.needsUpdate=true;if(extra658)extra658.tex.needsUpdate=true;if(pageNew692)pageNew692.tex.needsUpdate=true;if(pageNew791)pageNew791.tex.needsUpdate=true;if(pageNew815)pageNew815.tex.needsUpdate=true;
+ return {records,rejected,meshes,texture:tex,extraTexture658:extra658?.tex??null,extraTexture692:pageNew692?.tex??null,extraTexture791:pageNew791?.tex??null,extraTexture815:pageNew815?.tex??null};
 })();
